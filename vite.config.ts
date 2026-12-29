@@ -58,6 +58,9 @@ export default defineConfig(({ command, mode }) => {
             if (id.includes('/src/data/bestiary.ts')) {
               return 'encyclopedia-bestiary';
             }
+            if (id.includes('/src/data/ragesEncyclopedia.ts')) {
+              return 'encyclopedia-rages';
+            }
           },
         },
       },

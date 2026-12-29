@@ -1,0 +1,1115 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  /* Narshe Snow & Parchment (Light) — Warm ivory-parchment canvas, charcoal-plum ink, Opera velvet headers & antique brass trim */
+  :root {
+    --bg-canvas: #faf7f2;
+    --bg-window-top: #ffffff;
+    --bg-window-bottom: #f2ebe2;
+    --bg-header-top: #561c39;
+    --bg-header-bottom: #351023;
+    --bg-panel: #ffffff;
+    --bg-panel-muted: #f2ebe2;
+    --bg-hover: #e8ddd0;
+    --bg-input: #ffffff;
+    --border-outer: #561c39;
+    --border-inner: #8c5808;
+    --border-subtle: #c5b2a0;
+    --border-input: #785c54;
+    --ink-primary: #1f1220;
+    --ink-secondary: #4a3548;
+    --ink-muted: #5b4258;
+    --ink-on-opera: #fdf7f0;
+    --accent-brass: #8c5808;
+    --accent-esper: #0369a1;
+    --accent-crimson: #be123c;
+    --era-wob-early: #065f46;
+    --era-wob-early-bg: #d1fae5;
+    --era-wob-late: #8c5808;
+    --era-wob-late-bg: #fef3c7;
+    --era-wor: #0369a1;
+    --era-wor-bg: #e0f2fe;
+    --era-tower: #9f1239;
+    --era-tower-bg: #ffe4e6;
+    --magic-white: #7c4a03;
+    --magic-white-bg: #fef3c7;
+    --magic-black: #5b21b6;
+    --magic-black-bg: #ede9fe;
+    --magic-grey: #0369a1;
+    --magic-grey-bg: #e0f2fe;
+    --stat-strength: #9a3412;
+    --stat-strength-bg: #ffedd5;
+    --stat-magic: #5b21b6;
+    --stat-magic-bg: #ede9fe;
+    --stat-speed: #0369a1;
+    --stat-speed-bg: #e0f2fe;
+    --stat-utility: #065f46;
+    --stat-utility-bg: #d1fae5;
+    --focus-ring: #561c39;
+    --window-shadow: 0 10px 26px -10px rgba(53, 16, 35, 0.22);
+  }
+
+  /* Opera Velvet & Brass (Dark, default) — Obsidian-plum canvas, Opera velvet headers, Magitek brass-gold & Esper ice-cyan frames */
+  .dark {
+    --bg-canvas: #120a14;
+    --bg-window-top: #201225;
+    --bg-window-bottom: #170c1b;
+    --bg-header-top: #4a1932;
+    --bg-header-bottom: #260d1b;
+    --bg-panel: #1c1020;
+    --bg-panel-muted: #150b18;
+    --bg-hover: #2d1935;
+    --bg-input: #100712;
+    --border-outer: #e5a93c;
+    --border-inner: #38bdf8;
+    --border-subtle: rgba(229, 169, 60, 0.3);
+    --border-input: rgba(229, 169, 60, 0.62);
+    --ink-primary: #fdf7f0;
+    --ink-secondary: #dec9d6;
+    --ink-muted: #c4a9ba;
+    --ink-on-opera: #fdf7f0;
+    --accent-brass: #e5a93c;
+    --accent-esper: #38bdf8;
+    --accent-crimson: #fda4af;
+    --era-wob-early: #6ee7b7;
+    --era-wob-early-bg: rgba(16, 185, 129, 0.22);
+    --era-wob-late: #fcd34d;
+    --era-wob-late-bg: rgba(229, 169, 60, 0.22);
+    --era-wor: #7dd3fc;
+    --era-wor-bg: rgba(56, 189, 248, 0.22);
+    --era-tower: #fda4af;
+    --era-tower-bg: rgba(244, 63, 94, 0.25);
+    --magic-white: #fde68a;
+    --magic-white-bg: rgba(251, 191, 36, 0.22);
+    --magic-black: #d8b4fe;
+    --magic-black-bg: rgba(168, 85, 247, 0.25);
+    --magic-grey: #7dd3fc;
+    --magic-grey-bg: rgba(56, 189, 248, 0.22);
+    --stat-strength: #fdba74;
+    --stat-strength-bg: rgba(234, 88, 12, 0.25);
+    --stat-magic: #d8b4fe;
+    --stat-magic-bg: rgba(168, 85, 247, 0.25);
+    --stat-speed: #7dd3fc;
+    --stat-speed-bg: rgba(56, 189, 248, 0.24);
+    --stat-utility: #6ee7b7;
+    --stat-utility-bg: rgba(16, 185, 129, 0.22);
+    --focus-ring: #38bdf8;
+    --window-shadow: 0 18px 42px -14px rgba(8, 3, 10, 0.92);
+  }
+
+  html {
+    color-scheme: light;
+    scroll-behavior: smooth;
+    overflow-x: clip;
+  }
+
+  html.dark {
+    color-scheme: dark;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    overflow-x: clip;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    background-color: var(--bg-canvas);
+    color: var(--ink-primary);
+    -webkit-font-smoothing: antialiased;
+    background-image:
+      radial-gradient(circle at 12% 0%, rgba(86, 28, 57, 0.1), transparent 46%),
+      radial-gradient(circle at 88% 8%, rgba(140, 88, 8, 0.11), transparent 36%);
+  }
+
+  .dark body {
+    background-image:
+      radial-gradient(circle at 14% 0%, rgba(136, 19, 55, 0.34), transparent 48%),
+      radial-gradient(circle at 86% 8%, rgba(56, 189, 248, 0.14), transparent 34%),
+      radial-gradient(circle at 50% 100%, rgba(229, 169, 60, 0.12), transparent 55%);
+  }
+
+  body.ff6-scroll-locked {
+    overflow: hidden;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: 'Cinzel', Georgia, serif;
+    letter-spacing: 0.015em;
+  }
+
+  code,
+  kbd,
+  .font-mono {
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  /* Magitek Brass & Opera Velvet Command Window */
+  .ff6-window {
+    background: linear-gradient(180deg, var(--bg-window-top) 0%, var(--bg-window-bottom) 100%);
+    border: 2px solid var(--border-outer);
+    box-shadow:
+      inset 0 0 0 1.5px var(--border-inner),
+      var(--window-shadow);
+    border-radius: 0.5rem;
+    color: var(--ink-primary);
+  }
+
+  .ff6-window-header {
+    background: linear-gradient(180deg, var(--bg-header-top) 0%, var(--bg-header-bottom) 100%);
+    color: var(--ink-on-opera);
+    border-bottom: 2px solid #e5a93c;
+    border-top-left-radius: 0.35rem;
+    border-top-right-radius: 0.35rem;
+  }
+
+  .ff6-opera-bar {
+    background: linear-gradient(180deg, #4a1932 0%, #260d1b 100%);
+    color: #fdf7f0;
+    border-bottom: 2px solid #e5a93c;
+    box-shadow: 0 6px 24px -8px rgba(10, 3, 12, 0.88);
+  }
+
+  .ff6-opera-bar :focus-visible,
+  .ff6-window-header :focus-visible {
+    outline: 2px solid #fcd34d;
+    outline-offset: 2px;
+  }
+
+  .ff6-panel {
+    background-color: var(--bg-panel);
+    border: 1px solid var(--border-subtle);
+    border-radius: 0.45rem;
+  }
+
+  .ff6-panel-muted {
+    background-color: var(--bg-panel-muted);
+    border: 1px solid var(--border-subtle);
+    border-radius: 0.45rem;
+  }
+
+  .ff6-divider {
+    border-color: var(--border-subtle);
+  }
+
+  /* Buttons */
+  .ff6-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    border-radius: 0.4rem;
+    padding: 0.45rem 0.85rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    line-height: 1.25;
+    border: 1px solid var(--border-subtle);
+    background-color: var(--bg-panel);
+    color: var(--ink-primary);
+    transition: background-color 140ms ease, border-color 140ms ease, transform 100ms ease;
+    cursor: pointer;
+  }
+
+  .ff6-btn:hover:not(:disabled) {
+    background-color: var(--bg-hover);
+    border-color: var(--border-outer);
+  }
+
+  .ff6-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  /* Magitek Brass-Gold Primary CTA */
+  .ff6-btn-primary {
+    background: linear-gradient(180deg, #f7d27a 0%, #e5a93c 100%);
+    border: 1px solid #784804;
+    color: #1a0c14;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.72);
+  }
+
+  .ff6-btn-primary:hover:not(:disabled) {
+    background: linear-gradient(180deg, #fde68a 0%, #f0b849 100%);
+    border-color: #5c3402;
+    color: #12070d;
+  }
+
+  /* Opera Velvet Active Filter / Secondary CTA */
+  .ff6-btn-velvet {
+    background: linear-gradient(180deg, #6b2146 0%, #3b1127 100%);
+    border: 1px solid #e5a93c;
+    color: #fdf7f0;
+  }
+
+  .ff6-btn-velvet:hover:not(:disabled) {
+    background: linear-gradient(180deg, #832956 0%, #4d1733 100%);
+    border-color: #38bdf8;
+  }
+
+  .ff6-btn-esper {
+    background: linear-gradient(180deg, #0369a1 0%, #075985 100%);
+    border: 1px solid #7dd3fc;
+    color: #ffffff;
+  }
+
+  .ff6-btn-esper:hover:not(:disabled) {
+    background: linear-gradient(180deg, #0284c7 0%, #0369a1 100%);
+  }
+
+  .ff6-btn-danger {
+    background-color: #9f1239;
+    border: 1px solid #fda4af;
+    color: #ffffff;
+  }
+
+  .ff6-btn-danger:hover:not(:disabled) {
+    background-color: #be123c;
+  }
+
+  /* Top-rail controls on always-velvet Magitek Opera command bar & headers */
+  .ff6-rail-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.38rem 0.7rem;
+    border-radius: 0.375rem;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: #fdf7f0;
+    background-color: rgba(18, 10, 20, 0.7);
+    border: 1px solid rgba(229, 169, 60, 0.58);
+    transition: background-color 140ms ease, border-color 140ms ease;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+
+  .ff6-rail-btn:hover:not(:disabled) {
+    background-color: rgba(107, 33, 70, 0.92);
+    border-color: #38bdf8;
+  }
+
+  .ff6-rail-btn:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+
+  .ff6-rail-btn-active {
+    background-color: rgba(229, 169, 60, 0.24);
+    border-color: #e5a93c;
+    color: #fde68a;
+  }
+
+  /* High-contrast inline spoiler reveal button */
+  .ff6-spoiler-btn {
+    border: 1px solid rgba(140, 88, 8, 0.78);
+    background-color: #fef3c7;
+    color: #3b1d04;
+    transition: background-color 140ms ease, border-color 140ms ease;
+    cursor: pointer;
+  }
+
+  .ff6-spoiler-btn:hover {
+    background-color: #fde68a;
+    border-color: #713f12;
+  }
+
+  .dark .ff6-spoiler-btn {
+    border-color: rgba(229, 169, 60, 0.75);
+    background-color: rgba(229, 169, 60, 0.18);
+    color: #fde68a;
+  }
+
+  .dark .ff6-spoiler-btn:hover {
+    background-color: rgba(229, 169, 60, 0.3);
+    border-color: #fde68a;
+  }
+
+  .ff6-window-header .ff6-spoiler-btn {
+    border-color: rgba(229, 169, 60, 0.84);
+    background-color: rgba(18, 10, 20, 0.72);
+    color: #fde68a;
+  }
+
+  .ff6-window-header .ff6-spoiler-btn:hover {
+    background-color: rgba(18, 10, 20, 0.9);
+    border-color: #fde68a;
+  }
+
+  /* Form controls — Light-mode --border-input contrast >= 3.5:1 on #ffffff */
+  .ff6-input {
+    width: 100%;
+    border-radius: 0.4rem;
+    border: 1px solid var(--border-input);
+    background-color: var(--bg-input);
+    color: var(--ink-primary);
+    padding: 0.5rem 0.75rem;
+    font-size: 0.875rem;
+    transition: border-color 140ms ease;
+  }
+
+  .ff6-input::placeholder {
+    color: var(--ink-muted);
+  }
+
+  .ff6-input:focus {
+    border-color: var(--focus-ring);
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 1px;
+  }
+
+  .ff6-select {
+    border-radius: 0.4rem;
+    border: 1px solid var(--border-input);
+    background-color: var(--bg-input);
+    color: var(--ink-primary);
+    padding: 0.45rem 0.7rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+  }
+
+  .ff6-select:focus {
+    border-color: var(--focus-ring);
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 1px;
+  }
+
+  /* Sidebar command menu items */
+  .ff6-nav-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.65rem;
+    width: 100%;
+    text-align: left;
+    padding: 0.6rem 0.75rem;
+    border-radius: 0.4rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--ink-secondary);
+    border: 1px solid transparent;
+    transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+    cursor: pointer;
+  }
+
+  .ff6-nav-item:hover {
+    background-color: var(--bg-hover);
+    color: var(--ink-primary);
+    border-color: var(--border-subtle);
+  }
+
+  .ff6-nav-item-active {
+    background: linear-gradient(90deg, rgba(86, 28, 57, 0.14) 0%, rgba(140, 88, 8, 0.16) 100%);
+    border-color: #561c39;
+    color: var(--ink-primary);
+  }
+
+  .dark .ff6-nav-item-active {
+    background: linear-gradient(90deg, rgba(229, 169, 60, 0.22) 0%, rgba(74, 25, 50, 0.72) 100%);
+    border-color: #e5a93c;
+    color: #fdf7f0;
+  }
+
+  /* Text utilities backed by Magitek Opera variables */
+  .text-ink {
+    color: var(--ink-primary);
+  }
+
+  .text-ink-secondary {
+    color: var(--ink-secondary);
+  }
+
+  .text-ink-muted {
+    color: var(--ink-muted);
+  }
+
+  .text-brass {
+    color: var(--accent-brass);
+  }
+
+  .text-esper {
+    color: var(--accent-esper);
+  }
+
+  .text-triad {
+    color: var(--accent-crimson);
+  }
+
+  /* Native <progress> meters — ZERO inline width styles */
+  .ff6-progress {
+    -webkit-appearance: none;
+    appearance: none;
+    display: block;
+    width: 100%;
+    height: 0.625rem;
+    border-radius: 9999px;
+    overflow: hidden;
+    border: 1px solid var(--border-subtle);
+    background-color: var(--bg-panel-muted);
+  }
+
+  .ff6-progress-sm {
+    height: 0.45rem;
+  }
+
+  .ff6-progress::-webkit-progress-bar {
+    background-color: var(--bg-panel-muted);
+    border-radius: 9999px;
+  }
+
+  .ff6-progress::-webkit-progress-value {
+    background: linear-gradient(90deg, #b45309 0%, #e5a93c 100%);
+    border-radius: 9999px;
+    transition: width 220ms ease;
+  }
+
+  .ff6-progress::-moz-progress-bar {
+    background: linear-gradient(90deg, #b45309 0%, #e5a93c 100%);
+    border-radius: 9999px;
+  }
+
+  .ff6-progress-opera::-webkit-progress-value {
+    background: linear-gradient(90deg, #e5a93c 0%, #38bdf8 100%);
+  }
+
+  .ff6-progress-opera::-moz-progress-bar {
+    background: linear-gradient(90deg, #e5a93c 0%, #38bdf8 100%);
+  }
+
+  .ff6-progress-brass::-webkit-progress-value {
+    background: linear-gradient(90deg, #9a6007 0%, #f5c451 100%);
+  }
+
+  .ff6-progress-brass::-moz-progress-bar {
+    background: linear-gradient(90deg, #9a6007 0%, #f5c451 100%);
+  }
+
+  .ff6-progress-esper::-webkit-progress-value {
+    background: linear-gradient(90deg, #0284c7 0%, #38bdf8 100%);
+  }
+
+  .ff6-progress-esper::-moz-progress-bar {
+    background: linear-gradient(90deg, #0284c7 0%, #38bdf8 100%);
+  }
+
+  .ff6-progress-emerald::-webkit-progress-value {
+    background: linear-gradient(90deg, #059669 0%, #34d399 100%);
+  }
+
+  .ff6-progress-emerald::-moz-progress-bar {
+    background: linear-gradient(90deg, #059669 0%, #34d399 100%);
+  }
+
+  .ff6-progress-crimson::-webkit-progress-value {
+    background: linear-gradient(90deg, #be123c 0%, #f43f5e 100%);
+  }
+
+  .ff6-progress-crimson::-moz-progress-bar {
+    background: linear-gradient(90deg, #be123c 0%, #f43f5e 100%);
+  }
+
+  /* Era, Magic Category & Stat-Bonus Pills */
+  .ff6-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    padding: 0.16rem 0.55rem;
+    border-radius: 9999px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    line-height: 1.3;
+    border: 1px solid currentColor;
+  }
+
+  .era-wob-early {
+    color: var(--era-wob-early);
+    background-color: var(--era-wob-early-bg);
+  }
+
+  .era-wob-late {
+    color: var(--era-wob-late);
+    background-color: var(--era-wob-late-bg);
+  }
+
+  .era-wor {
+    color: var(--era-wor);
+    background-color: var(--era-wor-bg);
+  }
+
+  .era-tower {
+    color: var(--era-tower);
+    background-color: var(--era-tower-bg);
+  }
+
+  .magic-white {
+    color: var(--magic-white);
+    background-color: var(--magic-white-bg);
+  }
+
+  .magic-black {
+    color: var(--magic-black);
+    background-color: var(--magic-black-bg);
+  }
+
+  .magic-grey {
+    color: var(--magic-grey);
+    background-color: var(--magic-grey-bg);
+  }
+
+  .stat-strength {
+    color: var(--stat-strength);
+    background-color: var(--stat-strength-bg);
+  }
+
+  .stat-magic {
+    color: var(--stat-magic);
+    background-color: var(--stat-magic-bg);
+  }
+
+  .stat-speed {
+    color: var(--stat-speed);
+    background-color: var(--stat-speed-bg);
+  }
+
+  .stat-utility {
+    color: var(--stat-utility);
+    background-color: var(--stat-utility-bg);
+  }
+
+  .ff6-window-header .ff6-pill {
+    background-color: rgba(18, 10, 20, 0.84);
+  }
+
+  .ff6-window-header .era-wob-early {
+    color: #6ee7b7;
+  }
+
+  .ff6-window-header .era-wob-late {
+    color: #fcd34d;
+  }
+
+  .ff6-window-header .era-wor {
+    color: #7dd3fc;
+  }
+
+  .ff6-window-header .era-tower {
+    color: #fda4af;
+  }
+
+  /* Recovery Status Badges */
+  .recovery-missable {
+    color: #9f1239;
+    background-color: #ffe4e6;
+    border-color: #e11d48;
+  }
+
+  .dark .recovery-missable {
+    color: #fda4af;
+    background-color: rgba(244, 63, 94, 0.26);
+    border-color: rgba(251, 113, 133, 0.68);
+  }
+
+  .recovery-cutoff {
+    color: #7c4a03;
+    background-color: #fef3c7;
+    border-color: #d97706;
+  }
+
+  .dark .recovery-cutoff {
+    color: #fde68a;
+    background-color: rgba(229, 169, 60, 0.24);
+    border-color: rgba(245, 196, 81, 0.64);
+  }
+
+  .recovery-revisitable {
+    color: #065f46;
+    background-color: #d1fae5;
+    border-color: #059669;
+  }
+
+  .dark .recovery-revisitable {
+    color: #6ee7b7;
+    background-color: rgba(16, 185, 129, 0.22);
+    border-color: rgba(52, 211, 153, 0.58);
+  }
+
+  .recovery-gba {
+    color: #5b21b6;
+    background-color: #ede9fe;
+    border-color: #7c3aed;
+  }
+
+  .dark .recovery-gba {
+    color: #d8b4fe;
+    background-color: rgba(139, 92, 246, 0.25);
+    border-color: rgba(216, 180, 254, 0.58);
+  }
+
+  /* Gate & Warning Shells */
+  .ff6-gate-pending {
+    border: 2px solid #9a6007;
+    background-color: #fffbeb;
+    color: #1f1220;
+  }
+
+  .dark .ff6-gate-pending {
+    border-color: #e5a93c;
+    background-color: rgba(120, 53, 15, 0.3);
+    color: #fdf7f0;
+  }
+
+  .ff6-gate-ponr {
+    border: 2px solid #be123c;
+    background-color: #fff1f2;
+    color: #1f1220;
+  }
+
+  .dark .ff6-gate-ponr {
+    border-color: #f43f5e;
+    background-color: rgba(136, 19, 55, 0.36);
+    color: #fdf7f0;
+  }
+
+  .ff6-gate-safe {
+    border: 2px solid #059669;
+    background-color: #ecfdf5;
+    color: #1f1220;
+  }
+
+  .dark .ff6-gate-safe {
+    border-color: #34d399;
+    background-color: rgba(6, 78, 59, 0.34);
+    color: #fdf7f0;
+  }
+
+  .ff6-ponr-banner {
+    border: 2px solid #be123c;
+    background: linear-gradient(90deg, #ffe4e6 0%, #fff1f2 100%);
+    color: #4c0519;
+  }
+
+  .dark .ff6-ponr-banner {
+    border-color: #f43f5e;
+    background: linear-gradient(90deg, rgba(136, 19, 55, 0.52) 0%, rgba(127, 29, 29, 0.36) 100%);
+    color: #ffe4e6;
+  }
+
+  .ff6-esper-banner {
+    border: 1.5px solid #0369a1;
+    background-color: #e0f2fe;
+    color: #1f1220;
+  }
+
+  .dark .ff6-esper-banner {
+    border-color: rgba(56, 189, 248, 0.62);
+    background-color: rgba(7, 89, 133, 0.34);
+    color: #fdf7f0;
+  }
+
+  /* Boss quick card accent */
+  .ff6-boss-card {
+    border: 1.5px solid #561c39;
+    background: linear-gradient(180deg, #fffdf9 0%, #f5ece2 100%);
+  }
+
+  .dark .ff6-boss-card {
+    border-color: rgba(229, 169, 60, 0.58);
+    background: linear-gradient(180deg, rgba(74, 25, 50, 0.52) 0%, rgba(18, 10, 20, 0.9) 100%);
+  }
+
+  /* Collapsible <details> styling */
+  .ff6-details {
+    border: 1px solid var(--border-subtle);
+    border-radius: 0.45rem;
+    background-color: var(--bg-panel-muted);
+    overflow: hidden;
+  }
+
+  .ff6-details > summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 0.6rem 0.85rem;
+    font-weight: 600;
+    font-size: 0.875rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    user-select: none;
+  }
+
+  .ff6-details > summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .ff6-details > summary:hover {
+    background-color: var(--bg-hover);
+  }
+
+  .ff6-details > summary:focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: -2px;
+  }
+
+  .ff6-details[open] > summary {
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  .ff6-details-chevron {
+    transition: transform 160ms ease;
+  }
+
+  .ff6-details[open] .ff6-details-chevron {
+    transform: rotate(180deg);
+  }
+
+  /* Modal backdrop */
+  .ff6-modal-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    background-color: rgba(12, 4, 15, 0.84);
+    backdrop-filter: blur(4px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+  }
+
+  .ff6-modal-backdrop-conflict {
+    z-index: 60;
+  }
+
+  /* Jump target pulse */
+  @keyframes ff6TargetFlash {
+    0% {
+      box-shadow: 0 0 0 0 rgba(229, 169, 60, 0.88);
+    }
+    70% {
+      box-shadow: 0 0 0 10px rgba(229, 169, 60, 0);
+    }
+    100% {
+      box-shadow: 0 0 0 0 rgba(229, 169, 60, 0);
+    }
+  }
+
+  .ff6-target-highlight {
+    animation: ff6TargetFlash 1.4s ease-out 2;
+    border-color: #e5a93c;
+  }
+
+  /* Bespoke Magitek Brass & Opera Velvet SVG Theme-Adaptive Classes */
+  .svg-bg-plate {
+    fill: #f2ebe2;
+    stroke: #561c39;
+  }
+
+  .dark .svg-bg-plate {
+    fill: #120a14;
+    stroke: #e5a93c;
+  }
+
+  .svg-bg-inner {
+    fill: #ffffff;
+    stroke: #8c5808;
+  }
+
+  .dark .svg-bg-inner {
+    fill: #1c1020;
+    stroke: #38bdf8;
+  }
+
+  .svg-title {
+    fill: #1f1220;
+    font-family: 'Cinzel', Georgia, serif;
+    font-weight: 700;
+  }
+
+  .dark .svg-title {
+    fill: #fdf7f0;
+  }
+
+  .svg-subtitle {
+    fill: #4a3548;
+    font-family: 'Inter', system-ui, sans-serif;
+    font-weight: 500;
+  }
+
+  .dark .svg-subtitle {
+    fill: #dec9d6;
+  }
+
+  .svg-label {
+    fill: #1f1220;
+    font-family: 'Inter', system-ui, sans-serif;
+    font-weight: 600;
+  }
+
+  .dark .svg-label {
+    fill: #fdf7f0;
+  }
+
+  .svg-mono {
+    fill: #8c5808;
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-weight: 600;
+  }
+
+  .dark .svg-mono {
+    fill: #e5a93c;
+  }
+
+  .svg-esper-mono {
+    fill: #0369a1;
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-weight: 600;
+  }
+
+  .dark .svg-esper-mono {
+    fill: #38bdf8;
+  }
+
+  .svg-route-line {
+    stroke: #561c39;
+    fill: none;
+  }
+
+  .dark .svg-route-line {
+    stroke: #e5a93c;
+  }
+
+  .svg-route-branch {
+    stroke: #8c5808;
+    fill: none;
+  }
+
+  .dark .svg-route-branch {
+    stroke: #38bdf8;
+  }
+
+  .svg-accent-stroke {
+    stroke: #c5b2a0;
+  }
+
+  .dark .svg-accent-stroke {
+    stroke: rgba(229, 169, 60, 0.36);
+  }
+
+  .svg-tier-band {
+    fill: #f6efe7;
+    stroke: #c5b2a0;
+  }
+
+  .dark .svg-tier-band {
+    fill: #26162c;
+    stroke: rgba(229, 169, 60, 0.38);
+  }
+
+  .svg-node-box {
+    fill: #ffffff;
+    stroke: #561c39;
+    transition: fill 140ms ease, stroke 140ms ease;
+  }
+
+  .dark .svg-node-box {
+    fill: #231429;
+    stroke: #c49034;
+  }
+
+  .svg-node-done {
+    fill: #d1fae5;
+    stroke: #059669;
+  }
+
+  .dark .svg-node-done {
+    fill: rgba(6, 95, 70, 0.48);
+    stroke: #34d399;
+  }
+
+  .svg-node-active {
+    fill: #fef3c7;
+    stroke: #8c5808;
+  }
+
+  .dark .svg-node-active {
+    fill: rgba(229, 169, 60, 0.24);
+    stroke: #e5a93c;
+  }
+
+  .svg-node-ponr {
+    fill: #fff1f2;
+    stroke: #be123c;
+  }
+
+  .dark .svg-node-ponr {
+    fill: rgba(136, 19, 55, 0.44);
+    stroke: #f43f5e;
+  }
+
+  .svg-ponr-badge {
+    fill: #be123c;
+  }
+
+  .dark .svg-ponr-badge {
+    fill: #be123c;
+  }
+
+  .svg-ponr-text {
+    fill: #ffffff;
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-weight: 700;
+  }
+
+  .dark .svg-ponr-text {
+    fill: #ffffff;
+  }
+
+  .svg-choice-badge {
+    fill: #0369a1;
+  }
+
+  .dark .svg-choice-badge {
+    fill: #38bdf8;
+  }
+
+  .svg-choice-text {
+    fill: #ffffff;
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-weight: 700;
+  }
+
+  .dark .svg-choice-text {
+    fill: #120a14;
+  }
+
+  .svg-node-btn {
+    cursor: pointer;
+  }
+
+  .svg-node-btn:hover .svg-node-box,
+  .svg-node-btn:focus-visible .svg-node-box {
+    stroke: #8c5808;
+    stroke-width: 2.4;
+  }
+
+  .dark .svg-node-btn:hover .svg-node-box,
+  .dark .svg-node-btn:focus-visible .svg-node-box {
+    stroke: #38bdf8;
+    stroke-width: 2.4;
+  }
+
+  /* Era & Esper Stat-Group Orbs in SVGs */
+  .svg-era-wob-early {
+    fill: #059669;
+  }
+
+  .dark .svg-era-wob-early {
+    fill: #34d399;
+  }
+
+  .svg-era-wob-late {
+    fill: #b45309;
+  }
+
+  .dark .svg-era-wob-late {
+    fill: #e5a93c;
+  }
+
+  .svg-era-wor {
+    fill: #0284c7;
+  }
+
+  .dark .svg-era-wor {
+    fill: #38bdf8;
+  }
+
+  .svg-era-tower {
+    fill: #be123c;
+  }
+
+  .dark .svg-era-tower {
+    fill: #f43f5e;
+  }
+
+  .svg-stat-strength {
+    fill: #c2410c;
+  }
+
+  .dark .svg-stat-strength {
+    fill: #fb923c;
+  }
+
+  .svg-stat-magic {
+    fill: #6d28d9;
+  }
+
+  .dark .svg-stat-magic {
+    fill: #c084fc;
+  }
+
+  .svg-stat-speed {
+    fill: #0284c7;
+  }
+
+  .dark .svg-stat-speed {
+    fill: #38bdf8;
+  }
+
+  .svg-stat-utility {
+    fill: #059669;
+  }
+
+  .dark .svg-stat-utility {
+    fill: #34d399;
+  }
+
+  /* Progress meter track & fill inside EsperMagiciteMatrixSchematic */
+  .svg-meter-track {
+    fill: #e5d8ca;
+  }
+
+  .dark .svg-meter-track {
+    fill: #120a14;
+  }
+
+  .svg-meter-fill {
+    fill: #561c39;
+  }
+
+  .dark .svg-meter-fill {
+    fill: #e5a93c;
+  }
+
+  .svg-meter-fill-done {
+    fill: #059669;
+  }
+
+  .dark .svg-meter-fill-done {
+    fill: #38bdf8;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .ff6-target-highlight {
+    animation: none;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+  }
+}

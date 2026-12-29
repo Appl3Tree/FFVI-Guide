@@ -91,6 +91,7 @@ export interface InlineShopStop {
 export interface RoutePickupCheck {
   id: string;
   label: string;
+  spoilerLabel?: string;
   location: string;
   category:
     | 'chest-sweep'
@@ -103,12 +104,15 @@ export interface RoutePickupCheck {
     | 'wayfarer';
   recovery: RecoveryStatus;
   note?: string;
+  spoilerNote?: string;
 }
 
 export interface PreCutoffGate {
   id: string;
   title: string;
+  spoilerTitle?: string;
   warning: string;
+  spoilerWarning?: string;
   recovery: RecoveryStatus;
   isPermanentPonr: boolean;
   requiredCheckIds: readonly string[];
@@ -281,8 +285,11 @@ export interface ColiseumTradeEntry {
   id: string;
   wager: string;
   opponent: string;
+  spoilerOpponent?: string;
   prize: string;
+  spoilerPrize?: string;
   chainNote: string;
+  spoilerChainNote?: string;
   priority: 'S' | 'A' | 'B';
 }
 
@@ -361,17 +368,36 @@ export interface TopRageEntry {
   whyMeta: string;
 }
 
+export interface RageEncyclopediaEntry {
+  id: string;
+  no: number;
+  monster: string;
+  bestiaryNo?: string;
+  isNonBestiary?: boolean;
+  isStarting?: boolean;
+  isMetaTop20?: boolean;
+  isBossRage?: boolean;
+  teachesLore?: boolean;
+  specialAbility: string;
+  veldtNote: string;
+  primaryArea: string;
+  isMissable: boolean;
+  missableCutoff?: string;
+}
+
 export interface AchievementEntry {
   id: string;
   name: string;
   spoilerName?: string;
   description: string;
+  spoilerDescription?: string;
   category: 'story' | 'espers' | 'abilities' | 'exploration' | 'bestiary' | 'combat' | 'platinum';
   psGrade: 'Platinum' | 'Gold' | 'Silver' | 'Bronze';
   xboxGamerscore: number | null;
   missable: boolean;
   secret?: boolean;
   howToUnlock: string;
+  spoilerHowToUnlock?: string;
   linkedView: ActiveView;
   linkedAnchor?: string;
   checkId: string;
