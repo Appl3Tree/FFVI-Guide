@@ -1,0 +1,28 @@
+# Final Fantasy VI · Magitek Opera 100% Guide — Architecture & Visual Specification
+
+## 1. Visual Identity & Authentic FF VI Menu Aesthetic
+- **Theme Concept:** **Magitek Steampunk Brass & Opera Velvet** — honoring FF VI's Narshe Magitek Armor, Vector brass gearwork, Maria & Draco Opera crimson velvet, and glowing Esper Magicite crystals.
+- **Dark Theme (`Opera Velvet & Brass` — Default):**
+  - Canvas `#120a14` (obsidian-plum velvet), Window Surface `#1c1020` / `#26162c`, Header Gradient `#4a1932 → #260d1b`, Magitek Brass-Gold `#e5a93c`, Esper Ice-Cyan `#38bdf8`, Warring Triad Crimson PONR Alert `#f43f5e`, Ink `#fdf7f0` / `#dec9d6` (WCAG AA `≥4.5:1`).
+- **Light Theme (`Narshe Snow & Parchment`):**
+  - Canvas `#faf7f2` (warm ivory-parchment), Window Surface `#ffffff` / `#f2ebe2`, Opera Velvet Header `#561c39 → #351023`, Antique Brass `#8c5808`, Charcoal-Plum Ink `#1f1220` / `#4a3548`, Crimson Alert `#be123c` (WCAG AA `≥4.5:1`, non-text focus/borders `≥3:1`).
+- **Typography:** Self-hosted `latin`-only `@fontsource/cinzel`, `@fontsource/inter`, `@fontsource/jetbrains-mono` (0 `latin-ext`).
+- **Zero Inline Styles:** Strict CSP `style-src 'self'` with **0** `style=` or `.style.` anywhere in `src/` or `index.html`.
+
+## 2. Bespoke Verified Custom Inline SVGs (3)
+1. **`MagitekOperaCrest.tsx`** — Brass Magitek gear ring framing an Esper Magicite crystal prism (sanitized `useId()` `<defs>`).
+2. **`BalanceToRuinRouteSchematic.tsx`** (`<svg role="group">`) — Verified 24-stop **World of Balance → Floating Continent [WAIT FOR SHADOW!] → World of Ruin → Kefka's Tower 3-Party Split** PONR schematic with distinct non-truncated node labels and crimson `PONR` badges.
+3. **`EsperMagiciteMatrixSchematic.tsx`** (`<svg role="group">`) — Interactive **27 Pixel Remaster Espers & PR v1.1.0+ Level-Up Stat Bonus Matrix** (Strength/HP, Magic/MP, Speed [`Odin` & `Raiden` both +2 Speed in PR v1.1.0+], Utility/Ultimate), marking missable `Ifrit`/`Shiva`, `Odin → Raiden` conversion, `Ragnarok` Sword vs. Esper choice, and `25/27` `Magicite Completionist` threshold.
+
+## 3. Navigation & 7 Companion Views (`ActiveView` — Full Gate 0 GameFAQs Parity)
+1. `operahub` — **Magitek Opera Hub** (True 100% progress, Next PONR Cutoff card, Playstyle selector, Resume Focus Mode CTA, `BalanceToRuinRouteSchematic`, Missables Watch [88 Chests, 16 Hidden, 103 Bestiary, Wait for Shadow, Water Harmony, 8 Legendary Dragons, 25/27 Espers], Edition toggle).
+2. `walkthrough` — **Walkthrough** (24 chronological stops across WOB, Floating Continent, WOR & Kefka's Tower; Focus Mode + Wake Lock; inline Boss Quick-Cards; inline Shops; inline Pickups; Imperial Banquet 93-pt table, Opera lines, Zozo `6:10:50`, Cid Fish Survival, Cursed Shield 256 battles, 8 Dragons, Kefka's Tower 3-party split with Strago in Party 3 for `Force Field`; live `evaluateGate`-guarded `PreCutoffGateCard` on both `"Complete Step & Advance"` and header `"Mark Stop Complete"`; passive `"Preview Next"`; lazily mounted Bestiary `<details>`).
+3. `chests` — **Chests, Items & Coliseum** (All **214** Chests [`88` missable] + **50** Hidden Items [`16` missable] with WOB→WOR Upgrade Containers table [Narshe Mines Ribbon! South Figaro Cave/Town — confirming leaving unopened does NOT hurt 214/50!]; **Dragon's Neck Coliseum** Top 22+ Trades & Betting Chains; **8 Legendary Dragons** tracker; lazy-loaded `itemsEncyclopedia.ts` with `Battle-Usable` / Breakable Rods filter & 100% bidirectional drops/steals!).
+4. `party` — **14 Heroes & Sub-Abilities** (All **14 Playable Characters** with WOB/WOR recruitment, base stats, unique command mechanics & PR fixes, PLUS a 6-tab **Sub-Ability Reference** covering **8 Sabin Blitzes**, **8 Cyan Bushidos**, **8 Edgar Tools**, **24 Strago Lores** [`Force Field` missable], **8 Mog Dances** [`Water Harmony` WOB-only], and **Setzer Slots `Master Gambler` + Top 20 Gau Rages & Veldt Mechanics**!).
+5. `espers` — **27 Espers, 54 Spells & Shops** (`EsperMagiciteMatrixSchematic`, all **27 PR Espers** with PR v1.1.0+ Lv-up stat bonuses & spell learn rates, all **54 PR Spells** [White/Black/Grey + Terra/Celes natural levels], and complete **WOB & WOR Town Shops** with Edgar's 50% Figaro/WOR South Figaro discount & closing WOB shop warnings!).
+6. `bestiary` — **Bestiary** (Lazy-loaded **346/346** PR entries `#001–#346` [`262` normal + `84` bosses], bounded initial rendering [60/page], `103` one-run missables + `4` non-Veldt kill-on-sight banner [`Apparition`, `Phantom Train Siegfried`, `Mega Armor`, `Naude`], `#238` Coliseum Siegfried Megalixir rule, `#195` Zone Eater kill-1-then-inhale rule, and PR shared-bestiary persistence note).
+7. `achievements` — **Trophies & Editions** (All **37** PS4/Steam Trophies [`1P/4G/14S/18B = 1,350 pts`] vs. **36** Xbox [`1,000G`] toggle, `Master Gambler` `7-7-7` vs `7-7-BAR` guide, `Magicite Completionist` `25/27` threshold, and PR vs. GBA Advance Dragon's Den / Soul Shrine / 4 Bonus Espers / Kaiser Dragon / Omega Weapon deltas).
+
+## 4. Hardened Core & Cold-Load Hygiene (Inherited from Post-Remediation FFV-Guide)
+- `VITE_GUIDE_SLUG=ff6`, `STORAGE_KEY = 'ff6Guide.state.v2'`, `THEME_MIRROR_KEY = 'ff6-guide-theme'`, companion key `'ff-guides:companion:ff6'`, `ff6Guide.cloudSessionHint.v1` signed-out Firebase deferral.
+- Session-scoped `runSessionScopedWrite`, `shouldPushLocalPreferences`, single production `evaluateGate` in `src/data/progressIds.ts`, `prefers-reduced-motion`, WCAG AA `≥3:1` non-text focus/input borders, bounded modals & sticky sidebar, `SVGElement` focus restoration, `React.memo` list cards, and `0 B` cold-load `firebase`/`bestiary`/`items`/`latin-ext`.
