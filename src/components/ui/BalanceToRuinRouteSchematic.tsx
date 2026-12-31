@@ -104,16 +104,6 @@ function shortNodeLabel(step: WalkthroughStep, spoilerSafe: boolean): string {
   return acc || cleaned.slice(0, 18);
 }
 
-function nodeFooterLeft(step: WalkthroughStep, spoilerSafe: boolean): string {
-  if (step.missableChestCount > 0) {
-    return `${step.missableChestCount}m chests`;
-  }
-  if (step.missableHiddenCount > 0) {
-    return `${step.missableHiddenCount}m hidden`;
-  }
-  return eraShortLabel(step.eraTag, spoilerSafe);
-}
-
 export function BalanceToRuinRouteSchematic({
   steps,
   checked,
@@ -138,9 +128,9 @@ export function BalanceToRuinRouteSchematic({
     <div className="w-full overflow-x-auto">
       <svg
         viewBox="0 0 980 656"
-        className="h-auto w-full min-w-[700px] select-none"
+        className="h-auto w-full min-w-[900px] select-none"
         role="group"
-        aria-label="Interactive Final Fantasy VI 24-Stop Point-of-No-Return Route Schematic showing all chronological stops and permanent cutoff locks"
+        aria-label="Interactive Final Fantasy VI route with 24 stops and one-time cutoffs"
         xmlns="http://www.w3.org/2000/svg"
       >
         <defs>
@@ -157,39 +147,18 @@ export function BalanceToRuinRouteSchematic({
           </marker>
         </defs>
 
-        {/* Outer Magitek Brass Plate */}
-        <rect
-          x="6"
-          y="6"
-          width="968"
-          height="644"
-          rx="12"
-          strokeWidth="2.2"
-          className="svg-bg-plate"
-        />
-        <rect
-          x="12"
-          y="12"
-          width="956"
-          height="632"
-          rx="9"
-          strokeWidth="1.2"
-          className="svg-bg-inner"
-        />
+        <rect x="6" y="6" width="968" height="644" rx="12" className="svg-bg-plate" />
 
         {/* Header */}
-        <text x="28" y="38" fontSize="13.8" className="svg-title">
+        <text x="28" y="38" fontSize="15" className="svg-title">
           {spoilerSafe
-            ? 'ACT I TO FINAL TOWER — 24-STOP PONR ROUTE SCHEMATIC'
-            : "BALANCE · FLOATING CONTINENT · RUIN · KEFKA'S TOWER — 24-STOP PONR"}
+            ? 'Act I to Final Tower — Route & Cutoffs'
+            : "World of Balance to Kefka's Tower — Route & Cutoffs"}
         </text>
-        <text x="952" y="38" fontSize="10" textAnchor="end" className="svg-mono">
-          CHRONOLOGICAL ROUTE · NOT A GEOGRAPHIC MAP
-        </text>
-        <text x="28" y="58" fontSize="11" className="svg-subtitle">
-          24 Verified Stops · {TOTAL_CHESTS} Chests ({TOTAL_MISSABLE_CHESTS} Missable) ·{' '}
-          {TOTAL_HIDDEN_ITEMS} Hidden Items ({TOTAL_MISSABLE_HIDDEN} Missable) · Click any stop to
-          jump
+        <text x="28" y="58" fontSize="13" className="svg-subtitle">
+          24 stops · {TOTAL_CHESTS} chests ({TOTAL_MISSABLE_CHESTS} missable) ·{' '}
+          {TOTAL_HIDDEN_ITEMS} hidden items ({TOTAL_MISSABLE_HIDDEN} missable) · Select a stop to
+          open it
         </text>
         <line
           x1="28"
@@ -245,27 +214,31 @@ export function BalanceToRuinRouteSchematic({
         {positions.map(({ step, x, y }) => {
           const isDone = Boolean(checked[step.checkId]);
           const isActive = activeStepId === step.id;
-          const ponr = Boolean(step.gate?.isPermanentPonr || step.isOneTimeDungeon);
+          const hasCutoff = step.gate?.isPermanentPonr || step.isOneTimeDungeon;
 
           const boxClass = isActive
             ? 'svg-node-box svg-node-active'
             : isDone
               ? 'svg-node-box svg-node-done'
-              : ponr
+              : hasCutoff
                 ? 'svg-node-box svg-node-ponr'
                 : 'svg-node-box';
 
           const orderTag = `#${String(step.order).padStart(2, '0')}`;
           const displayTitle = spoilerSafe ? step.title : (step.spoilerTitle ?? step.title);
-          const footerLeft = nodeFooterLeft(step, spoilerSafe);
-          const footerRight = isDone ? 'DONE' : `${step.cumulativeChests}/${TOTAL_CHESTS}`;
+          const missableCount = step.missableChestCount + step.missableHiddenCount;
+          const missableDetails = missableCount
+            ? ` · ${step.missableChestCount} missable chests, ${step.missableHiddenCount} missable hidden items`
+            : '';
+          const footerLeft = missableCount ? `${missableCount} missable` : eraShortLabel(step.eraTag, spoilerSafe);
+          const footerRight = isDone ? 'Cleared' : `${step.cumulativeChests}/${TOTAL_CHESTS}`;
 
           return (
             <g
               key={step.id}
               role="button"
               tabIndex={0}
-              aria-label={`Jump to step ${step.order}: ${displayTitle}${ponr ? ' (Permanent Point of No Return)' : ''} (${step.cumulativeChests} of ${TOTAL_CHESTS} chests)`}
+              aria-label={`Jump to step ${step.order}: ${displayTitle}${hasCutoff ? ' (One-Time Cutoff)' : ''} (${step.cumulativeChests} of ${TOTAL_CHESTS} chests${missableDetails})`}
               className="svg-node-btn"
               onClick={() => onSelectStep(step.id)}
               onKeyDown={(e) => {
@@ -276,7 +249,7 @@ export function BalanceToRuinRouteSchematic({
               }}
             >
               <title>
-                {`Step ${step.order}: ${displayTitle} (${step.location}) — ${step.cumulativeChests}/${TOTAL_CHESTS} chests, ${step.cumulativeHiddenItems}/${TOTAL_HIDDEN_ITEMS} hidden${ponr ? ' · PERMANENT PONR' : ''}`}
+                {`Step ${step.order}: ${displayTitle} (${step.location}) — ${step.cumulativeChests}/${TOTAL_CHESTS} chests, ${step.cumulativeHiddenItems}/${TOTAL_HIDDEN_ITEMS} hidden${missableDetails}${hasCutoff ? ' · One-Time Cutoff' : ''}`}
               </title>
 
               <rect
@@ -285,51 +258,49 @@ export function BalanceToRuinRouteSchematic({
                 width={NODE_W}
                 height={NODE_H}
                 rx="7"
-                strokeWidth={isActive ? '2.4' : ponr ? '1.9' : '1.4'}
+                strokeWidth={isActive ? '2.4' : '1'}
                 className={boxClass}
               />
 
               {/* Top Row */}
               <circle cx={x + 13} cy={y + 15} r="4.5" className={eraOrbClass(step.eraTag)} />
-              <text x={x + 23} y={y + 19} fontSize="10" className="svg-mono">
+              <text x={x + 23} y={y + 19} fontSize="12" className="svg-mono">
                 {orderTag}
               </text>
 
-              {ponr && (
+              {hasCutoff && (
                 <g aria-hidden="true">
                   <rect
-                    x={x + NODE_W - 46}
+                    x={x + NODE_W - 64}
                     y={y + 7}
-                    width="38"
-                    height="15"
+                    width="56"
+                    height="18"
                     rx="4"
                     className="svg-ponr-badge"
                   />
                   <text
-                    x={x + NODE_W - 27}
-                    y={y + 17.5}
-                    fontSize="8.5"
+                    x={x + NODE_W - 36}
+                    y={y + 20}
+                    fontSize="12"
                     textAnchor="middle"
                     className="svg-ponr-text"
                   >
-                    PONR
+                    Cutoff
                   </text>
                 </g>
               )}
 
-              {/* Middle Row — Guaranteed distinct, non-truncated label */}
-              <text x={x + 10} y={y + 43} fontSize="10.8" className="svg-label">
+              <text x={x + 10} y={y + 43} fontSize="13" className="svg-label">
                 {shortNodeLabel(step, spoilerSafe)}
               </text>
 
-              {/* Bottom Row */}
-              <text x={x + 10} y={y + 62} fontSize="9.2" className="svg-subtitle">
+              <text x={x + 10} y={y + 62} fontSize="12" className="svg-subtitle">
                 {footerLeft}
               </text>
               <text
                 x={x + NODE_W - 10}
                 y={y + 62}
-                fontSize="9.2"
+                fontSize="12"
                 textAnchor="end"
                 className="svg-mono"
               >
@@ -339,27 +310,19 @@ export function BalanceToRuinRouteSchematic({
           );
         })}
 
-        {/* 25th Slot: Compact Critical PONR Locks Card */}
+        {/* Key Cutoffs */}
         <g aria-hidden="true">
-          <rect
-            x="784"
-            y="498"
-            width={NODE_W}
-            height={NODE_H}
-            rx="7"
-            strokeWidth="1.5"
-            className="svg-tier-band"
-          />
-          <text x="796" y="516" fontSize="9.2" className="svg-mono">
-            CRITICAL PONR LOCKS
+          <rect x="784" y="498" width={NODE_W} height={NODE_H} rx="7" className="svg-tier-band" />
+          <text x="796" y="516" fontSize="12" className="svg-mono">
+            Key Cutoffs
           </text>
-          <text x="796" y="532" fontSize="8.7" className="svg-subtitle">
+          <text x="796" y="532" fontSize="12" className="svg-subtitle">
             #05 Train · #08 Factory
           </text>
-          <text x="796" y="546" fontSize="8.7" className="svg-subtitle">
+          <text x="796" y="546" fontSize="12" className="svg-subtitle">
             {spoilerSafe ? '#14 Sky Cutoff (Wait!)' : '#14 Wait for Shadow!'}
           </text>
-          <text x="796" y="560" fontSize="8.7" className="svg-subtitle">
+          <text x="796" y="560" fontSize="12" className="svg-subtitle">
             #16 Tzen · #21 Dreamscape
           </text>
         </g>
@@ -376,40 +339,40 @@ export function BalanceToRuinRouteSchematic({
             opacity="0.7"
           />
           <circle cx="38" cy="614" r="5" className="svg-era-wob-early" />
-          <text x="49" y="618" fontSize="10" className="svg-subtitle">
+          <text x="49" y="618" fontSize="12" className="svg-subtitle">
             {spoilerSafe ? 'Act I Early' : 'WOB Early'}
           </text>
 
           <circle cx="144" cy="614" r="5" className="svg-era-wob-late" />
-          <text x="155" y="618" fontSize="10" className="svg-subtitle">
+          <text x="155" y="618" fontSize="12" className="svg-subtitle">
             {spoilerSafe ? 'Act I Late' : 'WOB Late'}
           </text>
 
           <circle cx="246" cy="614" r="5" className="svg-era-wor" />
-          <text x="257" y="618" fontSize="10" className="svg-subtitle">
+          <text x="257" y="618" fontSize="12" className="svg-subtitle">
             {spoilerSafe ? 'Act II Overworld' : 'World of Ruin'}
           </text>
 
           <circle cx="380" cy="614" r="5" className="svg-era-tower" />
-          <text x="391" y="618" fontSize="10" className="svg-subtitle">
+          <text x="391" y="618" fontSize="12" className="svg-subtitle">
             {spoilerSafe ? 'Final Tower' : "Kefka's Tower"}
           </text>
 
-          <rect x="494" y="606" width="38" height="15" rx="4" className="svg-ponr-badge" />
-          <text x="513" y="616.5" fontSize="8.5" textAnchor="middle" className="svg-ponr-text">
-            PONR
+          <rect x="494" y="605" width="56" height="18" rx="4" className="svg-ponr-badge" />
+          <text x="522" y="618" fontSize="12" textAnchor="middle" className="svg-ponr-text">
+            Cutoff
           </text>
-          <text x="540" y="618" fontSize="10" className="svg-subtitle">
-            Permanent Cutoff
+          <text x="558" y="618" fontSize="12" className="svg-subtitle">
+            One-Time Cutoff
           </text>
 
           <rect x="668" y="606" width="16" height="15" rx="3" strokeWidth="1.5" className="svg-node-box svg-node-done" />
-          <text x="691" y="618" fontSize="10" className="svg-subtitle">
+          <text x="691" y="618" fontSize="12" className="svg-subtitle">
             Cleared
           </text>
 
           <rect x="754" y="606" width="16" height="15" rx="3" strokeWidth="2" className="svg-node-box svg-node-active" />
-          <text x="777" y="618" fontSize="10" className="svg-subtitle">
+          <text x="777" y="618" fontSize="12" className="svg-subtitle">
             Current Stop
           </text>
         </g>

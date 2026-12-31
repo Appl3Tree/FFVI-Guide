@@ -94,7 +94,7 @@ export function SyncConflictModal({
             </div>
 
             <div className="ff6-panel space-y-1.5 p-3">
-              <p className="font-display text-xs font-bold uppercase tracking-wide text-esper">
+              <p className="font-display text-xs font-bold uppercase tracking-wide text-brass">
                 Cloud Save
               </p>
               <p className="font-mono text-sm font-bold text-ink">{cloudCount} checked</p>

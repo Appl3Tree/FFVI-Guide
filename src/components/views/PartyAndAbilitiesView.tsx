@@ -103,7 +103,7 @@ const CharacterCard = memo(function CharacterCard({
           />
         }
         badge={<RecoveryBadge status={hero.recovery} compact />}
-        subtitle={<span className="font-mono text-[11px] text-esper">{hero.baseStats}</span>}
+        subtitle={<span className="font-mono text-[11px] text-ink-muted">{hero.baseStats}</span>}
       />
 
       <div className="space-y-1.5 px-1 text-xs">
@@ -126,8 +126,8 @@ const CharacterCard = memo(function CharacterCard({
         <p className="leading-relaxed text-ink-secondary">
           <strong className="text-ink">Command Mechanics:</strong> {hero.commandMechanics}
         </p>
-        <p className="rounded border border-sky-700/35 bg-sky-500/10 px-2.5 py-1.5 text-ink-secondary">
-          <strong className="text-esper">PR Fix / Buff:</strong> {hero.prFixNote}
+        <p className="ff6-panel-muted px-2.5 py-1.5 text-ink-secondary">
+          <strong className="text-ink-muted">PR Fix / Buff:</strong> {hero.prFixNote}
         </p>
       </div>
     </article>
@@ -442,7 +442,7 @@ export function PartyAndAbilitiesView({
 
         <div className="space-y-4 p-4 sm:p-5">
           <progress
-            className="ff6-progress ff6-progress-opera"
+            className="ff6-progress"
             value={recruitedCount}
             max={Math.max(PARTY_CHARACTERS.length, 1)}
             aria-label="Playable heroes recruited"
@@ -464,7 +464,8 @@ export function PartyAndAbilitiesView({
               <strong className="text-ink">Mog</strong> in Narshe and teach{' '}
               <strong className="text-ink">Water Harmony</strong> in Act I (Serpent Trench / Lethe
               River — GBA&apos;s Leviathan rematch does not exist in PR); (3) Put{' '}
-              <strong className="text-ink">Strago</strong> in Party 3 in the Final Tower to learn{' '}
+              <strong className="text-ink">Strago</strong> in the Final Tower party taking the west
+              door (normally Party 1) to learn{' '}
               <strong className="text-ink">Force Field</strong> from Fiend (#334).
               {platform === 'gba-advance'
                 ? ' (GBA Advance adds 14 character-specific ultimate weapons inside Dragons Den.)'
@@ -501,8 +502,7 @@ export function PartyAndAbilitiesView({
         </div>
       </section>
 
-      {/* 14 Playable Character Dossiers */}
-      <section className="grid gap-3 md:grid-cols-2" aria-label="Playable character dossiers">
+      <section className="grid gap-3 md:grid-cols-2" aria-label="Playable character details">
         {visibleHeroes.length === 0 ? (
           <div className="ff6-window col-span-full p-8 text-center">
             <Users className="mx-auto h-7 w-7 text-ink-muted" aria-hidden="true" />
@@ -599,7 +599,7 @@ export function PartyAndAbilitiesView({
               aria-labelledby="ff6-tab-sub-ability-blitz"
               className="space-y-3"
             >
-              <p className="ff6-esper-banner rounded-md p-3 text-xs leading-relaxed">
+              <p className="ff6-panel-muted rounded-md p-3 text-xs leading-relaxed">
                 <strong className="text-ink">PR Blitz QoL:</strong> Incorrect inputs reset cleanly
                 before confirming (never wastes Sabin&apos;s turn!), cardinal directions substitute
                 for diagonals (<span className="font-mono">↓ ↙ ←</span> ={' '}
@@ -638,7 +638,7 @@ export function PartyAndAbilitiesView({
                         <td className="whitespace-nowrap py-2 pr-3 font-mono text-ink-secondary">
                           {b.learnLevel}
                         </td>
-                        <td className="whitespace-nowrap py-2 pr-3 font-mono font-bold text-esper">
+                        <td className="whitespace-nowrap py-2 pr-3 font-mono font-bold text-ink-muted">
                           {b.input}
                         </td>
                         <td className="whitespace-nowrap py-2 pr-3">
@@ -671,7 +671,7 @@ export function PartyAndAbilitiesView({
               aria-labelledby="ff6-tab-sub-ability-bushido"
               className="space-y-3"
             >
-              <p className="ff6-esper-banner rounded-md p-3 text-xs leading-relaxed">
+              <p className="ff6-panel-muted rounded-md p-3 text-xs leading-relaxed">
                 <strong className="text-ink">PR Bushido Rework:</strong> Pick any Bushido directly
                 from the menu — party ATB continues flowing while Cyan charges! Clearing{' '}
                 <strong className="text-ink">Cyan&apos;s Dreamscape</strong> in Doma Castle unlocks
@@ -711,7 +711,7 @@ export function PartyAndAbilitiesView({
                         <td className="whitespace-nowrap py-2 pr-3 font-mono text-ink-secondary">
                           {b.learnLevel}
                         </td>
-                        <td className="whitespace-nowrap py-2 pr-3 font-mono text-esper">
+                        <td className="whitespace-nowrap py-2 pr-3 font-mono text-ink-muted">
                           {b.chargeTime}
                         </td>
                         <td className="py-2 text-ink-secondary">{b.effect}</td>
@@ -745,7 +745,7 @@ export function PartyAndAbilitiesView({
                 max={TOOLS.length}
                 aria-label="Edgar Tools owned"
               />
-              <p className="ff6-esper-banner rounded-md p-3 text-xs leading-relaxed">
+              <p className="ff6-panel-muted rounded-md p-3 text-xs leading-relaxed">
                 <strong className="text-ink">Master Mechanist (All 8 Tools):</strong> Remember{' '}
                 <strong className="text-ink">Zozo Clock 6:10:50</strong> for{' '}
                 <span className="font-mono">Chainsaw</span> and the hidden switch room in{' '}
@@ -850,7 +850,7 @@ export function PartyAndAbilitiesView({
                 </span>
               </div>
               <progress
-                className="ff6-progress ff6-progress-esper"
+                className="ff6-progress"
                 value={loresDone}
                 max={LORES.length}
                 aria-label="Strago Lores learned"
@@ -864,8 +864,9 @@ export function PartyAndAbilitiesView({
                 <p className="leading-relaxed text-ink-secondary">
                   <strong className="text-ink">ONLY 1 Permanently Missable Lore:</strong>{' '}
                   <strong className="text-ink">Force Field</strong> is exclusive to one-time boss{' '}
-                  <strong className="text-ink">Fiend (#334)</strong> — assign Strago to Party 3 in
-                  the Final Tower! <strong className="text-ink">Dark Force</strong> teaches 20 of 24
+                  <strong className="text-ink">Fiend (#334)</strong> — send Strago through the west
+                  door after the Final Tower weight puzzle (normally Party 1), then wait for Fiend to
+                  cast it before winning. <strong className="text-ink">Dark Force</strong> teaches 20 of 24
                   Lores, and <strong className="text-ink">Hidon</strong> respawns via Gungho in
                   Thamasa for <strong className="text-ink">Grand Delta</strong>. Trophy{' '}
                   <span className="font-mono">Master Blue Mage</span> requires 20/24.
@@ -964,7 +965,7 @@ export function PartyAndAbilitiesView({
                               {lore.name}
                             </label>
                           </td>
-                          <td className="whitespace-nowrap py-2 pr-3 font-mono font-bold text-esper">
+                          <td className="whitespace-nowrap py-2 pr-3 font-mono font-bold text-ink-muted">
                             {lore.mp}
                           </td>
                           <td className="whitespace-nowrap py-2 pr-3">
@@ -1005,7 +1006,7 @@ export function PartyAndAbilitiesView({
                 </span>
               </div>
               <progress
-                className="ff6-progress ff6-progress-opera"
+                className="ff6-progress"
                 value={dancesDone}
                 max={DANCES.length}
                 aria-label="Mog Dances learned"
@@ -1091,7 +1092,7 @@ export function PartyAndAbilitiesView({
                               {d.name}
                             </label>
                           </td>
-                          <td className="whitespace-nowrap py-2 pr-3 font-mono text-esper">
+                          <td className="whitespace-nowrap py-2 pr-3 font-mono text-ink-muted">
                             {d.terrain}
                           </td>
                           <td className="whitespace-nowrap py-2 pr-3">
@@ -1121,7 +1122,7 @@ export function PartyAndAbilitiesView({
                 <h3 className="font-display text-base font-bold text-ink">
                   Setzer&apos;s Slots — All 8 Reel Payouts &amp; Master Gambler (7-7-7) Guide
                 </h3>
-                <p className="ff6-esper-banner rounded-md p-3 text-xs leading-relaxed">
+                <p className="ff6-panel-muted rounded-md p-3 text-xs leading-relaxed">
                   <strong className="text-ink">Master Gambler PR Strategy:</strong> Manual{' '}
                   <strong className="text-ink">Pause-Buffer</strong>: Pause when{' '}
                   <span className="font-mono">Chocobo</span> hits the payline on Reels 1 &amp; 2
@@ -1161,7 +1162,7 @@ export function PartyAndAbilitiesView({
                               </span>
                             )}
                           </td>
-                          <td className="whitespace-nowrap py-2 pr-3 font-mono text-esper">
+                          <td className="whitespace-nowrap py-2 pr-3 font-mono text-ink-muted">
                             {slot.autoOdds}
                           </td>
                           <td className="py-2 text-ink-secondary">{slot.effect}</td>
@@ -1172,13 +1173,13 @@ export function PartyAndAbilitiesView({
                 </div>
               </div>
 
-              {/* Complete Lazy-Loaded 252 Pixel Remaster Gau Rage Catalog */}
+              {/* Gau Rage Catalog */}
               <div className="space-y-3 border-t ff6-divider pt-5">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <h3 className="font-display text-base font-bold text-ink">
                     Complete {TOTAL_PR_RAGES} Pixel Remaster Gau Rages &amp; 55-Pack Veldt Catalog
                   </h3>
-                  <span className="font-mono text-xs text-esper">
+                  <span className="font-mono text-xs text-ink-muted">
                     PR Buff: 75% Special / 25% Attack · 252 Total (50 for Master of the Wild)
                   </span>
                 </div>
@@ -1321,7 +1322,7 @@ export function PartyAndAbilitiesView({
                                     )}
                                   </span>
                                 </td>
-                                <td className="whitespace-nowrap py-2 pr-3 font-mono font-bold text-esper">
+                                <td className="whitespace-nowrap py-2 pr-3 font-mono font-bold text-ink-muted">
                                   <span>{rage.specialAbility}</span>
                                   {rage.teachesLore && (
                                     <span className="ml-1.5 ff6-pill magic-grey">Lore</span>
@@ -1350,7 +1351,7 @@ export function PartyAndAbilitiesView({
                                     <button
                                       type="button"
                                       onClick={() => onJumpToBestiary(rage.bestiaryNo!)}
-                                      className="inline-flex min-h-6 items-center gap-1 rounded border border-rose-800/45 bg-amber-500/15 px-2 py-0.5 font-mono text-[11px] font-semibold text-ink hover:bg-amber-500/25 dark:border-sky-300/45"
+                                      className="inline-flex min-h-6 items-center gap-1 rounded border border-rose-800/45 bg-amber-500/15 px-2 py-0.5 font-mono text-[11px] font-semibold text-ink hover:bg-amber-500/25 dark:border-amber-300/45"
                                     >
                                       <BookOpen className="h-3 w-3" aria-hidden="true" />
                                       <span>#{rage.bestiaryNo}</span>

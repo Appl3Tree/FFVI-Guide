@@ -401,7 +401,7 @@ export default function App() {
             </span>
           </div>
           <progress
-            className="ff6-progress ff6-progress-opera"
+            className="ff6-progress"
             value={playstyleSummary.done}
             max={Math.max(playstyleSummary.total, 1)}
             aria-label="Sidebar playstyle progress"
@@ -429,7 +429,7 @@ export default function App() {
                     <span
                       aria-hidden="true"
                       className={`w-3 font-mono text-xs font-bold ${
-                        isActive ? 'text-esper' : 'opacity-0'
+                        isActive ? 'text-brass' : 'opacity-0'
                       }`}
                     >
                       ▸
@@ -447,7 +447,7 @@ export default function App() {
         </ul>
       </nav>
 
-      {/* Next PONR / Cutoff Gate Quick Status */}
+      {/* Next Cutoff */}
       {nextGate ? (
         <div
           className={`space-y-2 rounded-lg p-3 text-xs ${
@@ -615,7 +615,7 @@ export default function App() {
               {theme === 'dark' ? (
                 <Sun className="h-3.5 w-3.5 text-amber-200" aria-hidden="true" />
               ) : (
-                <Moon className="h-3.5 w-3.5 text-sky-200" aria-hidden="true" />
+                <Moon className="h-3.5 w-3.5 text-rose-100" aria-hidden="true" />
               )}
               <span className="hidden xl:inline">{theme === 'dark' ? 'Light' : 'Dark'}</span>
             </button>
@@ -649,7 +649,7 @@ export default function App() {
               title="Cloud progress sync"
             >
               {firebaseEnabled ? (
-                <Cloud className="h-3.5 w-3.5 text-sky-300" aria-hidden="true" />
+                <Cloud className="h-3.5 w-3.5 text-rose-100" aria-hidden="true" />
               ) : (
                 <CloudOff className="h-3.5 w-3.5" aria-hidden="true" />
               )}

@@ -754,7 +754,7 @@ export function EspersMagicShopsView({
                   type="button"
                   aria-pressed={naturalOnly}
                   onClick={() => setNaturalOnly((prev) => !prev)}
-                  className={`ff6-btn px-2.5 py-1.5 text-xs ${naturalOnly ? 'ff6-btn-esper' : ''}`}
+                  className={`ff6-btn px-2.5 py-1.5 text-xs ${naturalOnly ? 'ff6-btn-velvet' : ''}`}
                 >
                   <span>Natural (Terra/Celes)</span>
                 </button>
@@ -1038,7 +1038,7 @@ export function EspersMagicShopsView({
                                     {US_NUMBER.format(entry.cost)} G
                                   </span>
                                   {shop.edgarDiscount && (
-                                    <span className="block text-[10px] text-esper">
+                                    <span className="block text-[11px] text-ink-muted">
                                       {US_NUMBER.format(Math.floor(entry.cost / 2))} G w/ Edgar
                                     </span>
                                   )}

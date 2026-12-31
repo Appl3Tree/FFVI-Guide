@@ -113,9 +113,19 @@ const ChestLocationCard = memo(function ChestLocationCard({
   onToggle,
   onJumpToStep,
 }: ChestLocationCardProps) {
-  const countTags: string[] = [];
-  if (loc.chestCount > 0) countTags.push(`${loc.chestCount} Chests`);
-  if (loc.hiddenItemCount > 0) countTags.push(`${loc.hiddenItemCount} Hidden`);
+  const counts = [eraBadgeLabel(loc.era, spoilerSafe)];
+  if (loc.chestCount > 0) {
+    counts.push(`${loc.chestCount} ${loc.chestCount === 1 ? 'chest' : 'chests'}`);
+  }
+  if (loc.hiddenItemCount > 0) {
+    counts.push(`${loc.hiddenItemCount} hidden ${loc.hiddenItemCount === 1 ? 'item' : 'items'}`);
+  }
+  if (loc.missableChestCount > 0) {
+    counts.push(`${loc.missableChestCount} missable ${loc.missableChestCount === 1 ? 'chest' : 'chests'}`);
+  }
+  if (loc.missableHiddenCount > 0) {
+    counts.push(`${loc.missableHiddenCount} missable hidden ${loc.missableHiddenCount === 1 ? 'item' : 'items'}`);
+  }
 
   return (
     <article
@@ -128,7 +138,7 @@ const ChestLocationCard = memo(function ChestLocationCard({
         id={`chk-${loc.id}`}
         checked={isChecked}
         onToggle={() => onToggle(loc.id)}
-        monoTag={countTags.join(' · ')}
+        subtitle={<span className="tabular-nums text-ink-muted">{counts.join(' · ')}</span>}
         label={
           <SpoilerText
             safeText={loc.name}
@@ -136,24 +146,7 @@ const ChestLocationCard = memo(function ChestLocationCard({
             spoilerSafe={spoilerSafe}
           />
         }
-        badge={
-          <span className="inline-flex flex-wrap items-center gap-1.5">
-            <span className="rounded bg-rose-950/10 px-1.5 py-0.5 font-mono text-[10px] font-semibold text-ink-secondary dark:bg-amber-300/15 dark:text-amber-200">
-              {eraBadgeLabel(loc.era, spoilerSafe)}
-            </span>
-            <RecoveryBadge status={loc.recovery} compact />
-            {loc.missableChestCount > 0 && (
-              <span className="rounded bg-amber-300 px-1.5 py-0.5 font-mono text-[10px] font-bold text-slate-950">
-                {loc.missableChestCount}m ch
-              </span>
-            )}
-            {loc.missableHiddenCount > 0 && (
-              <span className="rounded bg-rose-400 px-1.5 py-0.5 font-mono text-[10px] font-bold text-slate-950">
-                {loc.missableHiddenCount}m hid
-              </span>
-            )}
-          </span>
-        }
+        badge={<RecoveryBadge status={loc.recovery} compact />}
       />
 
       <div className="space-y-1.5 px-1 text-xs">
@@ -218,7 +211,7 @@ const EncyclopediaItemCard = memo(function EncyclopediaItemCard({
             )}
             <RecoveryBadge status={item.recovery} compact />
           </div>
-          <p className="font-mono text-xs font-semibold text-esper">{item.stats}</p>
+          <p className="font-mono text-xs font-semibold text-ink-secondary">{item.stats}</p>
         </div>
         <span className="shrink-0 rounded bg-rose-950/10 px-2 py-0.5 font-mono text-xs font-bold text-brass dark:bg-amber-300/15">
           {item.cost}
@@ -250,7 +243,7 @@ const EncyclopediaItemCard = memo(function EncyclopediaItemCard({
                   key={`${item.id}-drop-${no}`}
                   type="button"
                   onClick={() => onJumpToBestiary(no)}
-                  className="inline-flex min-h-6 items-center gap-1 rounded border border-rose-800/45 bg-amber-500/15 px-2 py-0.5 font-mono text-[11px] font-semibold text-ink hover:bg-amber-500/25 dark:border-sky-300/45 dark:text-sky-100"
+                  className="inline-flex min-h-6 items-center gap-1 rounded border border-rose-800/45 bg-amber-500/15 px-2 py-0.5 font-mono text-[11px] font-semibold text-ink hover:bg-amber-500/25 dark:border-amber-300/45 dark:text-amber-100"
                   title={`Inspect Bestiary entry #${no}`}
                 >
                   <BookOpen className="h-3 w-3" aria-hidden="true" />
@@ -769,7 +762,7 @@ export function ChestsDragonsColiseumView({
               <p className="text-xs text-rose-100 sm:text-sm">
                 Complete PR treasure ledger ({TOTAL_MISSABLE_CHESTS} missable chests ·{' '}
                 {TOTAL_MISSABLE_HIDDEN} missable hidden), Act I Upgrade Traps, 8 Legendary Dragons (
-                &rarr; Crusader), Coliseum chains &amp; lazy-loaded Items &amp; Relics catalog.
+                &rarr; Crusader), Coliseum trades &amp; an item and relic catalog.
               </p>
             </div>
             <div className="rounded bg-black/30 px-3 py-1.5 text-right font-mono text-xs text-rose-100">
@@ -845,7 +838,7 @@ export function ChestsDragonsColiseumView({
                     </span>
                   </div>
                   <progress
-                    className="ff6-progress ff6-progress-esper"
+                    className="ff6-progress"
                     value={totals.doneHidden}
                     max={Math.max(totals.totalHidden, 1)}
                     aria-label="Hidden items collected"
@@ -903,7 +896,7 @@ export function ChestsDragonsColiseumView({
                     type="button"
                     aria-pressed={hiddenOnly}
                     onClick={() => setHiddenOnly((prev) => !prev)}
-                    className={`ff6-btn px-2.5 py-1.5 text-xs ${hiddenOnly ? 'ff6-btn-esper' : ''}`}
+                    className={`ff6-btn px-2.5 py-1.5 text-xs ${hiddenOnly ? 'ff6-btn-velvet' : ''}`}
                   >
                     <span>Has Hidden</span>
                   </button>
@@ -984,7 +977,7 @@ export function ChestsDragonsColiseumView({
                   type="button"
                   aria-pressed={dropsOnly}
                   onClick={() => setDropsOnly((prev) => !prev)}
-                  className={`ff6-btn px-2.5 py-1.5 text-xs ${dropsOnly ? 'ff6-btn-esper' : ''}`}
+                  className={`ff6-btn px-2.5 py-1.5 text-xs ${dropsOnly ? 'ff6-btn-velvet' : ''}`}
                 >
                   <span>Enemy Drops/Steals</span>
                 </button>
@@ -1090,7 +1083,7 @@ export function ChestsDragonsColiseumView({
             </div>
 
             <div className="space-y-3 p-4 text-xs sm:p-5">
-              <div className="ff6-esper-banner rounded-md p-3 leading-relaxed">
+              <div className="ff6-panel-muted rounded-md p-3 leading-relaxed">
                 <strong className="text-ink">PR Counter Confirmation:</strong> Leaving the
                 upgrading chests in <strong className="text-ink">Narshe Mines</strong> (for an
                 extra <strong className="text-ink">Ribbon</strong>!),{' '}
@@ -1131,7 +1124,7 @@ export function ChestsDragonsColiseumView({
                         </td>
                         <td className="py-2 pr-3 text-ink-secondary">{trap.wobInitial}</td>
                         <td className="py-2 pr-3 text-ink-muted">{trap.wobLocke ?? '—'}</td>
-                        <td className="py-2 pr-3 font-semibold text-esper">{trap.worUpgraded}</td>
+                        <td className="py-2 pr-3 font-semibold text-ink-secondary">{trap.worUpgraded}</td>
                         <td className="py-2 text-ink-secondary">{trap.recommendation}</td>
                       </tr>
                     ))}
@@ -1241,7 +1234,7 @@ export function ChestsDragonsColiseumView({
                       <p className="text-ink-secondary">
                         <strong className="text-orange-800 dark:text-orange-300">Weakness:</strong>{' '}
                         {dragon.weakness} ·{' '}
-                        <strong className="text-esper">Reward:</strong> {dragon.reward}
+                        <strong className="text-ink">Reward:</strong> {dragon.reward}
                       </p>
                       <p className="leading-relaxed text-ink-muted">{dragon.tactics}</p>
                     </div>
@@ -1271,12 +1264,12 @@ export function ChestsDragonsColiseumView({
           >
             <div className="ff6-window-header flex flex-wrap items-center justify-between gap-2 px-4 py-3 sm:px-5">
               <div className="flex items-center gap-2">
-                <Shield className="h-4 w-4 text-sky-300" aria-hidden="true" />
+                <Shield className="h-4 w-4 text-amber-200" aria-hidden="true" />
                 <h2 className="font-display text-base font-bold text-white">
                   Cursed Shield Uncursing Guide ({CURSED_SHIELD_GUIDE.battlesRequired} Battles)
                 </h2>
               </div>
-              <span className="rounded bg-sky-300 px-2 py-0.5 font-mono text-[10px] font-bold text-slate-950">
+              <span className="rounded bg-white/15 px-2 py-0.5 font-mono text-[11px] font-semibold text-rose-100">
                 PR: ALL ALLIES CAN UNCURSE
               </span>
             </div>
@@ -1293,7 +1286,7 @@ export function ChestsDragonsColiseumView({
                     spoilerSafe={spoilerSafe}
                   />
                 </p>
-                <p className="font-mono text-[11px] font-semibold text-esper">
+                <p className="font-mono text-[11px] font-semibold text-ink-secondary">
                   {CURSED_SHIELD_GUIDE.rewardStats}
                 </p>
                 <p className="text-ink-secondary">
@@ -1364,7 +1357,7 @@ export function ChestsDragonsColiseumView({
                     <tbody className="divide-y ff6-divider">
                       {BANQUET_SCORE_GUIDE.thresholds.map((t) => (
                         <tr key={`banquet-${t.minScore}`}>
-                          <td className="whitespace-nowrap py-1.5 pr-2 font-mono font-bold text-esper">
+                          <td className="whitespace-nowrap py-1.5 pr-2 font-mono font-bold text-ink-secondary">
                             {t.minScore}+ pts
                           </td>
                           <td className="py-1.5 pr-2 font-semibold text-ink">{t.reward}</td>
@@ -1391,7 +1384,7 @@ export function ChestsDragonsColiseumView({
             >
               <div className="ff6-window-header flex items-center justify-between gap-2 px-4 py-3">
                 <div className="flex items-center gap-2">
-                  <Utensils className="h-4 w-4 text-sky-300" aria-hidden="true" />
+                  <Utensils className="h-4 w-4 text-amber-200" aria-hidden="true" />
                   <h2 className="font-display text-base font-bold text-white">
                     Solitary Island — Cid&apos;s Recovery Guide
                   </h2>
@@ -1420,7 +1413,7 @@ export function ChestsDragonsColiseumView({
                     </div>
                   ))}
                 </div>
-                <p className="rounded border border-sky-700/40 bg-sky-500/10 px-2.5 py-2 text-ink-secondary">
+                <p className="ff6-panel-muted px-2.5 py-2 text-ink-secondary">
                   <strong className="text-ink">PR Note:</strong> {CID_FISH_GUIDE.prNote}
                 </p>
               </div>
@@ -1439,7 +1432,7 @@ export function ChestsDragonsColiseumView({
         >
           <div
             id="coliseum-trades"
-            className="ff6-esper-banner space-y-1.5 rounded-lg p-3.5 text-xs scroll-mt-36 sm:scroll-mt-24"
+            className="ff6-panel-muted space-y-1.5 rounded-lg p-3.5 text-xs scroll-mt-36 sm:scroll-mt-24"
           >
             <p className="font-bold text-ink">
               Coliseum Rules &amp; Bestiary #238 Warning (Bet a Megalixir!)
@@ -1477,7 +1470,7 @@ export function ChestsDragonsColiseumView({
                       <span className="text-brass" aria-hidden="true">
                         &rarr;
                       </span>
-                      <span className="text-esper">
+                      <span className="text-ink-secondary">
                         <SpoilerText
                           safeText={trade.prize}
                           spoilerText={trade.spoilerPrize}
@@ -1513,7 +1506,7 @@ export function ChestsDragonsColiseumView({
         </div>
       )}
 
-      {/* TAB 4: LAZY-LOADED ITEMS & RELICS ENCYCLOPEDIA (BOUNDED 60/PAGE) */}
+      {/* Items & Relics Catalog */}
       {activeTab === 'items' && (
         <div
           id="ff6-chests-panel-items"

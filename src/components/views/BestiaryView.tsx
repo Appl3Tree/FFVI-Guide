@@ -129,7 +129,7 @@ const BestiaryCard = memo(function BestiaryCard({
         </div>
         <div className="ff6-panel-muted p-1.5">
           <dt className="text-[10px] uppercase text-ink-muted">EXP</dt>
-          <dd className="font-bold text-esper">{US_NUMBER.format(entry.exp)}</dd>
+          <dd className="font-bold text-ink">{US_NUMBER.format(entry.exp)}</dd>
         </div>
       </dl>
 
@@ -140,7 +140,7 @@ const BestiaryCard = memo(function BestiaryCard({
           {entry.weaknesses}
         </p>
         <p className="text-ink-secondary">
-          <strong className="text-sky-800 dark:text-sky-300">Elemental Resists:</strong>{' '}
+          <strong className="text-ink">Elemental Resistances:</strong>{' '}
           {entry.elementalResistances}
         </p>
         <p className="text-ink-secondary">
@@ -157,7 +157,7 @@ const BestiaryCard = memo(function BestiaryCard({
             drops.map((d) => (
               <span
                 key={`${entry.id}-drop-${d.item}`}
-                className="rounded border border-sky-700/40 bg-sky-500/15 px-1.5 py-0.5 font-mono text-[11px] font-semibold text-ink dark:border-sky-300/40 dark:bg-sky-400/15 dark:text-sky-100"
+                className="ff6-pill magic-grey font-mono text-[11px]"
               >
                 {resolveSpoilerText(d.item, d.spoilerItem, spoilerSafe, false)}
               </span>
@@ -361,16 +361,16 @@ export function BestiaryView({
 
         <div className="space-y-4 p-4 sm:p-5">
           <progress
-            className="ff6-progress ff6-progress-opera"
+            className="ff6-progress"
             value={stats.done}
             max={Math.max(stats.total, 1)}
             aria-label="Bestiary completion"
           />
 
           {/* PR Shared Bestiary, #238 Coliseum Siegfried & #195 Zone Eater Rules */}
-          <div className="ff6-esper-banner flex items-start gap-2.5 rounded-lg p-3 text-xs">
+          <div className="ff6-panel-muted flex items-start gap-2.5 p-3 text-xs">
             <Info
-              className="mt-0.5 h-4 w-4 shrink-0 text-sky-700 dark:text-sky-300"
+              className="mt-0.5 h-4 w-4 shrink-0 text-brass"
               aria-hidden="true"
             />
             <p className="leading-relaxed text-ink-secondary">
@@ -385,7 +385,7 @@ export function BestiaryView({
                   setVisibleLimit(BESTIARY_PAGE_SIZE);
                   setQuery('238');
                 }}
-                className="font-mono font-bold text-esper underline-offset-2 hover:underline"
+                className="font-mono font-bold text-brass underline underline-offset-2"
               >
                 #238 Coliseum Siegfried
               </button>{' '}
@@ -399,7 +399,7 @@ export function BestiaryView({
                   setVisibleLimit(BESTIARY_PAGE_SIZE);
                   setQuery('195');
                 }}
-                className="font-mono font-bold text-esper underline-offset-2 hover:underline"
+                className="font-mono font-bold text-brass underline underline-offset-2"
               >
                 #195 Zone Eater
               </button>{' '}

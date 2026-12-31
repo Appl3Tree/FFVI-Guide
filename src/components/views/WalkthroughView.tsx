@@ -419,7 +419,7 @@ export function WalkthroughView({
                 </span>
               </div>
               <progress
-                className="ff6-progress ff6-progress-opera"
+                className="ff6-progress"
                 value={playstyleSummary.done}
                 max={Math.max(playstyleSummary.total, 1)}
                 aria-label="Active playstyle completion progress"
@@ -693,9 +693,11 @@ export function WalkthroughView({
                           {step.cumulativeHiddenItems}/{TOTAL_HIDDEN_ITEMS} hidden
                           {step.hiddenItemDelta > 0 && ` (+${step.hiddenItemDelta})`}
                         </span>
-                        {step.missableChestCount + step.missableHiddenCount > 0 && (
-                          <span className="rounded-full bg-rose-500/25 px-2 py-0.5 text-[11px] font-semibold text-rose-100">
-                            {step.missableChestCount + step.missableHiddenCount} missable
+                        {(step.missableChestCount > 0 || step.missableHiddenCount > 0) && (
+                          <span className="rounded-md bg-rose-500/25 px-2 py-0.5 text-xs font-semibold text-rose-100">
+                            {step.missableChestCount > 0 && `${step.missableChestCount} missable ${step.missableChestCount === 1 ? 'chest' : 'chests'}`}
+                            {step.missableChestCount > 0 && step.missableHiddenCount > 0 && ' · '}
+                            {step.missableHiddenCount > 0 && `${step.missableHiddenCount} missable hidden ${step.missableHiddenCount === 1 ? 'item' : 'items'}`}
                           </span>
                         )}
                       </div>
@@ -753,10 +755,10 @@ export function WalkthroughView({
                   {step.editionNote && (
                     <div
                       className={`rounded-md p-3 text-xs ${
-                        platform === 'gba-advance' ? 'ff6-esper-banner' : 'ff6-panel-muted'
+                        platform === 'gba-advance' ? 'ff6-panel border-amber-800/45 dark:border-amber-300/45' : 'ff6-panel-muted'
                       }`}
                     >
-                      <strong className="font-display uppercase tracking-wide text-esper">
+                      <strong className="font-display uppercase tracking-wide text-brass">
                         Edition Note ({platform === 'gba-advance' ? 'GBA Advance' : 'Pixel Remaster'}
                         ):
                       </strong>{' '}
@@ -764,7 +766,7 @@ export function WalkthroughView({
                     </div>
                   )}
 
-                  {/* Live Pre-Cutoff / PONR Gate */}
+                  {/* Before You Advance */}
                   {step.gate && (
                     <div
                       id={`gate-${step.gate.id}`}
@@ -884,14 +886,18 @@ export function WalkthroughView({
                         </summary>
                         <div className="space-y-2 p-3">
                           {linkedChestLocs.map((loc) => {
-                            const tagParts: string[] = [];
-                            if (loc.chestCount > 0) tagParts.push(`${loc.chestCount} ch`);
-                            if (loc.hiddenItemCount > 0) tagParts.push(`${loc.hiddenItemCount} hid`);
+                            const counts: string[] = [];
+                            if (loc.chestCount > 0) {
+                              counts.push(`${loc.chestCount} ${loc.chestCount === 1 ? 'chest' : 'chests'}`);
+                            }
+                            if (loc.hiddenItemCount > 0) {
+                              counts.push(`${loc.hiddenItemCount} hidden ${loc.hiddenItemCount === 1 ? 'item' : 'items'}`);
+                            }
                             if (loc.missableChestCount > 0) {
-                              tagParts.push(`${loc.missableChestCount}m ch`);
+                              counts.push(`${loc.missableChestCount} missable ${loc.missableChestCount === 1 ? 'chest' : 'chests'}`);
                             }
                             if (loc.missableHiddenCount > 0) {
-                              tagParts.push(`${loc.missableHiddenCount}m hid`);
+                              counts.push(`${loc.missableHiddenCount} missable hidden ${loc.missableHiddenCount === 1 ? 'item' : 'items'}`);
                             }
                             return (
                               <CheckBoxRow
@@ -900,7 +906,6 @@ export function WalkthroughView({
                                 checked={Boolean(checked[loc.id])}
                                 onToggle={() => onToggleChecked(loc.id)}
                                 compact
-                                monoTag={tagParts.join(' · ')}
                                 label={resolveSpoilerText(
                                   loc.name,
                                   loc.spoilerName,
@@ -910,6 +915,7 @@ export function WalkthroughView({
                                 badge={<RecoveryBadge status={loc.recovery} compact />}
                                 subtitle={
                                   <>
+                                    <span className="block tabular-nums text-ink-muted">{counts.join(' · ')}</span>
                                     <span className="block text-ink-secondary">
                                       <strong>Notable:</strong> {loc.notableLoot.join(', ')}
                                     </span>
@@ -1044,8 +1050,8 @@ export function WalkthroughView({
                                             {full.weaknesses}
                                           </span>
                                           <span className="block">
-                                            <strong className="text-sky-800 dark:text-sky-300">
-                                              Elemental Resists:
+                                            <strong className="text-ink">
+                                              Elemental Resistances:
                                             </strong>{' '}
                                             {full.elementalResistances}
                                           </span>
@@ -1079,7 +1085,7 @@ export function WalkthroughView({
                       </details>
                     )}
 
-                    {/* Linked Espers — Inline At-Use Dossiers & Acquisition Checkboxes */}
+                    {/* Linked Esper Details */}
                     {linkedEspers.length > 0 && (
                       <details className="ff6-details">
                         <summary>
@@ -1151,7 +1157,7 @@ export function WalkthroughView({
                       </details>
                     )}
 
-                    {/* Linked Heroes — Inline At-Use Dossiers & Recruitment Checkboxes */}
+                    {/* Linked Hero Details */}
                     {linkedCharacters.length > 0 && (
                       <details className="ff6-details">
                         <summary>
@@ -1186,7 +1192,7 @@ export function WalkthroughView({
                                 }
                                 badge={<RecoveryBadge status={hero.recovery} compact />}
                                 subtitle={
-                                  <span className="font-mono text-[11px] text-esper">
+                                  <span className="font-mono text-xs text-ink-muted">
                                     {hero.baseStats}
                                   </span>
                                 }
@@ -1206,7 +1212,7 @@ export function WalkthroughView({
                                 </p>
                                 <p>{hero.commandMechanics}</p>
                                 <div className="flex flex-wrap items-center justify-between gap-2 pt-0.5">
-                                  <span className="text-[11px] text-esper">{hero.prFixNote}</span>
+                                  <span className="text-xs text-ink-muted">{hero.prFixNote}</span>
                                   <button
                                     type="button"
                                     onClick={() => onNavigate('party', hero.id)}

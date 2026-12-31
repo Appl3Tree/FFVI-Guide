@@ -187,7 +187,7 @@ export function AchievementsView({
               </span>
             </div>
             <progress
-              className="ff6-progress ff6-progress-opera"
+              className="ff6-progress"
               value={summary.done}
               max={Math.max(summary.total, 1)}
               aria-label="Achievements unlocked"
@@ -362,7 +362,7 @@ export function AchievementsView({
                     </span>
                   )}
                   {ach.secret && (
-                    <span className="rounded border border-sky-500/45 px-1.5 py-0.5 text-[10px] font-semibold text-ink-secondary dark:text-sky-200">
+                    <span className="ff6-pill magic-grey">
                       Secret
                     </span>
                   )}
@@ -471,11 +471,11 @@ export function AchievementsView({
                 <div
                   className={`rounded p-2 ${
                     platform === 'gba-advance'
-                      ? 'border border-sky-700/50 bg-sky-500/10 dark:border-sky-300/60'
+                      ? 'ff6-panel border-amber-800/45 dark:border-amber-300/45'
                       : 'ff6-panel-muted'
                   }`}
                 >
-                  <dt className="font-mono text-[10px] font-bold uppercase text-esper">
+                  <dt className="font-mono text-[11px] font-bold uppercase text-brass">
                     GBA Advance / Discontinued 2014 Mobile-Steam
                   </dt>
                   <dd className="mt-0.5 leading-relaxed text-ink-secondary">

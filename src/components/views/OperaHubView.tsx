@@ -46,7 +46,6 @@ const ERA_ORDER: readonly {
   safeLabel: string;
   spoilerLabel: string;
   pillClass: string;
-  progressClass: string;
   safeDetail: string;
   spoilerDetail: string;
 }[] = [
@@ -55,7 +54,6 @@ const ERA_ORDER: readonly {
     safeLabel: 'Act I Early (Narshe → Narshe Defense)',
     spoilerLabel: 'World of Balance · Early',
     pillClass: 'era-wob-early',
-    progressClass: 'ff6-progress-emerald',
     safeDetail:
       'Narshe Prologue, Figaro Castle, Returners (Genji Glove choice), Imperial Camp, Phantom Train (#047/#048 non-Veldt!), Serpent Trench & Frozen Esper Defense.',
     spoilerDetail:
@@ -66,7 +64,6 @@ const ERA_ORDER: readonly {
     safeLabel: 'Act I Late (Zozo → Floating Continent)',
     spoilerLabel: 'World of Balance · Late & Floating Continent',
     pillClass: 'era-wob-late',
-    progressClass: 'ff6-progress-brass',
     safeDetail:
       'Zozo Clock (6:10:50), Opera House, Magitek Factory (pick up Ifrit & Shiva!), Save Mog (Water Harmony!), Sealed Gate, 93-pt Banquet & Floating Continent cutoff.',
     spoilerDetail:
@@ -77,9 +74,8 @@ const ERA_ORDER: readonly {
     safeLabel: 'Act II Overworld (Reunion, Dragons & Coliseum)',
     spoilerLabel: 'World of Ruin (Reunion, 8 Dragons & Coliseum)',
     pillClass: 'era-wor',
-    progressClass: 'ff6-progress-esper',
     safeDetail:
-      'Solitary Island, Tzen Crumbling House (8 missable), Darill Tomb, Phoenix Cave, Narshe Locks, Cyan Dreamscape (5 missable), Ancient Castle (Odin → Raiden), Cultists Tower & Coliseum.',
+      'Solitary Island, Tzen Crumbling House (8 missable chests), Darill Tomb, Phoenix Cave, Narshe Locks, Cyan Dreamscape (5 missable chests), Ancient Castle (Odin → Raiden), Cultists Tower & Coliseum.',
     spoilerDetail:
       'Cid Fish Survival, Tzen Crumbling House, Darill Tomb, Phoenix Cave, Paladin Shield (256 battles), Lightbringer vs Ragnarok, Cyan Dreamscape, Odin → Raiden & 6 Overworld Dragons.',
   },
@@ -88,11 +84,10 @@ const ERA_ORDER: readonly {
     safeLabel: 'Final Tower (3-Party Split & Finale)',
     spoilerLabel: "Kefka's Tower (3-Party Split & Finale)",
     pillClass: 'era-tower',
-    progressClass: 'ff6-progress-crimson',
     safeDetail:
-      '16 final chests, 44 Bestiary entries, final 2 Legendary Dragons (→ Crusader), Strago in Party 3 for Force Field Lore & final ascent.',
+      '16 final chests, 44 Bestiary entries, 2 Legendary Dragons (→ Crusader), and Force Field Lore for Strago on the west-door route (normally Party 1).',
     spoilerDetail:
-      '16 final chests (Ribbon, Fixed Dice), Gold & Skull Dragons (→ Crusader), Strago in Party 3 for Fiend Force Field, Warring Triad, Statue of the Gods & Kefka (#346).',
+      '16 final chests (including two Ribbons), Gold & Skull Dragons (→ Crusader), Strago at the west door for Fiend’s Force Field, Warring Triad, Statue of the Gods & Kefka (#346).',
   },
 ];
 
@@ -241,7 +236,7 @@ export function OperaHubView({
       done: metrics.missableChestsDone + metrics.missableHiddenDone,
       total: metrics.missableChestsTotal + metrics.missableHiddenTotal,
       detail:
-        'Sealed Gate (14 ch / 4 hid), Magitek Factory (12), Observation Post (12 ch / 1 hid, ≥67 Banquet pts), Crumbling House (8), Dreamscape (5), Floating Continent (4). Upgrading chests do NOT hurt 214/50!',
+        'Sealed Gate (14 chests, 4 hidden items), Magitek Factory (12 chests), Observation Post (12 chests, 1 hidden item; 67+ Banquet points), Crumbling House (8 chests), Dreamscape (5 chests), and Floating Continent (4 chests). Leaving upgradeable chests for later does not affect the 214 chest or 50 hidden item totals.',
       view: 'chests',
       anchorId: 'missable-chests',
       progressClass: 'ff6-progress-crimson',
@@ -305,11 +300,11 @@ export function OperaHubView({
       done: metrics.forceFieldDone ? 1 : 0,
       total: 1,
       detail: spoilerSafe
-        ? '23 of 24 Lores are recoverable anytime (Dark Force teaches 20!). Put Strago in Party 3 in the Final Tower to learn Force Field from Fiend (#334).'
-        : "23 of 24 Lores are recoverable anytime (Dark Force teaches 20!). Put Strago in Party 3 inside Kefka's Tower to learn Force Field from Fiend (#334) — the ONLY permanently missable Lore.",
+        ? 'Force Field is the only permanently missable Lore. Send Strago through the Final Tower’s west door (normally Party 1) and wait for Fiend (#334) to cast it.'
+        : "In Kefka's Tower, send Strago through the west door after the weight puzzle (normally Party 1). Wait for Fiend (#334) to cast Force Field before winning.",
       view: 'party',
       anchorId: 'lore-force-field',
-      progressClass: 'ff6-progress-esper',
+      progressClass: 'ff6-progress-crimson',
       urgent: false,
     },
   ];
@@ -414,8 +409,10 @@ export function OperaHubView({
           </div>
         </div>
 
-        {/* Progress & Next Cutoff: Active Playstyle + Next Cutoff Gate + Edition Emphasis */}
-        <div className="space-y-4 p-4 sm:p-5">
+        <section aria-labelledby="hub-progress-heading" className="space-y-4 p-4 sm:p-5">
+          <h2 id="hub-progress-heading" className="font-display text-base font-bold text-ink">
+            Progress &amp; Next Cutoff
+          </h2>
           <div className="grid gap-3 lg:grid-cols-3">
             {/* Active Playstyle Meter */}
             <div className="ff6-panel space-y-2 p-3.5">
@@ -426,17 +423,17 @@ export function OperaHubView({
                 <span className="font-mono font-bold text-ink">{activeSummary.percent}%</span>
               </div>
               <progress
-                className="ff6-progress ff6-progress-opera"
+                className="ff6-progress"
                 value={activeSummary.done}
                 max={Math.max(activeSummary.total, 1)}
                 aria-label="Overall playstyle completion"
               />
               <p className="font-mono text-[11px] text-ink-muted">
-                {activeSummary.done} / {activeSummary.total} canonical checks cleared
+                {activeSummary.done} / {activeSummary.total} checks cleared
               </p>
             </div>
 
-            {/* Next PONR / Cutoff Card */}
+            {/* Next Cutoff Card */}
             {nextGate ? (
               <div
                 className={`flex flex-col justify-between gap-2 rounded-lg p-3.5 text-xs ${
@@ -493,8 +490,8 @@ export function OperaHubView({
             {/* Edition Toggle */}
             <div className="ff6-panel flex flex-col justify-between gap-2 p-3.5 text-xs">
               <div>
-                <p className="font-display font-bold uppercase tracking-wide text-esper">
-                  Edition Emphasis
+                <p className="font-display font-bold uppercase tracking-wide text-brass">
+                  Game Edition
                 </p>
                 <p className="mt-0.5 text-ink-secondary">
                   {platform === 'pixel-remaster'
@@ -550,7 +547,7 @@ export function OperaHubView({
               </button>
             </div>
           )}
-        </div>
+        </section>
       </section>
 
       {/* Playstyle Mode Selector */}
@@ -560,7 +557,7 @@ export function OperaHubView({
             Select Completion Playstyle
           </h2>
           <span className="font-mono text-xs text-ink-muted">
-            Shapes one-time cutoff gates &amp; completion meters
+            Sets your checklist and cutoff requirements
           </span>
         </div>
         <PlaystyleSelect
@@ -572,10 +569,10 @@ export function OperaHubView({
         />
       </section>
 
-      {/* Interactive 24-Stop PONR Route Schematic */}
+      {/* Interactive 24-Stop Route */}
       <section
         className="ff6-window space-y-3 p-4 sm:p-5"
-        aria-label="24-Stop Point of No Return Schematic"
+        aria-label="24-stop route and cutoffs"
       >
         <BalanceToRuinRouteSchematic
           steps={orderedSteps}
@@ -649,7 +646,7 @@ export function OperaHubView({
                 </span>
               </div>
               <progress
-                className={`ff6-progress ff6-progress-sm ${era.progressClass}`}
+                className={`ff6-progress ff6-progress-sm ${era.stepsDone === era.stepsTotal ? 'ff6-progress-emerald' : ''}`}
                 value={era.stepsDone}
                 max={Math.max(era.stepsTotal, 1)}
                 aria-label={spoilerSafe ? era.safeLabel : era.spoilerLabel}
@@ -657,9 +654,9 @@ export function OperaHubView({
               <p className="leading-relaxed text-ink-secondary">
                 {spoilerSafe ? era.safeDetail : era.spoilerDetail}
               </p>
-              <p className="font-mono text-[11px] text-ink-muted">
-                +{era.chestsInEra} chests ({era.missableChestsInEra} missable) · +{era.hiddenInEra}{' '}
-                hidden
+              <p className="text-xs tabular-nums text-ink-muted">
+                +{era.chestsInEra} chests · +{era.hiddenInEra} hidden items
+                {era.missableChestsInEra > 0 && ` · ${era.missableChestsInEra} missable chests`}
               </p>
             </article>
           ))}
@@ -684,9 +681,9 @@ export function OperaHubView({
                 </span>
                 <ArrowRight className="h-4 w-4 shrink-0 text-ink-muted" aria-hidden="true" />
               </div>
-              <div className="font-mono text-xs font-bold text-esper">{sec.count}</div>
+              <div className="text-xs font-medium tabular-nums text-ink-muted">{sec.count}</div>
               <progress
-                className="ff6-progress ff6-progress-sm ff6-progress-opera"
+                className={`ff6-progress ff6-progress-sm ${sec.view === 'espers' ? 'ff6-progress-esper' : ''}`}
                 value={sec.value}
                 max={Math.max(sec.max, 1)}
                 aria-label={sec.title}

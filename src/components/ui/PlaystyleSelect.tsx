@@ -125,7 +125,7 @@ export function PlaystyleSelect({
                   <span className="font-bold text-ink">{summary.percent}%</span>
                 </div>
                 <progress
-                  className="ff6-progress ff6-progress-sm ff6-progress-opera"
+                  className="ff6-progress ff6-progress-sm"
                   value={summary.done}
                   max={Math.max(summary.total, 1)}
                   aria-label={`${meta.shortLabel} progress`}

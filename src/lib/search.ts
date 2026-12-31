@@ -188,8 +188,12 @@ function buildDocuments(): readonly SearchDocument[] {
           step.actTitle,
           step.location,
           step.summary,
-          step.isOneTimeDungeon ? 'one-time dungeon missable ponr' : '',
+          step.isOneTimeDungeon ? 'one-time dungeon missable' : '',
+          step.isOneTimeDungeon || step.gate?.isPermanentPonr
+            ? 'ponr one-time cutoff point of no return'
+            : '',
           step.gate ? `${step.gate.title} ${step.gate.warning}` : '',
+          step.id === 'step-08-vector-magitek-factory' ? 'imrf' : '',
           ...safeBossNames,
           ...step.pickupChecks.map((p) => p.label),
           ...(step.inlineShops ?? []).map((s) => s.town),
@@ -209,7 +213,7 @@ function buildDocuments(): readonly SearchDocument[] {
       ...(extraSpoiler ? { spoilerKeywords: extraSpoiler } : {}),
       view: 'walkthrough',
       anchorId: step.id,
-      badge: step.isOneTimeDungeon ? 'PONR' : `Act ${step.act}`,
+      badge: step.isOneTimeDungeon ? 'One-Time Cutoff' : `Act ${step.act}`,
     });
   }
 
@@ -248,7 +252,7 @@ function buildDocuments(): readonly SearchDocument[] {
           no === '292' ? 'bit air force laser gun missable' : '',
           no === '316' ? 'samurai soul masters scroll ancient castle do not flee' : '',
           no === '317' ? 'magic master cultists tower reraise ultima' : '',
-          no === '334' ? 'fiend force field party 3 strago missable lore' : '',
+          no === '334' ? 'fiend force field west door party 1 strago missable lore' : '',
         ]
           .filter(Boolean)
           .join(' '),
@@ -444,7 +448,7 @@ function buildDocuments(): readonly SearchDocument[] {
     id: 'search-chest-banquet-guide',
     kind: 'chest',
     title: `Imperial Banquet ${BANQUET_SCORE_GUIDE.maxPoints}-Point Score & Dialogue Guide`,
-    subtitle: '44 Soldiers + 49 Dinner = 93 pts · 67+ Armory (12m ch + Flametongue), 77+ Tintinnabulum, 90+ Ward Bangle',
+    subtitle: '44 Soldiers + 49 Dinner = 93 points · 67+ Armory (12 missable chests and Flametongue), 77+ Tintinnabulum, 90+ Ward Bangle',
     keywords: sanitizeSafeText(
       `imperial banquet 93 points gestahl dinner dialogue 67 77 90 tintinnabulum ward bangle armory mega armor #093 ramparts ${BANQUET_SCORE_GUIDE.tips.join(' ')}`,
     ),

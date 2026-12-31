@@ -144,7 +144,7 @@ describe('FF VI syncEngine hashing, conflict diffing, and deterministic merge', 
         spoilerSafe: false,
         platform: 'gba-advance',
       },
-      notes: 'Learned Force Field from Fiend #334 with Strago in Party 3',
+      notes: 'Learned Force Field from Fiend #334 with Strago on the west route',
       updatedAt: 8000,
     });
 
@@ -160,7 +160,7 @@ describe('FF VI syncEngine hashing, conflict diffing, and deterministic merge', 
     });
     expect(merged.preferences).toEqual(local.preferences);
     expect(merged.notes).toBe(
-      'Waited for Shadow at 0:05 and cleared Mega Armor #093\n---\nLearned Force Field from Fiend #334 with Strago in Party 3',
+      'Waited for Shadow at 0:05 and cleared Mega Armor #093\n---\nLearned Force Field from Fiend #334 with Strago on the west route',
     );
     expect(merged.updatedAt).toBeGreaterThanOrEqual(beforeMerge);
 

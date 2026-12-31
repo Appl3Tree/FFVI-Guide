@@ -40,26 +40,26 @@ export function PreCutoffGateCard({
 
   return (
     <section
-      aria-label={`Before you advance gate: ${accessibleGateTitle}`}
+      aria-label={`Before you advance: ${accessibleGateTitle}`}
       className={`rounded-lg p-3.5 transition-colors ${shellClass}`}
     >
       <div className="flex flex-wrap items-start justify-between gap-2">
         <div className="space-y-1">
           <div className="flex flex-wrap items-center gap-2">
             {safeToAdvance ? (
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-700 px-2.5 py-0.5 text-xs font-bold text-white dark:bg-emerald-500 dark:text-slate-950">
+              <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-800 dark:text-emerald-300">
                 <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" />
-                <span>Safe to Advance · 0 Remaining</span>
+                <span>Safe to advance · No checks left</span>
               </span>
             ) : gate.isPermanentPonr ? (
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-rose-800 px-2.5 py-0.5 text-xs font-bold text-white dark:bg-rose-400 dark:text-slate-950">
+              <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-rose-800 dark:text-rose-200">
                 <AlertTriangle className="h-3.5 w-3.5" aria-hidden="true" />
-                <span>Point of No Return · {remainingIds.length} Remaining</span>
+                <span>Point of No Return · {remainingIds.length} remaining</span>
               </span>
             ) : (
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-800 px-2.5 py-0.5 text-xs font-bold text-white dark:bg-amber-300 dark:text-slate-950">
+              <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-brass">
                 <ShieldAlert className="h-3.5 w-3.5" aria-hidden="true" />
-                <span>Before You Advance · {remainingIds.length} Remaining</span>
+                <span>Before you advance · {remainingIds.length} remaining</span>
               </span>
             )}
             <RecoveryBadge status={gate.recovery} compact />
@@ -80,7 +80,7 @@ export function PreCutoffGateCard({
           </p>
         </div>
 
-        <div className="font-mono text-xs font-bold text-ink-secondary dark:text-amber-200">
+        <div className="text-xs tabular-nums text-ink-muted">
           {completedIds.length} / {totalScoped} cleared
         </div>
       </div>
@@ -103,7 +103,7 @@ export function PreCutoffGateCard({
       {completedIds.length > 0 && (
         <details className="ff6-details mt-3">
           <summary>
-            <span>Completed Gate Checks ({completedIds.length}) — click to review or undo</span>
+            <span>Review completed checks ({completedIds.length})</span>
             <ChevronDown className="ff6-details-chevron h-4 w-4 shrink-0" aria-hidden="true" />
           </summary>
           <div className="space-y-1.5 p-2.5">

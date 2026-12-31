@@ -357,7 +357,7 @@ describe('FF VI storage sanitization, per-UID scoping, and backup validation', (
         spoilerSafe: false,
         platform: 'pixel-remaster',
       },
-      notes: 'Put Strago in Party 3 for Force Field from Fiend #334.',
+      notes: 'Send Strago through the west door for Force Field from Fiend #334.',
       updatedAt: 1735430400000,
     });
 

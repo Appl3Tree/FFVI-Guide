@@ -21,7 +21,7 @@ const PRIORITY_STYLES: Record<InlineShopBuy['priority'], { label: string; classN
   optional: {
     label: 'Optional',
     className:
-      'border-slate-500/60 bg-slate-500/10 text-ink-secondary dark:text-sky-200',
+      'border-slate-500/60 bg-slate-500/10 text-ink-secondary',
   },
 };
 

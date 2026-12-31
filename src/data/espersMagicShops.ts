@@ -331,7 +331,7 @@ export const ESPERS: readonly EsperEntry[] = [
       { spell: 'Banish', rate: '×5' },
       { spell: 'Stop', rate: '×3' },
     ],
-    acquisition: 'Mobliz (Act III) — defeat Humbaba (2nd fight after obtaining Falcon; recruits Terra).',
+    acquisition: 'Mobliz (Act III) — drive off Humbaba on your 1st Mobliz visit (below 20,480 HP) to receive Fenrir from the children (revisit after Falcon to recruit Terra).',
     recovery: 'revisitable',
     checkId: 'esper-fenrir',
   },

@@ -129,25 +129,7 @@ export function EsperMagiciteMatrixSchematic({
           </linearGradient>
         </defs>
 
-        {/* Outer Magitek Brass & Esper Crystal Plate */}
-        <rect
-          x="6"
-          y="6"
-          width="968"
-          height={totalHeight - 12}
-          rx="12"
-          strokeWidth="2.2"
-          className="svg-bg-plate"
-        />
-        <rect
-          x="12"
-          y="12"
-          width="956"
-          height={totalHeight - 24}
-          rx="9"
-          strokeWidth="1.2"
-          className="svg-bg-inner"
-        />
+        <rect x="6" y="6" width="968" height={totalHeight - 12} rx="12" className="svg-bg-plate" />
 
         {/* Header */}
         <text x="28" y="38" fontSize="14" className="svg-title">
@@ -156,9 +138,8 @@ export function EsperMagiciteMatrixSchematic({
         <text x="952" y="38" fontSize="10.4" textAnchor="end" className="svg-esper-mono">
           25 / 27 FOR MAGICITE COMPLETIONIST
         </text>
-        <text x="28" y="56" fontSize="10.6" className="svg-subtitle">
-          Odin &amp; Raiden both grant Speed +2 · Alexander grants Strength +2 · Click any Esper to
-          open its full dossier
+        <text x="28" y="56" fontSize="12" className="svg-subtitle">
+          Odin &amp; Raiden grant Speed +2 · Alexander grants Strength +2 · Select an Esper for details
         </text>
         <line
           x1="28"

@@ -24,28 +24,28 @@
     --accent-brass: #8c5808;
     --accent-esper: #0369a1;
     --accent-crimson: #be123c;
-    --era-wob-early: #065f46;
-    --era-wob-early-bg: #d1fae5;
-    --era-wob-late: #8c5808;
-    --era-wob-late-bg: #fef3c7;
-    --era-wor: #0369a1;
-    --era-wor-bg: #e0f2fe;
-    --era-tower: #9f1239;
-    --era-tower-bg: #ffe4e6;
+    --era-wob-early: var(--ink-secondary);
+    --era-wob-early-bg: rgba(86, 28, 57, 0.06);
+    --era-wob-late: var(--accent-brass);
+    --era-wob-late-bg: rgba(140, 88, 8, 0.09);
+    --era-wor: #67395b;
+    --era-wor-bg: rgba(107, 61, 96, 0.1);
+    --era-tower: #561c39;
+    --era-tower-bg: rgba(86, 28, 57, 0.12);
     --magic-white: #7c4a03;
     --magic-white-bg: #fef3c7;
     --magic-black: #5b21b6;
     --magic-black-bg: #ede9fe;
-    --magic-grey: #0369a1;
-    --magic-grey-bg: #e0f2fe;
+    --magic-grey: var(--ink-secondary);
+    --magic-grey-bg: var(--bg-panel-muted);
     --stat-strength: #9a3412;
     --stat-strength-bg: #ffedd5;
     --stat-magic: #5b21b6;
     --stat-magic-bg: #ede9fe;
     --stat-speed: #0369a1;
     --stat-speed-bg: #e0f2fe;
-    --stat-utility: #065f46;
-    --stat-utility-bg: #d1fae5;
+    --stat-utility: var(--ink-secondary);
+    --stat-utility-bg: var(--bg-panel-muted);
     --focus-ring: #561c39;
     --window-shadow: 0 6px 18px -10px rgba(53, 16, 35, 0.14);
   }
@@ -63,7 +63,7 @@
     --bg-input: #100712;
     --border-outer: #e5a93c;
     --border-subtle: rgba(229, 169, 60, 0.24);
-    --border-input: rgba(229, 169, 60, 0.52);
+    --border-input: rgba(229, 169, 60, 0.62);
     --ink-primary: #fdf7f0;
     --ink-secondary: #dec9d6;
     --ink-muted: #c4a9ba;
@@ -71,28 +71,28 @@
     --accent-brass: #e5a93c;
     --accent-esper: #38bdf8;
     --accent-crimson: #fda4af;
-    --era-wob-early: #6ee7b7;
-    --era-wob-early-bg: rgba(16, 185, 129, 0.15);
-    --era-wob-late: #fcd34d;
-    --era-wob-late-bg: rgba(229, 169, 60, 0.16);
-    --era-wor: #7dd3fc;
-    --era-wor-bg: rgba(56, 189, 248, 0.15);
-    --era-tower: #fda4af;
-    --era-tower-bg: rgba(244, 63, 94, 0.16);
+    --era-wob-early: var(--ink-secondary);
+    --era-wob-early-bg: rgba(253, 247, 240, 0.06);
+    --era-wob-late: var(--accent-brass);
+    --era-wob-late-bg: rgba(229, 169, 60, 0.12);
+    --era-wor: #d2adcb;
+    --era-wor-bg: rgba(162, 104, 148, 0.14);
+    --era-tower: #f0d3e5;
+    --era-tower-bg: rgba(134, 55, 105, 0.22);
     --magic-white: #fde68a;
     --magic-white-bg: rgba(251, 191, 36, 0.15);
     --magic-black: #d8b4fe;
     --magic-black-bg: rgba(168, 85, 247, 0.16);
-    --magic-grey: #7dd3fc;
-    --magic-grey-bg: rgba(56, 189, 248, 0.15);
+    --magic-grey: var(--ink-secondary);
+    --magic-grey-bg: var(--bg-panel-muted);
     --stat-strength: #fdba74;
     --stat-strength-bg: rgba(234, 88, 12, 0.16);
     --stat-magic: #d8b4fe;
     --stat-magic-bg: rgba(168, 85, 247, 0.16);
     --stat-speed: #7dd3fc;
     --stat-speed-bg: rgba(56, 189, 248, 0.15);
-    --stat-utility: #6ee7b7;
-    --stat-utility-bg: rgba(16, 185, 129, 0.15);
+    --stat-utility: var(--ink-secondary);
+    --stat-utility-bg: var(--bg-panel-muted);
     --focus-ring: #38bdf8;
     --window-shadow: 0 12px 28px -14px rgba(8, 3, 10, 0.72);
   }
@@ -119,7 +119,7 @@
   }
 
   .dark body {
-    background-image: radial-gradient(circle at 50% 0%, rgba(136, 19, 55, 0.08), transparent 52%);
+    background-image: radial-gradient(circle at 50% 0%, rgba(107, 33, 70, 0.08), transparent 52%);
   }
 
   body.ff6-scroll-locked {
@@ -468,14 +468,6 @@
     border-radius: 9999px;
   }
 
-  .ff6-progress-opera::-webkit-progress-value {
-    background: linear-gradient(90deg, #b45309 0%, #e5a93c 100%);
-  }
-
-  .ff6-progress-opera::-moz-progress-bar {
-    background: linear-gradient(90deg, #b45309 0%, #e5a93c 100%);
-  }
-
   .ff6-progress-brass::-webkit-progress-value {
     background: linear-gradient(90deg, #9a6007 0%, #f5c451 100%);
   }
@@ -579,22 +571,7 @@
   .ff6-window-header .ff6-pill {
     background-color: rgba(18, 10, 20, 0.55);
     border-color: rgba(253, 247, 240, 0.18);
-  }
-
-  .ff6-window-header .era-wob-early {
-    color: #6ee7b7;
-  }
-
-  .ff6-window-header .era-wob-late {
-    color: #fcd34d;
-  }
-
-  .ff6-window-header .era-wor {
-    color: #7dd3fc;
-  }
-
-  .ff6-window-header .era-tower {
-    color: #fda4af;
+    color: #f0d3e5;
   }
 
   /* Recovery Status Badges */
@@ -623,15 +600,9 @@
   }
 
   .recovery-revisitable {
-    color: #065f46;
-    background-color: #d1fae5;
-    border-color: rgba(5, 150, 105, 0.26);
-  }
-
-  .dark .recovery-revisitable {
-    color: #6ee7b7;
-    background-color: rgba(16, 185, 129, 0.14);
-    border-color: rgba(52, 211, 153, 0.28);
+    color: var(--ink-secondary);
+    background-color: var(--bg-panel-muted);
+    border-color: var(--border-subtle);
   }
 
   .recovery-gba {
@@ -813,23 +784,8 @@
 
   /* Bespoke Magitek Brass & Opera Velvet SVG Theme-Adaptive Classes */
   .svg-bg-plate {
-    fill: #f2ebe2;
-    stroke: #561c39;
-  }
-
-  .dark .svg-bg-plate {
-    fill: #120a14;
-    stroke: #e5a93c;
-  }
-
-  .svg-bg-inner {
-    fill: #ffffff;
-    stroke: #8c5808;
-  }
-
-  .dark .svg-bg-inner {
-    fill: #1c1020;
-    stroke: #38bdf8;
+    fill: var(--bg-panel);
+    stroke: var(--border-subtle);
   }
 
   .svg-title {
@@ -897,7 +853,7 @@
   }
 
   .dark .svg-route-branch {
-    stroke: #38bdf8;
+    stroke: #b98c4c;
   }
 
   .svg-accent-stroke {
@@ -999,49 +955,39 @@
     cursor: pointer;
   }
 
-  .svg-node-btn:hover .svg-node-box,
-  .svg-node-btn:focus-visible .svg-node-box {
-    stroke: #8c5808;
+  .svg-node-btn:hover .svg-node-box {
+    stroke: var(--accent-brass);
     stroke-width: 2.4;
   }
 
-  .dark .svg-node-btn:hover .svg-node-box,
-  .dark .svg-node-btn:focus-visible .svg-node-box {
-    stroke: #38bdf8;
+  .svg-node-btn:focus-visible .svg-node-box {
+    stroke: var(--focus-ring);
     stroke-width: 2.4;
   }
 
   /* Era & Esper Stat-Group Orbs in SVGs */
   .svg-era-wob-early {
-    fill: #059669;
-  }
-
-  .dark .svg-era-wob-early {
-    fill: #34d399;
+    fill: var(--ink-muted);
   }
 
   .svg-era-wob-late {
-    fill: #b45309;
-  }
-
-  .dark .svg-era-wob-late {
-    fill: #e5a93c;
+    fill: var(--accent-brass);
   }
 
   .svg-era-wor {
-    fill: #0284c7;
+    fill: #946b89;
   }
 
   .dark .svg-era-wor {
-    fill: #38bdf8;
+    fill: #ba8fb3;
   }
 
   .svg-era-tower {
-    fill: #be123c;
+    fill: #561c39;
   }
 
   .dark .svg-era-tower {
-    fill: #f43f5e;
+    fill: #e7c9df;
   }
 
   .svg-stat-strength {
@@ -1069,11 +1015,7 @@
   }
 
   .svg-stat-utility {
-    fill: #059669;
-  }
-
-  .dark .svg-stat-utility {
-    fill: #34d399;
+    fill: var(--ink-muted);
   }
 
   /* Progress meter track & fill inside EsperMagiciteMatrixSchematic */
@@ -1098,7 +1040,7 @@
   }
 
   .dark .svg-meter-fill-done {
-    fill: #38bdf8;
+    fill: #34d399;
   }
 }
 
