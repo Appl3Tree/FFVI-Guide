@@ -79,7 +79,7 @@ const ERA_ORDER: readonly {
     pillClass: 'era-wor',
     progressClass: 'ff6-progress-esper',
     safeDetail:
-      'Solitary Island, Tzen Crumbling House (8m ch), Darill Tomb, Phoenix Cave, Narshe Locks, Cyan Dreamscape (5m ch), Ancient Castle (Odin → Raiden), Cultists Tower & Coliseum.',
+      'Solitary Island, Tzen Crumbling House (8 missable), Darill Tomb, Phoenix Cave, Narshe Locks, Cyan Dreamscape (5 missable), Ancient Castle (Odin → Raiden), Cultists Tower & Coliseum.',
     spoilerDetail:
       'Cid Fish Survival, Tzen Crumbling House, Darill Tomb, Phoenix Cave, Paladin Shield (256 battles), Lightbringer vs Ragnarok, Cyan Dreamscape, Odin → Raiden & 6 Overworld Dragons.',
   },
@@ -322,16 +322,16 @@ export function OperaHubView({
       count: `${metrics.stepsDone} / ${orderedSteps.length} stops`,
       value: metrics.stepsDone,
       max: orderedSteps.length,
-      note: '24 verified stops across Act I, Floating Continent, Act II & Final Tower with live PONR gates, Banquet 93-pt, Zozo 6:10:50, Cid Fish & 3-Party Split.',
+      note: '24 verified stops across Act I, Floating Continent, Act II & Final Tower with one-time cutoff gates, Banquet 93-pt, Zozo 6:10:50, Cid Fish & 3-Party Split.',
     },
     {
       view: 'chests' as const,
       title: `${TOTAL_CHESTS} Chests, 8 Dragons & Coliseum`,
       icon: Package,
-      count: `${metrics.chestsDone}/${metrics.totalChests} ch · ${metrics.hiddenDone}/${metrics.totalHidden} hid`,
+      count: `${metrics.chestsDone}/${metrics.totalChests} chests · ${metrics.hiddenDone}/${metrics.totalHidden} hidden`,
       value: metrics.chestsDone + metrics.hiddenDone,
       max: metrics.totalChests + metrics.totalHidden,
-      note: `All ${TOTAL_CHESTS} PR chests (${TOTAL_MISSABLE_CHESTS} missable), ${TOTAL_HIDDEN_ITEMS} hidden (${TOTAL_MISSABLE_HIDDEN} missable), Upgrade Traps, 8 Dragons, Cursed Shield, 22+ Coliseum trades & lazy-loaded Items.`,
+      note: `All ${TOTAL_CHESTS} PR chests (${TOTAL_MISSABLE_CHESTS} missable), ${TOTAL_HIDDEN_ITEMS} hidden (${TOTAL_MISSABLE_HIDDEN} missable), Upgrade Traps, 8 Dragons, Cursed Shield, 22+ Coliseum trades & Items catalog.`,
     },
     {
       view: 'party' as const,
@@ -360,7 +360,7 @@ export function OperaHubView({
       count: `${metrics.bestiaryDone} / ${BESTIARY_COUNT} logged`,
       value: metrics.bestiaryDone,
       max: BESTIARY_COUNT,
-      note: 'Lazy-loaded #001–#346 database (262 normal + 84 bosses), 103 one-run missables, 4 Non-Veldt kill-on-sight watch & #238/#195 rules.',
+      note: 'Complete #001–#346 database (262 normal + 84 bosses), 103 one-run missables, 4 Non-Veldt kill-on-sight watch & #238/#195 rules.',
     },
     {
       view: 'achievements' as const,
@@ -414,7 +414,7 @@ export function OperaHubView({
           </div>
         </div>
 
-        {/* Live Telemetry Strip: Active Playstyle + Next PONR Gate + Edition Emphasis */}
+        {/* Progress & Next Cutoff: Active Playstyle + Next Cutoff Gate + Edition Emphasis */}
         <div className="space-y-4 p-4 sm:p-5">
           <div className="grid gap-3 lg:grid-cols-3">
             {/* Active Playstyle Meter */}
@@ -457,7 +457,7 @@ export function OperaHubView({
                       />
                     )}
                     <span>
-                      {nextGate.isPermanentPonr ? 'Next Permanent PONR' : 'Next Cutoff Gate'} ·{' '}
+                      {nextGate.isPermanentPonr ? 'Next Point of No Return' : 'Next Cutoff Gate'} ·{' '}
                       {nextGate.remaining} Remaining
                     </span>
                   </p>
@@ -560,7 +560,7 @@ export function OperaHubView({
             Select Completion Playstyle
           </h2>
           <span className="font-mono text-xs text-ink-muted">
-            Shapes live PONR gates &amp; completion meters
+            Shapes one-time cutoff gates &amp; completion meters
           </span>
         </div>
         <PlaystyleSelect
@@ -666,8 +666,8 @@ export function OperaHubView({
         </div>
       </section>
 
-      {/* 6 Companion Ledger Modules */}
-      <section className="grid gap-3 md:grid-cols-2 lg:grid-cols-3" aria-label="Guide modules">
+      {/* 6 Companion Guide Sections */}
+      <section className="grid gap-3 md:grid-cols-2 lg:grid-cols-3" aria-label="Guide sections">
         {sectionCards.map((sec) => {
           const Icon = sec.icon;
           return (

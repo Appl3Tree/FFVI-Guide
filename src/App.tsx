@@ -466,7 +466,7 @@ export default function App() {
                 aria-hidden="true"
               />
             )}
-            <span>{nextGate.isPermanentPonr ? 'Next PONR Gate' : 'Next Cutoff Gate'}</span>
+            <span>{nextGate.isPermanentPonr ? 'Next One-Time Cutoff' : 'Next Cutoff Gate'}</span>
           </p>
           <p className="text-ink-secondary">
             Step #{String(nextGate.stepOrder).padStart(2, '0')}: {nextGate.title}

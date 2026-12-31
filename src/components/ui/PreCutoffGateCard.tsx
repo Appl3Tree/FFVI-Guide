@@ -54,7 +54,7 @@ export function PreCutoffGateCard({
             ) : gate.isPermanentPonr ? (
               <span className="inline-flex items-center gap-1.5 rounded-full bg-rose-800 px-2.5 py-0.5 text-xs font-bold text-white dark:bg-rose-400 dark:text-slate-950">
                 <AlertTriangle className="h-3.5 w-3.5" aria-hidden="true" />
-                <span>PERMANENT PONR · {remainingIds.length} Remaining</span>
+                <span>Point of No Return · {remainingIds.length} Remaining</span>
               </span>
             ) : (
               <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-800 px-2.5 py-0.5 text-xs font-bold text-white dark:bg-amber-300 dark:text-slate-950">

@@ -348,8 +348,8 @@ export function WalkthroughView({
             </h1>
             <p className="text-xs text-rose-100 sm:text-sm">
               24 verified stops · {TOTAL_CHESTS} chests ({TOTAL_MISSABLE_CHESTS} missable) ·{' '}
-              {TOTAL_HIDDEN_ITEMS} hidden items ({TOTAL_MISSABLE_HIDDEN} missable) · live PONR
-              gates, boss cards &amp; lazy-loaded Bestiary dossiers.
+              {TOTAL_HIDDEN_ITEMS} hidden items ({TOTAL_MISSABLE_HIDDEN} missable) · cutoff gates,
+              boss cards &amp; Bestiary details.
             </p>
           </div>
 
@@ -397,7 +397,7 @@ export function WalkthroughView({
           </div>
         </div>
 
-        {/* Progress & Live Next PONR Gate Strip */}
+        {/* Progress & Next Cutoff Strip */}
         <div className="space-y-3 p-4 sm:p-5">
           {keepAwake && wakeLock.status === 'error' && wakeLock.error && (
             <p
@@ -450,7 +450,7 @@ export function WalkthroughView({
                     )}
                     <span className="min-w-0 break-words">
                       {nextOpenGate.gate.isPermanentPonr
-                        ? 'Next PONR Cutoff Gate'
+                        ? 'Next One-Time Cutoff'
                         : 'Next Preparation Gate'}{' '}
                       · {nextOpenGate.remaining} Remaining
                     </span>
@@ -594,7 +594,7 @@ export function WalkthroughView({
                   className={`ff6-btn px-2.5 py-1 text-xs ${ponrOnly ? 'ff6-btn-danger' : ''}`}
                 >
                   <AlertTriangle className="h-3.5 w-3.5" aria-hidden="true" />
-                  <span>PONR / Missables</span>
+                  <span>Cutoffs / Missables</span>
                 </button>
               </div>
             </div>
@@ -683,30 +683,19 @@ export function WalkthroughView({
                     </div>
 
                     <div className="flex flex-col items-start gap-1.5 sm:items-end sm:text-right">
-                      <div className="flex flex-wrap items-center gap-1.5 rounded bg-black/30 px-2.5 py-1 font-mono text-xs text-rose-100">
+                      <div className="flex flex-wrap items-center gap-2 font-mono text-xs tabular-nums text-rose-100/85">
                         <span>
-                          <strong className="text-white">
-                            {step.cumulativeChests}/{TOTAL_CHESTS}
-                          </strong>{' '}
-                          ch
+                          {step.cumulativeChests}/{TOTAL_CHESTS} chests
                           {step.chestDelta > 0 && ` (+${step.chestDelta})`}
                         </span>
-                        <span>·</span>
+                        <span aria-hidden="true">·</span>
                         <span>
-                          <strong className="text-white">
-                            {step.cumulativeHiddenItems}/{TOTAL_HIDDEN_ITEMS}
-                          </strong>{' '}
-                          hid
+                          {step.cumulativeHiddenItems}/{TOTAL_HIDDEN_ITEMS} hidden
                           {step.hiddenItemDelta > 0 && ` (+${step.hiddenItemDelta})`}
                         </span>
-                        {step.missableChestCount > 0 && (
-                          <span className="rounded bg-amber-300 px-1.5 py-0.5 text-[10px] font-bold text-slate-950">
-                            {step.missableChestCount}m ch
-                          </span>
-                        )}
-                        {step.missableHiddenCount > 0 && (
-                          <span className="rounded bg-rose-400 px-1.5 py-0.5 text-[10px] font-bold text-slate-950">
-                            {step.missableHiddenCount}m hid
+                        {step.missableChestCount + step.missableHiddenCount > 0 && (
+                          <span className="rounded-full bg-rose-500/25 px-2 py-0.5 text-[11px] font-semibold text-rose-100">
+                            {step.missableChestCount + step.missableHiddenCount} missable
                           </span>
                         )}
                       </div>
@@ -738,7 +727,7 @@ export function WalkthroughView({
                         </p>
                         <p className="mt-0.5 leading-relaxed">
                           This dungeon collapses, departs, or seals permanently once cleared.
-                          Confirm every missable chest ({step.missableChestCount} ch), hidden item,
+                          Confirm every missable chest ({step.missableChestCount}), hidden item,
                           local Bestiary kill, and manual Esper pickup before leaving.
                         </p>
                       </div>
@@ -872,7 +861,7 @@ export function WalkthroughView({
                     />
                   )}
 
-                  {/* Zero-Redirect Inline Collapsible Walkthrough Dossiers */}
+                  {/* Inline Collapsible Walkthrough Details */}
                   <div className="grid gap-2.5 md:grid-cols-2">
                     {linkedChestLocs.length > 0 && (
                       <details className="ff6-details">
@@ -883,8 +872,9 @@ export function WalkthroughView({
                               Chest &amp; Hidden Sweeps (
                               {linkedChestLocs.filter((c) => Boolean(checked[c.id])).length}/
                               {linkedChestLocs.length} ·{' '}
-                              {linkedChestLocs.reduce((acc, c) => acc + c.chestCount, 0)} ch /{' '}
-                              {linkedChestLocs.reduce((acc, c) => acc + c.hiddenItemCount, 0)} hid)
+                              {linkedChestLocs.reduce((acc, c) => acc + c.chestCount, 0)} chests /{' '}
+                              {linkedChestLocs.reduce((acc, c) => acc + c.hiddenItemCount, 0)}{' '}
+                              hidden)
                             </span>
                           </span>
                           <ChevronDown
@@ -964,7 +954,7 @@ export function WalkthroughView({
                           <div className="space-y-2 p-3">
                             {bestiaryLoading && !bestiaryByNo ? (
                               <p className="py-3 text-center font-mono text-xs text-ink-muted">
-                                Loading Bestiary dossiers…
+                                Loading Bestiary details…
                               </p>
                             ) : (
                               normalizedBestiaryNos.map((no) => {
@@ -1222,7 +1212,7 @@ export function WalkthroughView({
                                     onClick={() => onNavigate('party', hero.id)}
                                     className="ff6-btn shrink-0 px-2 py-1 text-[11px]"
                                   >
-                                    <span>Full Dossier</span>
+                                    <span>Full Details</span>
                                     <ArrowRight className="h-3 w-3" aria-hidden="true" />
                                   </button>
                                 </div>

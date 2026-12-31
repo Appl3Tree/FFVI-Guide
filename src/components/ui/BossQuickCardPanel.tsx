@@ -52,34 +52,34 @@ export function BossQuickCardPanel({
         )}
       </div>
 
-      <dl className="mt-2.5 grid gap-2 text-xs sm:grid-cols-3">
-        <div className="ff6-panel p-2">
+      <dl className="mt-2.5 grid gap-3 border-b border-rose-950/15 pb-2.5 text-xs dark:border-amber-300/15 sm:grid-cols-3">
+        <div className="space-y-0.5 py-0.5">
           <dt className="flex items-center gap-1 font-semibold uppercase tracking-wide text-ink-muted">
             <Flame className="h-3.5 w-3.5 text-orange-700 dark:text-orange-300" aria-hidden="true" />
             <span>Weaknesses</span>
           </dt>
-          <dd className="mt-0.5 font-medium text-ink">{boss.weaknesses}</dd>
+          <dd className="font-medium text-ink">{boss.weaknesses}</dd>
         </div>
 
-        <div className="ff6-panel p-2">
+        <div className="space-y-0.5 py-0.5">
           <dt className="flex items-center gap-1 font-semibold uppercase tracking-wide text-ink-muted">
             <Shield className="h-3.5 w-3.5 text-sky-700 dark:text-sky-300" aria-hidden="true" />
             <span>Elem. Resists</span>
           </dt>
-          <dd className="mt-0.5 font-medium text-ink">{boss.elementalResistances}</dd>
+          <dd className="font-medium text-ink">{boss.elementalResistances}</dd>
         </div>
 
-        <div className="ff6-panel p-2">
+        <div className="space-y-0.5 py-0.5">
           <dt className="flex items-center gap-1 font-semibold uppercase tracking-wide text-ink-muted">
             <Zap className="h-3.5 w-3.5 text-amber-800 dark:text-amber-300" aria-hidden="true" />
             <span>Status Vulns</span>
           </dt>
-          <dd className="mt-0.5 font-medium text-ink">{boss.statusVulnerabilities}</dd>
+          <dd className="font-medium text-ink">{boss.statusVulnerabilities}</dd>
         </div>
       </dl>
 
       <div className="mt-2.5 space-y-2 text-xs">
-        <div className="rounded-md border border-rose-800/45 bg-rose-800/10 p-2 dark:border-rose-400/45 dark:bg-rose-500/20">
+        <div className="rounded-md border-l-2 border-rose-700 bg-rose-800/10 px-2.5 py-1.5 dark:border-rose-400 dark:bg-rose-500/15">
           <p className="flex items-center gap-1.5 font-bold text-rose-950 dark:text-rose-100">
             <Sparkles className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
             <span>Steal / Drop / Phase Watch: {boss.stealDropWarning}</span>

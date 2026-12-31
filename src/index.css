@@ -15,7 +15,6 @@
     --bg-hover: #e8ddd0;
     --bg-input: #ffffff;
     --border-outer: #561c39;
-    --border-inner: #8c5808;
     --border-subtle: #c5b2a0;
     --border-input: #785c54;
     --ink-primary: #1f1220;
@@ -48,10 +47,10 @@
     --stat-utility: #065f46;
     --stat-utility-bg: #d1fae5;
     --focus-ring: #561c39;
-    --window-shadow: 0 10px 26px -10px rgba(53, 16, 35, 0.22);
+    --window-shadow: 0 6px 18px -10px rgba(53, 16, 35, 0.14);
   }
 
-  /* Opera Velvet & Brass (Dark, default) — Obsidian-plum canvas, Opera velvet headers, Magitek brass-gold & Esper ice-cyan frames */
+  /* Opera Velvet & Brass (Dark, default) — Obsidian-plum canvas, Opera velvet headers & Magitek brass trim */
   .dark {
     --bg-canvas: #120a14;
     --bg-window-top: #201225;
@@ -63,9 +62,8 @@
     --bg-hover: #2d1935;
     --bg-input: #100712;
     --border-outer: #e5a93c;
-    --border-inner: #38bdf8;
-    --border-subtle: rgba(229, 169, 60, 0.3);
-    --border-input: rgba(229, 169, 60, 0.62);
+    --border-subtle: rgba(229, 169, 60, 0.24);
+    --border-input: rgba(229, 169, 60, 0.52);
     --ink-primary: #fdf7f0;
     --ink-secondary: #dec9d6;
     --ink-muted: #c4a9ba;
@@ -74,29 +72,29 @@
     --accent-esper: #38bdf8;
     --accent-crimson: #fda4af;
     --era-wob-early: #6ee7b7;
-    --era-wob-early-bg: rgba(16, 185, 129, 0.22);
+    --era-wob-early-bg: rgba(16, 185, 129, 0.15);
     --era-wob-late: #fcd34d;
-    --era-wob-late-bg: rgba(229, 169, 60, 0.22);
+    --era-wob-late-bg: rgba(229, 169, 60, 0.16);
     --era-wor: #7dd3fc;
-    --era-wor-bg: rgba(56, 189, 248, 0.22);
+    --era-wor-bg: rgba(56, 189, 248, 0.15);
     --era-tower: #fda4af;
-    --era-tower-bg: rgba(244, 63, 94, 0.25);
+    --era-tower-bg: rgba(244, 63, 94, 0.16);
     --magic-white: #fde68a;
-    --magic-white-bg: rgba(251, 191, 36, 0.22);
+    --magic-white-bg: rgba(251, 191, 36, 0.15);
     --magic-black: #d8b4fe;
-    --magic-black-bg: rgba(168, 85, 247, 0.25);
+    --magic-black-bg: rgba(168, 85, 247, 0.16);
     --magic-grey: #7dd3fc;
-    --magic-grey-bg: rgba(56, 189, 248, 0.22);
+    --magic-grey-bg: rgba(56, 189, 248, 0.15);
     --stat-strength: #fdba74;
-    --stat-strength-bg: rgba(234, 88, 12, 0.25);
+    --stat-strength-bg: rgba(234, 88, 12, 0.16);
     --stat-magic: #d8b4fe;
-    --stat-magic-bg: rgba(168, 85, 247, 0.25);
+    --stat-magic-bg: rgba(168, 85, 247, 0.16);
     --stat-speed: #7dd3fc;
-    --stat-speed-bg: rgba(56, 189, 248, 0.24);
+    --stat-speed-bg: rgba(56, 189, 248, 0.15);
     --stat-utility: #6ee7b7;
-    --stat-utility-bg: rgba(16, 185, 129, 0.22);
+    --stat-utility-bg: rgba(16, 185, 129, 0.15);
     --focus-ring: #38bdf8;
-    --window-shadow: 0 18px 42px -14px rgba(8, 3, 10, 0.92);
+    --window-shadow: 0 12px 28px -14px rgba(8, 3, 10, 0.72);
   }
 
   html {
@@ -117,16 +115,11 @@
     background-color: var(--bg-canvas);
     color: var(--ink-primary);
     -webkit-font-smoothing: antialiased;
-    background-image:
-      radial-gradient(circle at 12% 0%, rgba(86, 28, 57, 0.1), transparent 46%),
-      radial-gradient(circle at 88% 8%, rgba(140, 88, 8, 0.11), transparent 36%);
+    background-image: radial-gradient(circle at 50% 0%, rgba(86, 28, 57, 0.06), transparent 52%);
   }
 
   .dark body {
-    background-image:
-      radial-gradient(circle at 14% 0%, rgba(136, 19, 55, 0.34), transparent 48%),
-      radial-gradient(circle at 86% 8%, rgba(56, 189, 248, 0.14), transparent 34%),
-      radial-gradient(circle at 50% 100%, rgba(229, 169, 60, 0.12), transparent 55%);
+    background-image: radial-gradient(circle at 50% 0%, rgba(136, 19, 55, 0.08), transparent 52%);
   }
 
   body.ff6-scroll-locked {
@@ -157,10 +150,8 @@
   /* Magitek Brass & Opera Velvet Command Window */
   .ff6-window {
     background: linear-gradient(180deg, var(--bg-window-top) 0%, var(--bg-window-bottom) 100%);
-    border: 2px solid var(--border-outer);
-    box-shadow:
-      inset 0 0 0 1.5px var(--border-inner),
-      var(--window-shadow);
+    border: 1px solid var(--border-subtle);
+    box-shadow: var(--window-shadow);
     border-radius: 0.5rem;
     color: var(--ink-primary);
   }
@@ -168,16 +159,16 @@
   .ff6-window-header {
     background: linear-gradient(180deg, var(--bg-header-top) 0%, var(--bg-header-bottom) 100%);
     color: var(--ink-on-opera);
-    border-bottom: 2px solid #e5a93c;
-    border-top-left-radius: 0.35rem;
-    border-top-right-radius: 0.35rem;
+    border-bottom: 1px solid rgba(229, 169, 60, 0.45);
+    border-top-left-radius: 0.45rem;
+    border-top-right-radius: 0.45rem;
   }
 
   .ff6-opera-bar {
     background: linear-gradient(180deg, #4a1932 0%, #260d1b 100%);
     color: #fdf7f0;
-    border-bottom: 2px solid #e5a93c;
-    box-shadow: 0 6px 24px -8px rgba(10, 3, 12, 0.88);
+    border-bottom: 1px solid rgba(229, 169, 60, 0.55);
+    box-shadow: 0 4px 18px -8px rgba(10, 3, 12, 0.72);
   }
 
   .ff6-opera-bar :focus-visible,
@@ -253,7 +244,7 @@
 
   .ff6-btn-velvet:hover:not(:disabled) {
     background: linear-gradient(180deg, #832956 0%, #4d1733 100%);
-    border-color: #38bdf8;
+    border-color: #f5c451;
   }
 
   .ff6-btn-esper {
@@ -295,7 +286,7 @@
 
   .ff6-rail-btn:hover:not(:disabled) {
     background-color: rgba(107, 33, 70, 0.92);
-    border-color: #38bdf8;
+    border-color: #f5c451;
   }
 
   .ff6-rail-btn:disabled {
@@ -478,11 +469,11 @@
   }
 
   .ff6-progress-opera::-webkit-progress-value {
-    background: linear-gradient(90deg, #e5a93c 0%, #38bdf8 100%);
+    background: linear-gradient(90deg, #b45309 0%, #e5a93c 100%);
   }
 
   .ff6-progress-opera::-moz-progress-bar {
-    background: linear-gradient(90deg, #e5a93c 0%, #38bdf8 100%);
+    background: linear-gradient(90deg, #b45309 0%, #e5a93c 100%);
   }
 
   .ff6-progress-brass::-webkit-progress-value {
@@ -517,7 +508,7 @@
     background: linear-gradient(90deg, #be123c 0%, #f43f5e 100%);
   }
 
-  /* Era, Magic Category & Stat-Bonus Pills */
+  /* Era, Magic Category & Stat-Bonus Pills — Calm soft-tint chips */
   .ff6-pill {
     display: inline-flex;
     align-items: center;
@@ -527,7 +518,7 @@
     font-size: 0.75rem;
     font-weight: 600;
     line-height: 1.3;
-    border: 1px solid currentColor;
+    border: 1px solid var(--border-subtle);
   }
 
   .era-wob-early {
@@ -586,7 +577,8 @@
   }
 
   .ff6-window-header .ff6-pill {
-    background-color: rgba(18, 10, 20, 0.84);
+    background-color: rgba(18, 10, 20, 0.55);
+    border-color: rgba(253, 247, 240, 0.18);
   }
 
   .ff6-window-header .era-wob-early {
@@ -609,121 +601,133 @@
   .recovery-missable {
     color: #9f1239;
     background-color: #ffe4e6;
-    border-color: #e11d48;
+    border-color: rgba(190, 18, 60, 0.28);
   }
 
   .dark .recovery-missable {
     color: #fda4af;
-    background-color: rgba(244, 63, 94, 0.26);
-    border-color: rgba(251, 113, 133, 0.68);
+    background-color: rgba(244, 63, 94, 0.16);
+    border-color: rgba(251, 113, 133, 0.32);
   }
 
   .recovery-cutoff {
     color: #7c4a03;
     background-color: #fef3c7;
-    border-color: #d97706;
+    border-color: rgba(180, 83, 9, 0.28);
   }
 
   .dark .recovery-cutoff {
     color: #fde68a;
-    background-color: rgba(229, 169, 60, 0.24);
-    border-color: rgba(245, 196, 81, 0.64);
+    background-color: rgba(229, 169, 60, 0.16);
+    border-color: rgba(245, 196, 81, 0.3);
   }
 
   .recovery-revisitable {
     color: #065f46;
     background-color: #d1fae5;
-    border-color: #059669;
+    border-color: rgba(5, 150, 105, 0.26);
   }
 
   .dark .recovery-revisitable {
     color: #6ee7b7;
-    background-color: rgba(16, 185, 129, 0.22);
-    border-color: rgba(52, 211, 153, 0.58);
+    background-color: rgba(16, 185, 129, 0.14);
+    border-color: rgba(52, 211, 153, 0.28);
   }
 
   .recovery-gba {
     color: #5b21b6;
     background-color: #ede9fe;
-    border-color: #7c3aed;
+    border-color: rgba(124, 58, 237, 0.26);
   }
 
   .dark .recovery-gba {
     color: #d8b4fe;
-    background-color: rgba(139, 92, 246, 0.25);
-    border-color: rgba(216, 180, 254, 0.58);
+    background-color: rgba(139, 92, 246, 0.16);
+    border-color: rgba(216, 180, 254, 0.28);
   }
 
-  /* Gate & Warning Shells */
+  /* Gate & Warning Shells — Flat tinted surfaces with 3px left accent bar */
   .ff6-gate-pending {
-    border: 2px solid #9a6007;
-    background-color: #fffbeb;
+    border: 1px solid var(--border-subtle);
+    border-left: 3px solid #b45309;
+    background-color: #fdf8eb;
     color: #1f1220;
   }
 
   .dark .ff6-gate-pending {
-    border-color: #e5a93c;
-    background-color: rgba(120, 53, 15, 0.3);
+    border-color: rgba(229, 169, 60, 0.22);
+    border-left-color: #e5a93c;
+    background-color: rgba(120, 53, 15, 0.18);
     color: #fdf7f0;
   }
 
   .ff6-gate-ponr {
-    border: 2px solid #be123c;
-    background-color: #fff1f2;
+    border: 1px solid rgba(190, 18, 60, 0.24);
+    border-left: 3px solid #be123c;
+    background-color: #fdf2f4;
     color: #1f1220;
   }
 
   .dark .ff6-gate-ponr {
-    border-color: #f43f5e;
-    background-color: rgba(136, 19, 55, 0.36);
+    border-color: rgba(244, 63, 94, 0.24);
+    border-left-color: #f43f5e;
+    background-color: rgba(136, 19, 55, 0.2);
     color: #fdf7f0;
   }
 
   .ff6-gate-safe {
-    border: 2px solid #059669;
-    background-color: #ecfdf5;
+    border: 1px solid rgba(5, 150, 105, 0.24);
+    border-left: 3px solid #059669;
+    background-color: #f0fdf8;
     color: #1f1220;
   }
 
   .dark .ff6-gate-safe {
-    border-color: #34d399;
-    background-color: rgba(6, 78, 59, 0.34);
+    border-color: rgba(52, 211, 153, 0.24);
+    border-left-color: #34d399;
+    background-color: rgba(6, 78, 59, 0.2);
     color: #fdf7f0;
   }
 
   .ff6-ponr-banner {
-    border: 2px solid #be123c;
-    background: linear-gradient(90deg, #ffe4e6 0%, #fff1f2 100%);
+    border: 1px solid rgba(190, 18, 60, 0.24);
+    border-left: 3px solid #be123c;
+    background-color: #fdf2f4;
     color: #4c0519;
   }
 
   .dark .ff6-ponr-banner {
-    border-color: #f43f5e;
-    background: linear-gradient(90deg, rgba(136, 19, 55, 0.52) 0%, rgba(127, 29, 29, 0.36) 100%);
+    border-color: rgba(244, 63, 94, 0.24);
+    border-left-color: #f43f5e;
+    background-color: rgba(136, 19, 55, 0.22);
     color: #ffe4e6;
   }
 
   .ff6-esper-banner {
-    border: 1.5px solid #0369a1;
-    background-color: #e0f2fe;
+    border: 1px solid rgba(3, 105, 161, 0.24);
+    border-left: 3px solid #0369a1;
+    background-color: #f0f9ff;
     color: #1f1220;
   }
 
   .dark .ff6-esper-banner {
-    border-color: rgba(56, 189, 248, 0.62);
-    background-color: rgba(7, 89, 133, 0.34);
+    border-color: rgba(56, 189, 248, 0.24);
+    border-left-color: #38bdf8;
+    background-color: rgba(7, 89, 133, 0.2);
     color: #fdf7f0;
   }
 
-  /* Boss quick card accent */
+  /* Boss quick card accent — Flat tinted surface with 3px left accent bar */
   .ff6-boss-card {
-    border: 1.5px solid #561c39;
-    background: linear-gradient(180deg, #fffdf9 0%, #f5ece2 100%);
+    border: 1px solid var(--border-subtle);
+    border-left: 3px solid #561c39;
+    background-color: #faf5ee;
   }
 
   .dark .ff6-boss-card {
-    border-color: rgba(229, 169, 60, 0.58);
-    background: linear-gradient(180deg, rgba(74, 25, 50, 0.52) 0%, rgba(18, 10, 20, 0.9) 100%);
+    border-color: rgba(229, 169, 60, 0.24);
+    border-left-color: #e5a93c;
+    background-color: #211226;
   }
 
   /* Collapsible <details> styling */
