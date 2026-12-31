@@ -1128,9 +1128,10 @@ export function PartyAndAbilitiesView({
                   <span className="font-mono">Chocobo</span> hits the payline on Reels 1 &amp; 2
                   then unpause + confirm; on Reel 3 pause ~¾ through{' '}
                   <span className="font-mono">Bahamut</span> (Airship &rarr; Bahamut &rarr; 7). Or
-                  use <strong className="text-ink">Auto-Battle</strong> (~0.195% (about 1/512) for enemy{' '}
-                  <span className="font-mono">7-7-7</span>, ~6.06% (about 1/16) for party-wipe{' '}
-                  <span className="font-mono">7-7-BAR</span> — quicksave between attempts!).
+                  use <strong className="text-ink">Auto-Battle</strong>, which picks a result
+                  without spinning the reels. The reported odds are ~0.195% (1/512) for enemy{' '}
+                  <span className="font-mono">7-7-7</span> and ~6.06% (about 31/512) for the party
+                  wipe <span className="font-mono">7-7-BAR</span>. Quicksave between attempts.
                 </p>
 
                 <div

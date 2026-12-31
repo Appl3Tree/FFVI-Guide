@@ -410,6 +410,12 @@ export function BestiaryView({
               <span className="font-mono font-bold text-ink">#316 Samurai Soul</span>!
             </p>
           </div>
+          <p className="text-xs leading-relaxed text-ink-secondary">
+            <strong className="text-ink">Pixel Remaster loot:</strong> Drops and successful Steal
+            rolls pick the common slot 87.5% of the time or the rare slot 12.5% of the time. An
+            empty slot gives no item. A thief’s level compared with the enemy’s affects the chance
+            to steal, and Thief&apos;s Bracer doubles that chance without changing the item split.
+          </p>
 
           {/* 4 Non-Veldt Kill-on-Sight Banner */}
           <section

@@ -16,7 +16,7 @@ import type {
  * - 8 Edgar Tools (Zozo 6:10:50 Chainsaw, Cultists' Tower Air Anchor)
  * - 24 Strago Lores (ONLY Force Field from #334 Fiend is permanently missable!)
  * - 8 Mog Dances (ONLY Water Harmony is WOB-only permanently missable in PR!)
- * - 8 Setzer Slot Outcomes (7-7-7 ~1/512 countsForTrophy vs 7-7-BAR ~1/16 wipe!)
+ * - 8 Setzer Slot Outcomes (only 7-7-7 counts for Master Gambler)
  * - Top 20 Meta Gau Rages + 55-Pack Veldt Formation Guide
  */
 
@@ -142,7 +142,7 @@ export const PARTY_CHARACTERS: readonly PartyCharacterEntry[] = [
     wobRecruit: 'Opera House (Act I story — provides the Blackjack airship).',
     worRecruit: 'Kohlingen Pub (Required — opens Darill’s Tomb to claim the Falcon airship).',
     commandMechanics: '3-reel Slot gamble (Heiji’s Jitte changes Slot to Gil Toss). Late-game Fixed Dice + Master’s Scroll deals huge Defense-ignoring 4-hit damage.',
-    prFixNote: 'Pause timing works on manual reels; Auto-Battle rolls ~0.195% (about 1/512) for 7-7-7 versus ~6.06% (about 1/16) for party-wiping 7-7-BAR.',
+    prFixNote: 'Auto-Battle picks a result without spinning the reels: reported odds are 0.195% (1/512) for 7-7-7 and about 6.06% (about 31/512) for the party-wiping 7-7-BAR. For manual reels, use pause timing instead.',
     recovery: 'revisitable',
     checkId: 'char-setzer',
   },
@@ -154,7 +154,7 @@ export const PARTY_CHARACTERS: readonly PartyCharacterEntry[] = [
     wobRecruit: 'Narshe Cliffs (after Magitek Facility) — Chase Lone Wolf and SAVE MOG (NOT Lone Wolf!) so you can learn Act I-only Water Harmony.',
     worRecruit: 'Narshe Mines (Moogle Cave) — Talk to Mog and inspect the wall right behind him for Molulu’s Charm (0 encounters!).',
     commandMechanics: '8 terrain Dance suites (4 sub-skills each at 37.5% [6/16], 37.5% [6/16], 18.75% [3/16], and 6.25% [1/16] odds). Can reach 255 DEF with Snow Scarf + Imp/endgame shields.',
-    prFixNote: 'Because the GBA sea-serpent battle was removed, Act I Serpent Trench or Lethe River is the only window to learn Water Harmony.',
+    prFixNote: 'Because the GBA sea-serpent battle was removed, Act I Serpent Trench or Lethe River is the only window to learn Water Harmony. Black Belt reportedly stops countering while Mog is dancing (guides disagree). Do not count on counters during Dance.',
     recovery: 'wob-cutoff',
     checkId: 'char-mog',
   },
@@ -180,7 +180,7 @@ export const PARTY_CHARACTERS: readonly PartyCharacterEntry[] = [
     worRecruit: 'Zone Eater’s Belly (Triangle Island, NE map) — Kill 1 Zone Eater for #195 FIRST, then let a 2nd Inhale the whole party!',
     spoilerWorRecruit: 'World of Ruin Zone Eater’s Belly (Triangle Island) — Kill 1 Zone Eater (#195), then let a 2nd Inhale the party and reach Gogo.',
     commandMechanics: 'Repeats the last ally action for 0 MP (including Blitz, Tools, Dualcast, Bum/Phantom Rush!) and equips 3 custom commands in Status menu. Cannot equip Espers.',
-    prFixNote: 'Can now uncurse the Cursed Shield (256 wins) in Pixel Remaster. Quicksave is disabled inside Zone Eater’s Belly.',
+    prFixNote: 'Guides disagree on whether this ally can uncurse the Cursed Shield in Pixel Remaster (not confirmed) — use another living party member so you do not risk wasting 256 wins. Quicksave is disabled inside Zone Eater’s Belly.',
     recovery: 'revisitable',
     checkId: 'char-gogo',
   },
@@ -300,8 +300,8 @@ export const DANCES: readonly DanceEntry[] = [
 // =====================================================================
 
 export const SLOT_OUTCOMES: readonly SlotOutcomeEntry[] = [
-  { reels: '7 – 7 – 7', name: "Joker's Death (Enemy)", autoOdds: '~0.195% (about 1/512) in Auto-Battle', effect: 'Attempts Instant KO on all enemies. ONLY qualifying spin for the Master Gambler trophy! Use Pause-Buffer on Chocobo (Reels 1–2) and Bahamut (Reel 3).', countsForTrophy: true },
-  { reels: '7 – 7 – BAR', name: "Joker's Death (Ally Wipe)", autoOdds: '~6.06% (about 1/16) in Auto-Battle', effect: 'Instantly KOs your ENTIRE PARTY (Game Over). Does NOT unlock Master Gambler — quicksave before Auto-Battle grinding!' },
+  { reels: '7 – 7 – 7', name: "Joker's Death (Enemy)", autoOdds: '~0.195% (1/512; reported)', effect: 'Attempts Instant KO on all enemies. ONLY qualifying spin for the Master Gambler trophy! Use Pause-Buffer on Chocobo (Reels 1–2) and Bahamut (Reel 3).', countsForTrophy: true },
+  { reels: '7 – 7 – BAR', name: "Joker's Death (Ally Wipe)", autoOdds: '~6.06% (about 31/512; reported)', effect: 'Instantly KOs your ENTIRE PARTY (Game Over). Does NOT unlock Master Gambler — quicksave before Auto-Battle grinding!' },
   { reels: 'BAR – BAR – BAR', name: 'Summon (Esper)', autoOdds: 'Random (~4% per Esper)', effect: 'Summons 1 of 25 random Espers (excludes Odin & Raiden; can summon Ragnarok even if you chose the Sword!).' },
   { reels: 'Airship – Airship – Airship', name: 'Dive Bomb', autoOdds: 'Common Triple', effect: 'Power 130 non-elemental magic AoE to all enemies (highest raw damage reel payout).' },
   { reels: 'Dragon – Dragon – Dragon', name: 'Mega Flare', autoOdds: 'Uncommon Triple', effect: 'Power 92 Bahamut non-elemental AoE ignoring Magic Defense.' },

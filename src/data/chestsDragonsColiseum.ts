@@ -973,19 +973,18 @@ export const CID_FISH_GUIDE: CidFishGuide = {
   liveThreshold: 256,
   decayPerSec: 1,
   summary:
-    'At the start of Act II on Solitary Island, Cid starts at 120 HP and loses 1 HP per second while walking outside menus. Feed him the fastest fish until he reaches 256 HP and recovers. If his health falls too low, you get a different scene. Neither outcome affects trophies or collectibles.',
+    'Cid starts at 120 HP and loses 1 HP per second while you move around outside menus. He recovers at 256 HP or more. The death scene is reported at 0 HP, or at 30 HP or less when you enter the cabin (exact cutoff not confirmed). Neither outcome affects trophies or collectibles.',
   fishTypes: [
-    { label: 'Fast Fish ("A delicious fish")', hpDelta: '+32 HP', description: 'Look for the fastest darting shadow. Bring the fish straight to Cid.' },
-    { label: 'Medium Fish ("An ordinary fish")', description: 'Helps, but it is easy to mistake a foul fish for an ordinary one. Stick to the fastest fish.' },
-    { label: 'Foul Fish ("A foul-tasting fish")', description: 'Makes Cid’s condition worse. Do not feed it to him.' },
-    { label: 'Slow Fish ("A fish")', description: 'The slowest fish also makes Cid’s condition worse.' },
+    { label: 'Fast Fish ("A delicious fish")', hpDelta: '+32 HP', description: 'Look for the fastest darting shadow and take each fish straight to Cid.' },
+    { label: 'Regular Fish ("An ordinary fish")', hpDelta: '+12 HP (reported)', description: 'Some guides list +16 HP instead. It moves like a foul fish, so stick to fast fish.' },
+    { label: 'Foul Fish ("A foul-tasting fish")', hpDelta: '-8 HP (reported)', description: 'Some guides list -4 HP instead. Avoid it either way.' },
+    { label: 'Slow / Plain Fish ("A fish")', hpDelta: '-32 HP (reported)', description: 'Some guides list -16 HP instead. Leave the slowest fish alone.' },
   ],
   prNote: 'If no fast fish appear, go inside and talk to Cid without feeding him. Walking off the beach does not bring in new fish. Any leftover fish disappear from Key Items after the scene.',
 };
 
 export interface CursedShieldGuide {
   battlesRequired: number;
-  gogoCanUncurseInPr: true;
   location: string;
   rewardName: string;
   spoilerRewardName: string;
@@ -998,17 +997,16 @@ export interface CursedShieldGuide {
 
 export const CURSED_SHIELD_GUIDE: CursedShieldGuide = {
   battlesRequired: 256,
-  gogoCanUncurseInPr: true,
   location: 'Narshe North Locked House (Act II — bring Locke to unlock the door!).',
   rewardName: 'Uncursed Ultimate Shield',
   spoilerRewardName: "Paladin's Shield",
   rewardStats: '59 DEF / 59 M.DEF · +40% EVA/M.EVA · Absorbs Fire/Ice/Lightning/Holy · Nulls Poison/Wind/Earth/Water · Blocks Poison · Teaches Ultima ×1!',
   excludedBattles: 'Battles in Cultists’ Tower, Dragon’s Neck Coliseum, and Gau Leap skip screens do NOT count toward the 256 wins.',
   bestFarmSpot: 'Solitary Island wasteland (#116 Peeper & #119 Land Ray die quickly to innate Sap or 1 Auto-Battle attack).',
-  recommendedSetup: 'Equip Ribbon + Safety Bit (or Lich Ring) on the bearer to neutralize Confuse, Berserk, Silence, Sap, and Doom!',
+  recommendedSetup: 'Equip Ribbon + Safety Bit (or Lich Ring) on a living party member other than the Secret Mimic Ally to neutralize Confuse, Berserk, Silence, Sap, and Doom!',
   prFixes: [
-    'Secret Mimic Ally CAN now uncurse the Cursed Shield in Pixel Remaster (You no longer need to earn Magic Points for a win to count.).',
-    'Keep the shield wearer alive through the victory screen to make sure the battle counts.',
+    'Use a living party member other than Gogo — Pixel Remaster guides disagree on whether Gogo can break the curse (not confirmed), so do not risk wasting 256 wins.',
+    'Keep the shield wearer alive through the victory screen — whether a KO’d wearer receives win credit is not confirmed in Pixel Remaster.',
     'Teaches Ultima ×1 cleanly, letting you safely choose the Ragnarok Sword in Narshe without losing Ultima access!',
   ],
 };

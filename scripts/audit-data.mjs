@@ -423,7 +423,6 @@ assert.equal(CID_FISH_GUIDE.startHp, 120);
 assert.equal(CID_FISH_GUIDE.liveThreshold, 256);
 
 assert.equal(CURSED_SHIELD_GUIDE.battlesRequired, 256);
-assert.equal(CURSED_SHIELD_GUIDE.gogoCanUncurseInPr, true);
 
 // 6. Walkthrough: EXACT 24 chronological stops summing to 214/88 chests & 50/16 hidden + exact checkpoints
 assert.equal(TOTAL_CHESTS, 214);

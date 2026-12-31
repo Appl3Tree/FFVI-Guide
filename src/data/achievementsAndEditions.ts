@@ -238,7 +238,7 @@ export const ACHIEVEMENTS: readonly AchievementEntry[] = [
     psGrade: 'Silver',
     xboxGamerscore: 30,
     missable: false,
-    howToUnlock: 'Roll 7-7-7 (enemy Joker’s Death) with Setzer’s Slot. Rolling 7-7-BAR (~6.06%, about 1/16 in Auto-Battle) wipes your party and does not count. Auto-Battle 7-7-7 is ~0.195% (about 1/512), so pausing manually on Chocobo and Bahamut is much faster.',
+    howToUnlock: 'Roll 7-7-7 (enemy Joker’s Death) with Setzer’s Slot. In Auto-Battle, 7-7-7 is reported at ~0.195% (1/512), while 7-7-BAR is ~6.06% (about 31/512), wipes your party, and does not count. For manual reels, use Chocobo as your pause cue on reels 1 and 2, and Bahamut on reel 3.',
     linkedView: 'party',
     linkedAnchor: 'sub-ability-slots-rages',
     checkId: 'ach-master-gambler',
@@ -527,9 +527,8 @@ export const EDITION_DELTAS: readonly EditionDeltaEntry[] = [
   {
     id: 'delta-command-reworks',
     topic: 'Bushido, Blitz, Rage, Trance & Bug Fixes',
-    pixelRemaster: 'Selectable non-blocking Bushido menu; forgiving Blitz prompts with cardinal shortcuts; Rage special buffed to 75%; Trance retains gauge across fights; Mug always passes Steal check; Evasion bug, Sketch glitch & Vanish-Doom/Banish FIXED; Secret Mimic can uncurse Cursed Shield!',
-    gbaAdvance: 'Classic waiting Bushido bar; 50/50 Rage split; Vanish-Doom & Sketch fixed (unlike SNES), but lacks Pixel Remaster’s selectable Bushido, 75% Rage buff, Trance retention, and Secret Mimic Cursed Shield fix.',
-    spoilerGbaAdvance: 'Classic waiting Bushido bar; 50/50 Rage split; Vanish-Doom & Sketch fixed, but lacks Pixel Remaster’s selectable Bushido, 75% Rage buff, Trance retention, and Gogo Cursed Shield uncursing.',
+    pixelRemaster: 'Selectable non-blocking Bushido menu; forgiving Blitz prompts with cardinal shortcuts; Rage special buffed to 75%; Trance retains gauge across fights; Mug always passes Steal check; Evasion bug, Sketch glitch & Vanish-Doom/Banish FIXED.',
+    gbaAdvance: 'Classic waiting Bushido bar; 50/50 Rage split; Vanish-Doom & Sketch fixed (unlike SNES), but lacks Pixel Remaster’s selectable Bushido, 75% Rage buff, and Trance retention.',
   },
   {
     id: 'delta-pr-boosts',

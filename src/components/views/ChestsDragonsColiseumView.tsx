@@ -1264,7 +1264,7 @@ export function ChestsDragonsColiseumView({
                 </h2>
               </div>
               <span className="rounded bg-white/15 px-2 py-0.5 font-mono text-[11px] font-semibold text-rose-100">
-                Any Shield Wearer Can Break the Curse
+                {spoilerSafe ? 'Use a Living Non-Mimic Wearer' : 'Use a Living Non-Gogo Wearer'}
               </span>
             </div>
             <div className="grid gap-3 p-4 text-xs md:grid-cols-2 sm:p-5">
@@ -1303,7 +1303,7 @@ export function ChestsDragonsColiseumView({
                 <ul className="list-disc space-y-1 pl-4 text-ink-secondary">
                   {CURSED_SHIELD_GUIDE.prFixes.map((fix, i) => (
                     <li key={`shield-fix-${i}`}>
-                      {spoilerSafe ? fix.replace(/\bGogo\b/g, 'Secret Mimic Hero') : fix}
+                      {spoilerSafe ? fix.replace(/\bGogo\b/g, 'the Secret Mimic Ally') : fix}
                     </li>
                   ))}
                 </ul>

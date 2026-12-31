@@ -83,7 +83,7 @@ const ICONIC_ITEM_SUMMARIES: readonly IconicItemSummary[] = [
   { id: 'item-wep-kazekiri', name: 'Kazekiri', subtitle: 'Katana · 101 ATK · 50% chance to cast Wind Slash · Steal #280 Number 128 + Sealed Gate', keywords: 'weapon katana kazekiri tempest wind slash number 128 sealed gate cyan', badge: 'Weapon' },
   { id: 'item-wep-flame-rod', name: 'Flame Rod / Ice Rod / Thunder Rod', subtitle: 'Breakable Rods · Buy in Act I Thamasa (3,000 Gil) before restock — break in battle for Magic-Defense-ignoring AoE', keywords: 'weapon rod flame ice thunder poison gravity holy rod breakable battle-usable thamasa fira blizzara thundara', badge: 'Battle-Usable' },
   { id: 'item-arm-paladins-shield', name: 'Uncursed Ultimate Shield', spoilerName: "Paladin's Shield", subtitle: 'Shield · 59 DEF/M.DEF · +40% EVA · Absorbs 4 / Nulls 4 Elements · Teaches Ultima ×1 (256 wins!)', keywords: 'armor shield uncursed ultimate 256 battles ultima absorb null elements cursed shield', spoilerKeywords: "Paladin's Shield World of Ruin Gogo", badge: 'Ultimate' },
-  { id: 'item-arm-cursed-shield', name: 'Cursed Shield', subtitle: 'Shield · Narshe North Locked House (Locke) · Win 256 battles -> Uncursed Ultimate Shield (Secret Mimic can uncurse in Pixel Remaster)', keywords: 'armor shield cursed shield 256 battles narshe ribbon safety bit lich ring solitary island ultima', spoilerKeywords: "Paladin's Shield Gogo World of Ruin", badge: '256 Wins' },
+  { id: 'item-arm-cursed-shield', name: 'Cursed Shield', subtitle: 'Shield · Narshe North Locked House (Locke) · Win 256 battles with a living non-Mimic wearer -> Uncursed Ultimate Shield', keywords: 'armor shield cursed shield 256 battles narshe ribbon safety bit lich ring solitary island ultima', spoilerKeywords: "Paladin's Shield Gogo World of Ruin", badge: '256 Wins' },
   { id: 'item-arm-snow-scarf', name: 'Snow Scarf', subtitle: 'Body · 128 DEF / 90 M.DEF · Absorbs Ice · Bet Behemoth Suit at Coliseum (255 DEF Mog/Gau!)', keywords: 'armor body snow scarf snow muffler 128 def mog gau behemoth suit coliseum', spoilerKeywords: 'Umaro', badge: 'Armor' },
   { id: 'item-arm-minerva-bustier', name: 'Minerva Bustier', subtitle: 'Body · 88 DEF / 70 M.DEF · Nulls 4 Elements, Halves 4 · Terra/Celes · Bet Regal Gown', keywords: 'armor body minerva bustier terra celes regal gown tonberries final tower', spoilerKeywords: "Kefka's Tower", badge: 'Armor' },
   { id: 'item-arm-force-armor', name: 'Force Armor & Force Shield', subtitle: 'M.EVA +30/+50 · Halves Elements · Storm Dragon (#325) & Ice Dragon (#324) drops', keywords: 'armor force armor force shield storm dragon ice dragon magic evasion shell', badge: 'Armor' },
@@ -476,7 +476,7 @@ function buildDocuments(): readonly SearchDocument[] {
     kind: 'chest',
     title: `Cursed Shield -> ${CURSED_SHIELD_GUIDE.rewardName} (256 Battles Guide)`,
     spoilerTitle: `Cursed Shield -> ${CURSED_SHIELD_GUIDE.spoilerRewardName} (256 Battles Guide)`,
-    subtitle: `256 wins · Secret Mimic can uncurse in Pixel Remaster · ${CURSED_SHIELD_GUIDE.bestFarmSpot}`,
+    subtitle: `256 wins with a living non-Mimic wearer · ${CURSED_SHIELD_GUIDE.bestFarmSpot}`,
     keywords: sanitizeSafeText(
       `cursed shield 256 battles uncurse ultima ribbon safety bit lich ring solitary island ${CURSED_SHIELD_GUIDE.rewardStats}`,
     ),
@@ -589,7 +589,7 @@ function buildDocuments(): readonly SearchDocument[] {
     id: 'search-ability-slots-jokers-death',
     kind: 'ability',
     title: "Setzer Slots & Master Gambler (7-7-7 Joker's Death)",
-    subtitle: '7-7-7 (~0.195% / 1 in 512 Auto) counts for Master Gambler · 7-7-BAR (~6.06% / 1 in 16 Auto) wipes party',
+    subtitle: 'Reported Auto-Battle odds: 7-7-7 (~0.195%, 1/512) counts for Master Gambler; 7-7-BAR (~6.06%, about 31/512) wipes the party',
     keywords: sanitizeSafeText(
       `setzer slot slots master gambler jokers death 7-7-7 777 7-7-bar pause buffer chocobo bahamut ${SLOT_OUTCOMES.map((s) => `${s.reels} ${s.name}`).join(' ')}`,
     ),
