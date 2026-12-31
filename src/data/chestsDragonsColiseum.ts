@@ -975,10 +975,10 @@ export const CID_FISH_GUIDE: CidFishGuide = {
   summary:
     'Cid starts at 120 HP and loses 1 HP per second while you move around outside menus. He recovers at 256 HP or more. The death scene is reported at 0 HP, or at 30 HP or less when you enter the cabin (exact cutoff not confirmed). Neither outcome affects trophies or collectibles.',
   fishTypes: [
-    { label: 'Fast Fish ("A delicious fish")', hpDelta: '+32 HP', description: 'Look for the fastest darting shadow and take each fish straight to Cid.' },
+    { label: 'Fast Fish ("A delicious fish.")', hpDelta: '+32 HP (reported)', description: 'Look for the fastest darting shadow and take each fish straight to Cid — these cure him until he recovers.' },
     { label: 'Regular Fish ("An ordinary fish")', hpDelta: '+12 HP (reported)', description: 'Some guides list +16 HP instead. It moves like a foul fish, so stick to fast fish.' },
     { label: 'Foul Fish ("A foul-tasting fish")', hpDelta: '-8 HP (reported)', description: 'Some guides list -4 HP instead. Avoid it either way.' },
-    { label: 'Slow / Plain Fish ("A fish")', hpDelta: '-32 HP (reported)', description: 'Some guides list -16 HP instead. Leave the slowest fish alone.' },
+    { label: 'Slow / Plain Fish ("A fish")', hpDelta: '-32 HP (reported)', description: 'Some guides list -16 HP instead. Slow fish worsen Cid’s condition until death — leave them alone.' },
   ],
   prNote: 'If no fast fish appear, go inside and talk to Cid without feeding him. Walking off the beach does not bring in new fish. Any leftover fish disappear from Key Items after the scene.',
 };
