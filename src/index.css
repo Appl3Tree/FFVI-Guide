@@ -632,14 +632,14 @@
     color: #fdf7f0;
   }
 
-  .ff6-gate-ponr {
+  .ff6-gate-cutoff {
     border: 1px solid rgba(190, 18, 60, 0.24);
     border-left: 3px solid #be123c;
     background-color: #fdf2f4;
     color: #1f1220;
   }
 
-  .dark .ff6-gate-ponr {
+  .dark .ff6-gate-cutoff {
     border-color: rgba(244, 63, 94, 0.24);
     border-left-color: #f43f5e;
     background-color: rgba(136, 19, 55, 0.2);
@@ -660,14 +660,14 @@
     color: #fdf7f0;
   }
 
-  .ff6-ponr-banner {
+  .ff6-cutoff-banner {
     border: 1px solid rgba(190, 18, 60, 0.24);
     border-left: 3px solid #be123c;
     background-color: #fdf2f4;
     color: #4c0519;
   }
 
-  .dark .ff6-ponr-banner {
+  .dark .ff6-cutoff-banner {
     border-color: rgba(244, 63, 94, 0.24);
     border-left-color: #f43f5e;
     background-color: rgba(136, 19, 55, 0.22);
@@ -905,31 +905,31 @@
     stroke: #e5a93c;
   }
 
-  .svg-node-ponr {
+  .svg-node-cutoff {
     fill: #fff1f2;
     stroke: #be123c;
   }
 
-  .dark .svg-node-ponr {
+  .dark .svg-node-cutoff {
     fill: rgba(136, 19, 55, 0.44);
     stroke: #f43f5e;
   }
 
-  .svg-ponr-badge {
+  .svg-cutoff-badge {
     fill: #be123c;
   }
 
-  .dark .svg-ponr-badge {
+  .dark .svg-cutoff-badge {
     fill: #be123c;
   }
 
-  .svg-ponr-text {
+  .svg-cutoff-text {
     fill: #ffffff;
     font-family: 'JetBrains Mono', ui-monospace, monospace;
     font-weight: 700;
   }
 
-  .dark .svg-ponr-text {
+  .dark .svg-cutoff-text {
     fill: #ffffff;
   }
 

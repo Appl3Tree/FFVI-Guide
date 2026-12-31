@@ -56,14 +56,14 @@ export function PlaystyleSelect({
           htmlFor={`${idPrefix}-select`}
           className="text-[11px] font-semibold uppercase tracking-wider text-ink-muted"
         >
-          Playstyle Goal
+          Checklist Goal
         </label>
         <select
           id={`${idPrefix}-select`}
           value={value}
           onChange={(e) => onChange(e.target.value as PlaystyleMode)}
           className="ff6-select w-full max-w-full"
-          aria-label="Select completion playstyle mode"
+          aria-label="Choose a checklist goal"
         >
           {MODES.map((mode) => (
             <option key={mode} value={mode}>
@@ -78,7 +78,7 @@ export function PlaystyleSelect({
   return (
     <div
       role="radiogroup"
-      aria-label="Completion Playstyle Mode"
+      aria-label="Checklist goal"
       className="grid gap-3 md:grid-cols-3"
     >
       {MODES.map((mode, idx) => {

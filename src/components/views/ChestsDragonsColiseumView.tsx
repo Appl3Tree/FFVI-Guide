@@ -760,9 +760,9 @@ export function ChestsDragonsColiseumView({
                 {TOTAL_CHESTS} Chests, {TOTAL_HIDDEN_ITEMS} Hidden, 8 Dragons &amp; Coliseum
               </h1>
               <p className="text-xs text-rose-100 sm:text-sm">
-                Complete PR treasure ledger ({TOTAL_MISSABLE_CHESTS} missable chests ·{' '}
-                {TOTAL_MISSABLE_HIDDEN} missable hidden), Act I Upgrade Traps, 8 Legendary Dragons (
-                &rarr; Crusader), Coliseum trades &amp; an item and relic catalog.
+                All Pixel Remaster treasure, including {TOTAL_MISSABLE_CHESTS} missable chests and{' '}
+                {TOTAL_MISSABLE_HIDDEN} missable hidden items. Find which chests to save for later,
+                how to defeat all 8 Legendary Dragons for Crusader, and what to bet at the Coliseum.
               </p>
             </div>
             <div className="rounded bg-black/30 px-3 py-1.5 text-right font-mono text-xs text-rose-100">
@@ -1074,7 +1074,7 @@ export function ChestsDragonsColiseumView({
               <div className="flex items-center gap-2">
                 <Info className="h-4 w-4 text-amber-200" aria-hidden="true" />
                 <h2 className="font-display text-base font-bold text-white">
-                  Upgrading Containers Guide (Leave Unopened for Better Loot!)
+                  Chests and Barrels with Better Loot Later
                 </h2>
               </div>
               <span className="rounded bg-amber-300 px-2 py-0.5 font-mono text-[10px] font-bold text-slate-950">
@@ -1084,18 +1084,12 @@ export function ChestsDragonsColiseumView({
 
             <div className="space-y-3 p-4 text-xs sm:p-5">
               <div className="ff6-panel-muted rounded-md p-3 leading-relaxed">
-                <strong className="text-ink">PR Counter Confirmation:</strong> Leaving the
-                upgrading chests in <strong className="text-ink">Narshe Mines</strong> (for an
-                extra <strong className="text-ink">Ribbon</strong>!),{' '}
-                <strong className="text-ink">South Figaro Cave</strong> (for{' '}
-                <strong className="text-ink">Hero&apos;s Ring</strong>), or the{' '}
-                <strong className="text-ink">7 South Figaro outdoor barrels</strong> unopened in
-                Act I does <strong className="text-ink">NOT</strong> hurt{' '}
-                <span className="font-mono">Legendary Treasure Hunter (214/214)</span> or{' '}
-                <span className="font-mono">Item Detector (50/50)</span> — PR tracks the container
-                ID when you open it later!{' '}
-                <strong className="text-ink">Figaro Castle has NO upgrading chests</strong> (4 in
-                Act I + 5 in the later Basement = 9/9 — open all 4 immediately!).
+                Leave the listed <strong className="text-ink">Narshe Mines</strong> chests closed
+                for a Ribbon, the <strong className="text-ink">South Figaro Cave</strong> chests for
+                a Hero&apos;s Ring, and the <strong className="text-ink">7 South Figaro barrels</strong>{' '}
+                for better items later. They still count toward Legendary Treasure Hunter (214/214)
+                and Item Detector (50/50). Figaro Castle has no upgrading chests: open all 4 on your
+                first visit and the other 5 when you reach the basement.
               </div>
 
               <div
@@ -1112,7 +1106,7 @@ export function ChestsDragonsColiseumView({
                       <th className="py-2 pr-3">Initial Loot</th>
                       <th className="py-2 pr-3">Locke Scenario</th>
                       <th className="py-2 pr-3">Upgraded Loot</th>
-                      <th className="py-2">PR Recommendation</th>
+                      <th className="py-2">When to Open</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y ff6-divider">
@@ -1270,7 +1264,7 @@ export function ChestsDragonsColiseumView({
                 </h2>
               </div>
               <span className="rounded bg-white/15 px-2 py-0.5 font-mono text-[11px] font-semibold text-rose-100">
-                PR: ALL ALLIES CAN UNCURSE
+                Any Shield Wearer Can Break the Curse
               </span>
             </div>
             <div className="grid gap-3 p-4 text-xs md:grid-cols-2 sm:p-5">
@@ -1290,7 +1284,7 @@ export function ChestsDragonsColiseumView({
                   {CURSED_SHIELD_GUIDE.rewardStats}
                 </p>
                 <p className="text-ink-secondary">
-                  <strong className="text-ink">Best Farm Spot:</strong>{' '}
+                  <strong className="text-ink">Where to Fight:</strong>{' '}
                   {CURSED_SHIELD_GUIDE.bestFarmSpot}
                 </p>
                 <p className="text-ink-secondary">
@@ -1300,11 +1294,11 @@ export function ChestsDragonsColiseumView({
               </div>
               <div className="ff6-panel space-y-2 p-3.5">
                 <p className="text-rose-900 dark:text-rose-200">
-                  <strong>Excluded Battles (Do NOT Count):</strong>{' '}
+                  <strong>Battles That Don’t Count:</strong>{' '}
                   {CURSED_SHIELD_GUIDE.excludedBattles}
                 </p>
                 <p className="font-display text-xs font-bold uppercase text-brass">
-                  Pixel Remaster QoL Rules
+                  Tips for Breaking the Curse
                 </p>
                 <ul className="list-disc space-y-1 pl-4 text-ink-secondary">
                   {CURSED_SHIELD_GUIDE.prFixes.map((fix, i) => (
@@ -1330,7 +1324,7 @@ export function ChestsDragonsColiseumView({
                 <div className="flex items-center gap-2">
                   <Crown className="h-4 w-4 text-amber-200" aria-hidden="true" />
                   <h2 className="font-display text-base font-bold text-white">
-                    Imperial Banquet ({BANQUET_SCORE_GUIDE.maxPoints} Pts Max)
+                    Imperial Banquet (Up to {BANQUET_SCORE_GUIDE.maxPoints} Points)
                   </h2>
                 </div>
                 <span className="font-mono text-[11px] text-amber-200">
@@ -1390,31 +1384,26 @@ export function ChestsDragonsColiseumView({
                   </h2>
                 </div>
                 <span className="font-mono text-[11px] text-amber-200">
-                  Start {CID_FISH_GUIDE.startHp} · Live ≥{CID_FISH_GUIDE.liveThreshold} · Fail ≤
-                  {CID_FISH_GUIDE.dieThreshold}
+                  Starts at {CID_FISH_GUIDE.startHp} HP · Recovers at {CID_FISH_GUIDE.liveThreshold} HP
                 </span>
               </div>
               <div className="space-y-3 p-4 text-xs">
                 <p className="leading-relaxed text-ink-secondary">
-                  {spoilerSafe
-                    ? CID_FISH_GUIDE.summary
-                        .replace(/World of Ruin/gi, 'Act II')
-                        .replace(/cliff(?:side)?\s+scene/gi, 'alternate dramatic scene')
-                    : CID_FISH_GUIDE.summary}
+                  {CID_FISH_GUIDE.summary}
                 </p>
                 <div className="grid gap-2 sm:grid-cols-2">
                   {CID_FISH_GUIDE.fishTypes.map((fish) => (
                     <div key={fish.label} className="ff6-panel p-2.5">
                       <div className="flex items-center justify-between gap-1">
                         <strong className="text-ink">{fish.label}</strong>
-                        <span className="font-mono font-bold text-brass">{fish.hpDelta}</span>
+                        {fish.hpDelta && <span className="font-mono font-bold text-brass">{fish.hpDelta}</span>}
                       </div>
                       <p className="mt-0.5 text-ink-muted">{fish.description}</p>
                     </div>
                   ))}
                 </div>
                 <p className="ff6-panel-muted px-2.5 py-2 text-ink-secondary">
-                  <strong className="text-ink">PR Note:</strong> {CID_FISH_GUIDE.prNote}
+                  {CID_FISH_GUIDE.prNote}
                 </p>
               </div>
             </section>

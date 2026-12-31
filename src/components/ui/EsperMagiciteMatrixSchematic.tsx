@@ -19,24 +19,24 @@ const STAT_GROUPS: readonly {
   {
     group: 'strength',
     label: 'Strength & HP',
-    sublabel: 'Physical / Tank',
+    sublabel: 'Attacks and HP',
     orbClass: 'svg-stat-strength',
   },
   {
     group: 'magic',
     label: 'Magic & MP',
-    sublabel: 'Caster Growth',
+    sublabel: 'Spells and MP',
     orbClass: 'svg-stat-magic',
   },
   {
     group: 'speed',
-    label: 'Speed (+2)',
-    sublabel: 'ATB Velocity',
+    label: 'Speed',
+    sublabel: 'Faster turns',
     orbClass: 'svg-stat-speed',
   },
   {
     group: 'utility',
-    label: 'Utility / Stam.',
+    label: 'Other / Stamina',
     sublabel: 'Spells / Support',
     orbClass: 'svg-stat-utility',
   },
@@ -56,24 +56,15 @@ const FOOTER_H = 68;
 function esperBadge(esper: EsperEntry): { text: string; isMissable: boolean } | null {
   const lower = esper.name.toLowerCase();
   if (lower === 'ragnarok') {
-    return { text: 'CHCE', isMissable: false };
+    return { text: 'Choice', isMissable: false };
   }
   if (lower === 'odin' || lower === 'raiden') {
-    return { text: 'CONV', isMissable: false };
+    return { text: 'Upgrade', isMissable: false };
   }
   if (esper.recovery === 'permanent-missable') {
-    return { text: 'MISS', isMissable: true };
+    return { text: 'Missable', isMissable: true };
   }
   return null;
-}
-
-function compactStatBonus(bonus: string): string {
-  const cleaned = bonus
-    .replace(/\s*\(PR v1\.1\.0\+\)/gi, '')
-    .replace(/^none$/i, 'No Lv Bonus')
-    .replace(/^—$/i, 'No Lv Bonus')
-    .trim();
-  return cleaned || 'No Lv Bonus';
 }
 
 export function EsperMagiciteMatrixSchematic({
@@ -118,7 +109,7 @@ export function EsperMagiciteMatrixSchematic({
         viewBox={`0 0 980 ${totalHeight}`}
         className="h-auto w-full min-w-[720px] select-none"
         role="group"
-        aria-label={`Interactive 27 Pixel Remaster Espers and PR v1.1.0+ Level-Up Stat Bonus Matrix showing ${acquiredCount} of ${espers.length} acquired`}
+        aria-label={`Pixel Remaster Espers and level-up bonuses, ${acquiredCount} of ${espers.length} acquired`}
         xmlns="http://www.w3.org/2000/svg"
       >
         <defs>
@@ -133,10 +124,10 @@ export function EsperMagiciteMatrixSchematic({
 
         {/* Header */}
         <text x="28" y="38" fontSize="14" className="svg-title">
-          27 PIXEL REMASTER ESPERS &amp; PR v1.1.0+ STAT BONUS MATRIX
+          27 Pixel Remaster Espers &amp; Level-Up Bonuses
         </text>
         <text x="952" y="38" fontSize="10.4" textAnchor="end" className="svg-esper-mono">
-          25 / 27 FOR MAGICITE COMPLETIONIST
+          25 of 27 for Magicite Completionist
         </text>
         <text x="28" y="56" fontSize="12" className="svg-subtitle">
           Odin &amp; Raiden grant Speed +2 · Alexander grants Strength +2 · Select an Esper for details
@@ -195,21 +186,15 @@ export function EsperMagiciteMatrixSchematic({
                   spoilerSafe,
                   false,
                 );
-                const eraTag =
-                  esper.era === 'World of Balance'
-                    ? spoilerSafe
-                      ? 'Act I'
-                      : 'WOB'
-                    : spoilerSafe
-                      ? 'Act II'
-                      : 'WOR';
+                const eraTag = esper.era === 'World of Balance' ? 'Act I' : 'Act II';
+                const bonus = esper.statBonusPr === 'None' ? 'No level-up bonus' : esper.statBonusPr;
 
                 const boxClass = isSelected
                   ? 'svg-node-box svg-node-active'
                   : isDone
                     ? 'svg-node-box svg-node-done'
                     : badge?.isMissable
-                      ? 'svg-node-box svg-node-ponr'
+                      ? 'svg-node-box svg-node-cutoff'
                       : 'svg-node-box';
 
                 return (
@@ -218,7 +203,7 @@ export function EsperMagiciteMatrixSchematic({
                     role="button"
                     tabIndex={0}
                     className="svg-node-btn"
-                    aria-label={`Inspect ${displayName} (${esper.statBonusPr}, ${eraTag}${isDone ? ', acquired' : ''})`}
+                    aria-label={`Inspect ${displayName} (${bonus}, ${eraTag}${isDone ? ', acquired' : ''})`}
                     onClick={() => onSelectEsper(esper.id)}
                     onKeyDown={(e) => {
                       if (e.key === 'Enter' || e.key === ' ') {
@@ -228,7 +213,7 @@ export function EsperMagiciteMatrixSchematic({
                     }}
                   >
                     <title>
-                      {`${displayName} (${eraTag}) — Lv-Up: ${esper.statBonusPr} · Summon: ${esper.summonName} (${esper.summonMp} MP)`}
+                      {`${displayName} (${eraTag}) — ${bonus} · Summon: ${esper.summonName} (${esper.summonMp} MP)`}
                     </title>
 
                     <rect
@@ -250,33 +235,33 @@ export function EsperMagiciteMatrixSchematic({
                     {badge && (
                       <g aria-hidden="true">
                         <rect
-                          x={x + CARD_W - 42}
+                          x={x + CARD_W - 54}
                           y={y + 8}
-                          width="34"
+                          width="46"
                           height="14"
                           rx="3.5"
-                          className={badge.isMissable ? 'svg-ponr-badge' : 'svg-choice-badge'}
+                          className={badge.isMissable ? 'svg-cutoff-badge' : 'svg-choice-badge'}
                         />
                         <text
-                          x={x + CARD_W - 25}
+                          x={x + CARD_W - 31}
                           y={y + 18}
                           fontSize="8.2"
                           textAnchor="middle"
-                          className={badge.isMissable ? 'svg-ponr-text' : 'svg-choice-text'}
+                          className={badge.isMissable ? 'svg-cutoff-text' : 'svg-choice-text'}
                         >
                           {badge.text}
                         </text>
                       </g>
                     )}
 
-                    {/* PR v1.1.0+ Level-Up Stat Bonus */}
+                    {/* Level-Up Stat Bonus */}
                     <text
                       x={x + 10}
                       y={y + 40}
                       fontSize="9.4"
                       className={band.group === 'speed' ? 'svg-esper-mono' : 'svg-mono'}
                     >
-                      {compactStatBonus(esper.statBonusPr)}
+                      {bonus}
                     </text>
 
                     {/* Footer: Era + MP / Owned */}
@@ -309,13 +294,13 @@ export function EsperMagiciteMatrixSchematic({
                     className="svg-tier-band"
                   />
                   <text x={companionX + 16} y={band.y + 20} fontSize="9.2" className="svg-esper-mono">
-                    PR v1.1.0+ SPEED +2 REBALANCE
+                    Speed +2 in Pixel Remaster
                   </text>
                   <text x={companionX + 16} y={band.y + 39} fontSize="10.2" className="svg-label">
                     Both Odin &amp; Raiden grant Speed +2
                   </text>
                   <text x={companionX + 16} y={band.y + 56} fontSize="8.8" className="svg-subtitle">
-                    Convert Odin to Raiden for Quick x1
+                    Upgrade Odin to Raiden to learn Quick ×1
                   </text>
                 </g>
               )}
@@ -335,7 +320,7 @@ export function EsperMagiciteMatrixSchematic({
             className="svg-tier-band"
           />
           <text x="42" y={footerY + 21} fontSize="9.4" className="svg-mono">
-            MAGICITE COMPLETIONIST METER (25/27 REQUIRED · MAX HELD = 26)
+            Magicite Completionist: Collect 25 of 27 (you can hold up to 26)
           </text>
           <text x="938" y={footerY + 21} fontSize="10.2" textAnchor="end" className="svg-label">
             {acquiredCount} / {espers.length} Espers Acquired
@@ -369,8 +354,7 @@ export function EsperMagiciteMatrixSchematic({
           />
 
           <text x="42" y={footerY + 57} fontSize="9.0" className="svg-subtitle">
-            MISS = Pick up Ifrit &amp; Shiva manually in Magitek Factory · CONV = Odin becomes
-            Raiden · CHCE = Ragnarok Sword or Esper both clear 25/27
+            Pick up Ifrit and Shiva in the factory. Odin can become Raiden. Either Ragnarok choice works for 25 of 27.
           </text>
         </g>
       </svg>

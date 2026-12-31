@@ -39,7 +39,7 @@ interface EspersMagicShopsViewProps {
 type EspersTab = 'espers' | 'spells' | 'shops';
 
 const ESPERS_TABS: readonly { id: EspersTab; label: string }[] = [
-  { id: 'espers', label: `27 PR Espers` },
+  { id: 'espers', label: `27 Espers` },
   { id: 'spells', label: `54 Spells` },
   { id: 'shops', label: `Town Shops` },
 ];
@@ -555,9 +555,8 @@ export function EspersMagicShopsView({
                 Shops
               </h1>
               <p className="text-xs text-rose-100 sm:text-sm">
-                PR v1.1.0+ rebalanced Esper level-up stat bonuses (Odin &amp; Raiden Speed +2,
-                Alexander Strength +2), all {counts.whiteTotal} White / {counts.blackTotal} Black /{' '}
-                {counts.greyTotal} Grey spells &amp; every PR vendor (with Edgar 50% discount!).
+                Find every Pixel Remaster Esper and its level-up bonus, all {counts.whiteTotal} White,
+                {counts.blackTotal} Black and {counts.greyTotal} Grey spells, and where Edgar gets 50% off.
               </p>
             </div>
             <div className="rounded bg-black/30 px-3 py-1.5 text-right font-mono text-xs text-rose-100">
@@ -610,9 +609,9 @@ export function EspersMagicShopsView({
           <div className="ff6-panel-muted p-3.5 text-xs leading-relaxed text-ink-secondary">
             {activeTab === 'espers' ? (
               <>
-                <strong className="text-ink">PR v1.1.0+ Rebalance &amp; 25/27 Trophy Rule:</strong>{' '}
-                Manually pick up <strong className="text-ink">Ifrit</strong> and{' '}
-                <strong className="text-ink">Shiva</strong> in Magitek Factory! Both{' '}
+                <strong className="text-ink">Level-Up Bonuses and the 25-Esper Trophy:</strong>{' '}
+                Pick up <strong className="text-ink">Ifrit</strong> and{' '}
+                <strong className="text-ink">Shiva</strong> yourself in the Magitek Factory. Both{' '}
                 <strong className="text-ink">Odin</strong> and{' '}
                 <strong className="text-ink">Raiden</strong> give{' '}
                 <span className="font-mono font-bold text-esper">Speed +2</span>,{' '}
@@ -621,12 +620,12 @@ export function EspersMagicShopsView({
                 <strong className="text-ink">Alexander</strong> gives{' '}
                 <span className="font-mono font-bold text-brass">Strength +2</span>.
                 {platform === 'gba-advance'
-                  ? ' (GBA Advance added 4 extra Espers — Leviathan, Gilgamesh, Gigantuar & Diabolos — omitted from PR.)'
+                  ? ' (GBA Advance added 4 extra Espers — Leviathan, Gilgamesh, Gigantuar & Diabolos — not available in Pixel Remaster.)'
                   : ''}
               </>
             ) : activeTab === 'spells' ? (
               <>
-                <strong className="text-ink">Natural Learners:</strong> Only{' '}
+                <strong className="text-ink">Spells Learned by Leveling:</strong> Only{' '}
                 <strong className="text-ink">Terra</strong> (starts with Cure/Fire, 16 total) and{' '}
                 <strong className="text-ink">Celes</strong> (17 total) learn spells naturally by
                 leveling. All other heroes except the 2 secret late-game allies learn every spell
@@ -637,7 +636,7 @@ export function EspersMagicShopsView({
                 <strong className="text-ink">Edgar&apos;s 50% Royal Discount:</strong> Put{' '}
                 <strong className="text-ink">Edgar in Slot 1 (visible party leader)</strong> for
                 half-price shopping at <strong className="text-ink">Figaro Castle</strong> (after
-                formation unlocks) and <strong className="text-ink">Act III South Figaro</strong>! Stock up on{' '}
+                formation unlocks) and <strong className="text-ink">Act II South Figaro</strong>. Stock up on{' '}
                 <strong className="text-ink">Breakable Flame/Ice/Thunder Rods</strong> in Act I
                 Thamasa (3,000 Gil) before Thamasa restocks!
               </>
@@ -674,7 +673,7 @@ export function EspersMagicShopsView({
                       ['all', 'All Stats'],
                       ['strength', 'Str / HP'],
                       ['magic', 'Mag / MP'],
-                      ['speed', 'Speed (+2)'],
+                      ['speed', 'Speed'],
                       ['utility', 'Utility'],
                     ] as const
                   ).map(([grp, lbl]) => (
@@ -693,8 +692,8 @@ export function EspersMagicShopsView({
                   {(
                     [
                       ['all', 'All Eras'],
-                      ['World of Balance', spoilerSafe ? 'Act I' : 'WOB'],
-                      ['World of Ruin', spoilerSafe ? 'Act II' : 'WOR'],
+                      ['World of Balance', spoilerSafe ? 'Act I' : 'World of Balance'],
+                      ['World of Ruin', spoilerSafe ? 'Act II' : 'World of Ruin'],
                     ] as const
                   ).map(([era, lbl]) => (
                     <button
@@ -874,7 +873,7 @@ export function EspersMagicShopsView({
 
       {/* Interactive 27-Esper Matrix Schematic */}
       {activeTab === 'espers' && (
-        <section className="ff6-window p-4 sm:p-5" aria-label="27 Pixel Remaster Esper Matrix">
+        <section className="ff6-window p-4 sm:p-5" aria-label="Pixel Remaster Esper bonuses">
           <EsperMagiciteMatrixSchematic
             espers={ESPERS}
             checked={checked}
@@ -1035,11 +1034,11 @@ export function EspersMagicShopsView({
                                 </div>
                                 <div className="shrink-0 text-right font-mono">
                                   <span className="font-bold text-brass">
-                                    {US_NUMBER.format(entry.cost)} G
+                                    {US_NUMBER.format(entry.cost)} Gil
                                   </span>
                                   {shop.edgarDiscount && (
                                     <span className="block text-[11px] text-ink-muted">
-                                      {US_NUMBER.format(Math.floor(entry.cost / 2))} G w/ Edgar
+                                      {US_NUMBER.format(Math.floor(entry.cost / 2))} Gil with Edgar
                                     </span>
                                   )}
                                 </div>

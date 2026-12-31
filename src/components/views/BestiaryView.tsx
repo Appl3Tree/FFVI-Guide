@@ -45,11 +45,11 @@ const BestiaryCard = memo(function BestiaryCard({
     entry.era === 1
       ? spoilerSafe
         ? 'Act I'
-        : 'WOB'
+        : 'World of Balance'
       : entry.era === 2
         ? spoilerSafe
           ? 'Act II'
-          : 'WOR'
+          : 'World of Ruin'
         : spoilerSafe
           ? 'Final'
           : 'Tower';
@@ -374,8 +374,8 @@ export function BestiaryView({
               aria-hidden="true"
             />
             <p className="leading-relaxed text-ink-secondary">
-              <strong className="text-ink">PR Shared Bestiary &amp; Special Registration Rules:</strong>{' '}
-              Bestiary progress persists <strong className="text-ink">globally across saves</strong>{' '}
+              <strong className="text-ink">Bestiary Rules in Pixel Remaster:</strong>{' '}
+              Bestiary progress is shared <strong className="text-ink">across save files</strong>{' '}
               (346 entries; GBA&apos;s Soul Shrine is absent). Watch these traps:{' '}
               <button
                 type="button"
@@ -390,7 +390,7 @@ export function BestiaryView({
                 #238 Coliseum Siegfried
               </button>{' '}
               (wager a <strong className="text-ink">Megalixir</strong> and{' '}
-              <strong className="text-ink">kill him</strong> to register!),{' '}
+              <strong className="text-ink">win the fight</strong> to log him),{' '}
               <button
                 type="button"
                 onClick={() => {
@@ -403,10 +403,10 @@ export function BestiaryView({
               >
                 #195 Zone Eater
               </button>{' '}
-              (<strong className="text-ink">kill ONE first</strong> for the Bestiary, then let a
-              second Inhale your whole party!),{' '}
-              <span className="font-mono font-bold text-ink">#292 Bit</span> (destroy Laser Gun
-              first on Air Force!), and do NOT flee{' '}
+              (<strong className="text-ink">defeat one first</strong> for the Bestiary, then let a
+              second swallow your party),{' '}
+              <span className="font-mono font-bold text-ink">#292 Bit</span> (destroy Laser Gun and Missile Bay
+              before Air Force), and don’t flee from{' '}
               <span className="font-mono font-bold text-ink">#316 Samurai Soul</span>!
             </p>
           </div>
@@ -414,8 +414,8 @@ export function BestiaryView({
           {/* 4 Non-Veldt Kill-on-Sight Banner */}
           <section
             id="non-veldt-banner"
-            aria-label="Four Non-Veldt Kill-on-Sight Bestiary Entries"
-            className={`ff6-gate-ponr space-y-2.5 rounded-lg p-3.5 text-xs scroll-mt-36 sm:scroll-mt-24 ${
+            aria-label="Four missable enemies you cannot fight on the Veldt"
+            className={`ff6-gate-cutoff space-y-2.5 rounded-lg p-3.5 text-xs scroll-mt-36 sm:scroll-mt-24 ${
               focusedEntryId === 'non-veldt-banner' ? 'ff6-target-highlight' : ''
             }`}
           >
@@ -426,7 +426,7 @@ export function BestiaryView({
                   aria-hidden="true"
                 />
                 <span>
-                  4 Non-Veldt Kill-on-Sight Entries (NEVER Recoverable on the Veldt!)
+                  4 Missable Enemies That Never Appear on the Veldt
                 </span>
               </h2>
               <button
@@ -481,7 +481,7 @@ export function BestiaryView({
                     aria-hidden="true"
                   />
                   <span>
-                    One-Run Missables Unlogged ({stats.remainingMissables.length}/
+                    Missable Enemies Still Needed ({stats.remainingMissables.length}/
                     {stats.missables.length})
                   </span>
                 </p>
@@ -547,8 +547,8 @@ export function BestiaryView({
                 {(
                   [
                     ['all', 'All Eras'],
-                    [1, spoilerSafe ? 'Act I' : 'WOB'],
-                    [2, spoilerSafe ? 'Act II' : 'WOR'],
+                    [1, spoilerSafe ? 'Act I' : 'World of Balance'],
+                    [2, spoilerSafe ? 'Act II' : 'World of Ruin'],
                     [3, spoilerSafe ? 'Final Tower' : "Kefka's Tower"],
                   ] as const
                 ).map(([era, lbl]) => (

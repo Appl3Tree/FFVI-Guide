@@ -48,6 +48,7 @@ import { RecoveryBadge } from '../ui/RecoveryBadge';
 import { SpoilerText } from '../ui/SpoilerText';
 
 const US_NUMBER = new Intl.NumberFormat('en-US');
+const THAMASA_STOP = 12;
 
 interface WalkthroughViewProps {
   checked: Record<string, boolean>;
@@ -71,8 +72,8 @@ const ERA_LABELS: Record<
   EraTag,
   { safeLabel: string; spoilerLabel: string; className: string }
 > = {
-  'wob-early': { safeLabel: 'Act I Early', spoilerLabel: 'WOB Early', className: 'era-wob-early' },
-  'wob-late': { safeLabel: 'Act I Late', spoilerLabel: 'WOB Late', className: 'era-wob-late' },
+  'wob-early': { safeLabel: 'Act I Early', spoilerLabel: 'Act I Early', className: 'era-wob-early' },
+  'wob-late': { safeLabel: 'Act I Late', spoilerLabel: 'Act I Late', className: 'era-wob-late' },
   wor: { safeLabel: 'Act II', spoilerLabel: 'World of Ruin', className: 'era-wor' },
   'kefka-tower': {
     safeLabel: 'Final Tower',
@@ -82,14 +83,14 @@ const ERA_LABELS: Record<
 };
 
 const PICKUP_CATEGORY_LABELS: Record<RoutePickupCheck['category'], string> = {
-  'chest-sweep': 'Chest Sweep',
+  'chest-sweep': 'Chests',
   'hidden-item': 'Hidden Item',
   esper: 'Esper',
-  'missable-bestiary': 'Missable Bestiary',
-  character: 'Hero Recruit',
+  'missable-bestiary': 'Bestiary',
+  character: 'Recruitment',
   dragon: 'Legendary Dragon',
-  'tool-lore-dance': 'Tool / Lore / Dance',
-  wayfarer: 'Wayfarer / Event',
+  'tool-lore-dance': 'Special Check',
+  wayfarer: 'Event',
 };
 
 const BESTIARY_META_BY_NO: Readonly<
@@ -222,7 +223,7 @@ export function WalkthroughView({
       setGateBlockedStepId(null);
     } else {
       const count = gateEval.remainingIds.length;
-      const nextMessage = `Resolve ${count} remaining gate ${count === 1 ? 'item' : 'items'} before clearing ${blockedStep.gate.title}.`;
+      const nextMessage = `Check off the ${count} remaining ${count === 1 ? 'item' : 'items'} below before marking this stop complete.`;
       if (nextMessage !== gateBlockMessage) {
         setGateBlockMessage(nextMessage);
       }
@@ -301,7 +302,7 @@ export function WalkthroughView({
       const count = gateEval.remainingIds.length;
       setGateBlockedStepId(step.id);
       setGateBlockMessage(
-        `Resolve ${count} remaining gate ${count === 1 ? 'item' : 'items'} before clearing ${step.gate.title}.`,
+        `Check off the ${count} remaining ${count === 1 ? 'item' : 'items'} below before marking this stop complete.`,
       );
       document.getElementById(`gate-${step.gate.id}`)?.scrollIntoView({
         behavior: getScrollBehavior(),
@@ -344,12 +345,11 @@ export function WalkthroughView({
         <div className="ff6-window-header flex flex-wrap items-center justify-between gap-3 px-3.5 py-4 sm:px-5">
           <div className="space-y-1">
             <h1 className="font-display text-xl font-bold text-white sm:text-2xl">
-              Chronological 100% Walkthrough
+              100% Walkthrough
             </h1>
             <p className="text-xs text-rose-100 sm:text-sm">
-              24 verified stops · {TOTAL_CHESTS} chests ({TOTAL_MISSABLE_CHESTS} missable) ·{' '}
-              {TOTAL_HIDDEN_ITEMS} hidden items ({TOTAL_MISSABLE_HIDDEN} missable) · cutoff gates,
-              boss cards &amp; Bestiary details.
+              24 stops · {TOTAL_CHESTS} chests ({TOTAL_MISSABLE_CHESTS} missable) ·{' '}
+              {TOTAL_HIDDEN_ITEMS} hidden items ({TOTAL_MISSABLE_HIDDEN} missable), plus boss tips and reminders for what to do before you leave.
             </p>
           </div>
 
@@ -377,7 +377,7 @@ export function WalkthroughView({
               className={`ff6-rail-btn ${wakeLock.status === 'active' ? 'ff6-rail-btn-active' : ''}`}
               title={
                 !wakeLock.supported
-                  ? 'Screen Wake Lock is not supported in this browser'
+                  ? 'This browser can’t keep your screen awake.'
                   : wakeLock.status === 'error' && wakeLock.error
                     ? wakeLock.error
                     : 'Keep your device screen awake while playing'
@@ -386,11 +386,11 @@ export function WalkthroughView({
               <Sun className="h-4 w-4" aria-hidden="true" />
               <span>
                 {!wakeLock.supported
-                  ? 'Awake Unsupported'
+                  ? 'Can’t Keep Screen Awake'
                   : wakeLock.status === 'active'
                     ? 'Screen Awake: ON'
                     : keepAwake && wakeLock.status === 'error'
-                      ? 'Awake Unavailable'
+                      ? 'Can’t Keep Screen Awake'
                       : 'Keep Screen Awake'}
               </span>
             </button>
@@ -432,7 +432,7 @@ export function WalkthroughView({
             {nextOpenGate ? (
               <div
                 className={`flex min-w-0 flex-col items-start justify-between gap-2 rounded-md p-3 sm:flex-row sm:items-center ${
-                  nextOpenGate.gate.isPermanentPonr ? 'ff6-gate-ponr' : 'ff6-gate-pending'
+                  nextOpenGate.gate.isPermanentPonr ? 'ff6-gate-cutoff' : 'ff6-gate-pending'
                 }`}
               >
                 <div className="w-full min-w-0 space-y-0.5 sm:flex-1">
@@ -451,7 +451,7 @@ export function WalkthroughView({
                     <span className="min-w-0 break-words">
                       {nextOpenGate.gate.isPermanentPonr
                         ? 'Next One-Time Cutoff'
-                        : 'Next Preparation Gate'}{' '}
+                        : 'Next Checklist'}{' '}
                       · {nextOpenGate.remaining} Remaining
                     </span>
                   </p>
@@ -465,7 +465,7 @@ export function WalkthroughView({
                   onClick={() => jumpToStep(nextOpenGate.step.id)}
                   className="ff6-btn ff6-btn-primary shrink-0 px-3 py-1.5 text-xs"
                 >
-                  Jump to Gate
+                  Open Checklist
                 </button>
               </div>
             ) : (
@@ -475,7 +475,7 @@ export function WalkthroughView({
                   aria-hidden="true"
                 />
                 <span className="min-w-0 font-semibold text-ink">
-                  All Point-of-No-Return &amp; Preparation Gates Cleared
+                  All cutoff checks complete
                 </span>
               </div>
             )}
@@ -495,7 +495,7 @@ export function WalkthroughView({
                   className="ff6-btn shrink-0 px-2.5 py-1.5 text-xs"
                 >
                   <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
-                  <span>Prev</span>
+                  <span>Previous</span>
                 </button>
                 <label htmlFor="ff6-focus-step-select" className="sr-only">
                   Select active walkthrough stop
@@ -534,7 +534,7 @@ export function WalkthroughView({
                 className="ff6-btn shrink-0 px-2.5 py-1.5 text-xs"
               >
                 <Compass className="h-3.5 w-3.5 text-brass" aria-hidden="true" />
-                <span>Jump to Next Unchecked</span>
+                <span>Go to First Unfinished Stop</span>
               </button>
             </div>
           ) : (
@@ -547,10 +547,10 @@ export function WalkthroughView({
                 {(
                   [
                     ['all', 'All Acts'],
-                    [1, spoilerSafe ? 'Act I Early' : 'WOB Early'],
-                    [2, spoilerSafe ? 'Act I Late' : 'WOB Late'],
-                    [3, spoilerSafe ? 'Act II' : 'World of Ruin'],
-                    [4, spoilerSafe ? 'Final Tower' : "Kefka's Tower"],
+                    [1, 'Act I Early'],
+                    [2, 'Act I Late'],
+                    [3, 'Act II'],
+                    [4, 'Final Tower'],
                   ] as const
                 ).map(([act, label]) => (
                   <button
@@ -666,7 +666,7 @@ export function WalkthroughView({
                         {step.isOneTimeDungeon && (
                           <span className="inline-flex items-center gap-1 rounded-full bg-rose-600 px-2.5 py-0.5 font-mono text-[11px] font-bold uppercase text-white">
                             <AlertTriangle className="h-3 w-3" aria-hidden="true" />
-                            <span>One-Time Dungeon</span>
+                            <span>One-Time Area</span>
                           </span>
                         )}
                       </div>
@@ -684,6 +684,7 @@ export function WalkthroughView({
 
                     <div className="flex flex-col items-start gap-1.5 sm:items-end sm:text-right">
                       <div className="flex flex-wrap items-center gap-2 font-mono text-xs tabular-nums text-rose-100/85">
+                        <span>Route totals:</span>
                         <span>
                           {step.cumulativeChests}/{TOTAL_CHESTS} chests
                           {step.chestDelta > 0 && ` (+${step.chestDelta})`}
@@ -720,17 +721,15 @@ export function WalkthroughView({
                   {step.isOneTimeDungeon && (
                     <div
                       role="note"
-                      className="ff6-ponr-banner flex items-start gap-2.5 rounded-lg p-3 text-xs"
+                      className="ff6-cutoff-banner flex items-start gap-2.5 rounded-lg p-3 text-xs"
                     >
                       <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
                       <div>
                         <p className="font-bold uppercase tracking-wide">
-                          ONE-TIME DUNGEON — PERMANENT POINT OF NO RETURN
+                          One-Time Area
                         </p>
                         <p className="mt-0.5 leading-relaxed">
-                          This dungeon collapses, departs, or seals permanently once cleared.
-                          Confirm every missable chest ({step.missableChestCount}), hidden item,
-                          local Bestiary kill, and manual Esper pickup before leaving.
+                          You won’t be able to come back after this part. Check what you need to finish below.
                         </p>
                       </div>
                     </div>
@@ -739,10 +738,10 @@ export function WalkthroughView({
                   {/* Summary */}
                   <p className="text-sm leading-relaxed text-ink-secondary">{step.summary}</p>
 
-                  {/* Numbered Route Directions */}
+                  {/* Numbered What to Do */}
                   <div className="ff6-panel p-3.5">
                     <h3 className="font-display text-xs font-bold uppercase tracking-wider text-brass">
-                      Route Directions
+                      What to Do
                     </h3>
                     <ol className="mt-2 list-decimal space-y-1.5 pl-5 text-sm leading-relaxed text-ink">
                       {step.directions.map((line, i) => (
@@ -797,7 +796,7 @@ export function WalkthroughView({
                   {step.pickupChecks.length > 0 && (
                     <div className="space-y-2">
                       <h3 className="font-display text-xs font-bold uppercase tracking-wider text-ink-muted">
-                        Key Pickups, Espers, Recruits &amp; Milestones ({step.pickupChecks.length})
+                        Checklist ({step.pickupChecks.length})
                       </h3>
                       <div className="grid gap-2 sm:grid-cols-2">
                         {step.pickupChecks.map((pickup) => (
@@ -836,11 +835,11 @@ export function WalkthroughView({
                     </div>
                   )}
 
-                  {/* Mid-Combat Boss Quick-Cards */}
+                  {/* Mid-Combat Boss Tips */}
                   {step.bossCards && step.bossCards.length > 0 && (
                     <div className="space-y-2.5">
                       <h3 className="font-display text-xs font-bold uppercase tracking-wider text-brass">
-                        Boss Quick-Cards
+                        Boss Tips
                       </h3>
                       <div className="grid gap-3 lg:grid-cols-2">
                         {step.bossCards.map((boss) => (
@@ -871,7 +870,7 @@ export function WalkthroughView({
                           <span className="flex items-center gap-2">
                             <Package className="h-4 w-4 text-brass" aria-hidden="true" />
                             <span>
-                              Chest &amp; Hidden Sweeps (
+                              Chests &amp; Hidden Items (
                               {linkedChestLocs.filter((c) => Boolean(checked[c.id])).length}/
                               {linkedChestLocs.length} ·{' '}
                               {linkedChestLocs.reduce((acc, c) => acc + c.chestCount, 0)} chests /{' '}
@@ -947,7 +946,7 @@ export function WalkthroughView({
                           <span className="flex items-center gap-2">
                             <BookOpen className="h-4 w-4 text-brass" aria-hidden="true" />
                             <span>
-                              Featured Area Bestiary ({linkedBestiaryDone}/
+                              Enemies in This Area ({linkedBestiaryDone}/
                               {normalizedBestiaryNos.length})
                             </span>
                           </span>
@@ -988,7 +987,7 @@ export function WalkthroughView({
                                           )}
                                           {isNonVeldt && (
                                             <span className="ff6-pill recovery-cutoff">
-                                              Non-Veldt
+                                              One Chance
                                             </span>
                                           )}
                                         </span>
@@ -1021,13 +1020,13 @@ export function WalkthroughView({
                                         )}
                                         {full.isNonVeldtKillOnSight && (
                                           <span className="ff6-pill recovery-cutoff">
-                                            Kill On Sight
+                                            One Chance
                                           </span>
                                         )}
                                         {full.isBoss && (
                                           <span className="ff6-pill era-tower">Boss</span>
                                         )}
-                                        {full.loreNote && (
+                                        {step.order >= THAMASA_STOP && full.loreNote && (
                                           <span className="ff6-pill magic-grey">
                                             Lore: {full.loreNote}
                                           </span>
@@ -1057,7 +1056,7 @@ export function WalkthroughView({
                                           </span>
                                           <span className="block">
                                             <strong className="text-amber-800 dark:text-amber-300">
-                                              Status Vulns:
+                                              Statuses That Work:
                                             </strong>{' '}
                                             {full.statusVulnerabilities}
                                           </span>
@@ -1073,7 +1072,9 @@ export function WalkthroughView({
                                               .join(', ')}
                                           </span>
                                         )}
-                                        <span className="block text-ink-muted">{full.notes}</span>
+                                        {full.missableCutoff && (
+                                          <span className="block text-ink-muted">Cutoff: {full.missableCutoff}</span>
+                                        )}
                                       </span>
                                     }
                                   />
@@ -1092,7 +1093,7 @@ export function WalkthroughView({
                           <span className="flex items-center gap-2">
                             <Sparkles className="h-4 w-4 text-esper" aria-hidden="true" />
                             <span>
-                              Espers Unlocked Here (
+                              Espers You Can Get Here (
                               {linkedEspers.filter((e) => Boolean(checked[e.checkId])).length}/
                               {linkedEspers.length} Acquired)
                             </span>
@@ -1126,7 +1127,7 @@ export function WalkthroughView({
                                     </span>{' '}
                                     <span>{esper.summonEffect}</span>
                                     <span className="block text-ink-muted">
-                                      Source: {esper.acquisition}
+                                      Where to get it: {esper.acquisition}
                                     </span>
                                   </>
                                 }
@@ -1147,7 +1148,7 @@ export function WalkthroughView({
                                   onClick={() => onNavigate('espers', esper.id)}
                                   className="ff6-btn shrink-0 px-2 py-1 text-[11px]"
                                 >
-                                  <span>Matrix View</span>
+                                  <span>Esper Details</span>
                                   <ArrowRight className="h-3 w-3" aria-hidden="true" />
                                 </button>
                               </div>
@@ -1164,7 +1165,7 @@ export function WalkthroughView({
                           <span className="flex items-center gap-2">
                             <Users className="h-4 w-4 text-brass" aria-hidden="true" />
                             <span>
-                              Playable Heroes Featured (
+                              Party Members (
                               {linkedCharacters.filter((c) => Boolean(checked[c.checkId])).length}/
                               {linkedCharacters.length} Recruited)
                             </span>
@@ -1182,7 +1183,6 @@ export function WalkthroughView({
                                 checked={Boolean(checked[hero.checkId])}
                                 onToggle={() => onToggleChecked(hero.checkId)}
                                 compact
-                                monoTag={hero.uniqueCommand}
                                 label={
                                   <SpoilerText
                                     safeText={hero.name}
@@ -1198,30 +1198,14 @@ export function WalkthroughView({
                                 }
                               />
                               <div className="space-y-1 px-1 text-ink-secondary">
-                                <p>
-                                  <strong className="text-ink">Recruitment:</strong>{' '}
-                                  {step.act <= 2 ? (
-                                    hero.wobRecruit
-                                  ) : (
-                                    <SpoilerText
-                                      safeText={hero.worRecruit}
-                                      spoilerText={hero.spoilerWorRecruit}
-                                      spoilerSafe={spoilerSafe}
-                                    />
-                                  )}
-                                </p>
-                                <p>{hero.commandMechanics}</p>
-                                <div className="flex flex-wrap items-center justify-between gap-2 pt-0.5">
-                                  <span className="text-xs text-ink-muted">{hero.prFixNote}</span>
-                                  <button
-                                    type="button"
-                                    onClick={() => onNavigate('party', hero.id)}
-                                    className="ff6-btn shrink-0 px-2 py-1 text-[11px]"
-                                  >
-                                    <span>Full Details</span>
-                                    <ArrowRight className="h-3 w-3" aria-hidden="true" />
-                                  </button>
-                                </div>
+                                <button
+                                  type="button"
+                                  onClick={() => onNavigate('party', hero.id)}
+                                  className="ff6-btn px-2 py-1 text-[11px]"
+                                >
+                                  <span>Character Guide</span>
+                                  <ArrowRight className="h-3 w-3" aria-hidden="true" />
+                                </button>
                               </div>
                             </div>
                           ))}
@@ -1236,7 +1220,7 @@ export function WalkthroughView({
                           <span className="flex items-center gap-2">
                             <Trophy className="h-4 w-4 text-brass" aria-hidden="true" />
                             <span>
-                              Linked Trophies / Achievements (
+                              Achievements (
                               {
                                 linkedAchievements.filter((a) => Boolean(checked[a.checkId]))
                                   .length

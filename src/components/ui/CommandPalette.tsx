@@ -94,7 +94,7 @@ export function CommandPalette({
       className="ff6-modal-backdrop"
       role="dialog"
       aria-modal="true"
-      aria-label="Global guide search"
+      aria-label="Search the guide"
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
@@ -117,7 +117,7 @@ export function CommandPalette({
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             onKeyDown={handleInputKeyDown}
-            placeholder="Search 24 stops, 14 heroes, 27 Espers, 54 spells, 346 monsters, 214 chests, Blitz, Lore, or Coliseum..."
+            placeholder="Search for a place, character, enemy or item…"
             className="w-full rounded bg-transparent px-1.5 py-0.5 text-sm text-white placeholder:text-rose-200/80 focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-300"
             aria-label="Search Final Fantasy VI guide"
           />
@@ -135,7 +135,7 @@ export function CommandPalette({
           <span>
             {deferredQuery.trim()
               ? `${results.length} matching entries`
-              : 'Quick jumps across Walkthrough, 14 Heroes & Sub-Abilities, 27 Espers & Shops, Bestiary, Chests & Coliseum, and Trophies'}
+              : 'Quick links'}
           </span>
           <span className="hidden font-mono sm:inline">↑↓ Navigate · Enter Jump · Esc Close</span>
         </div>
@@ -143,10 +143,7 @@ export function CommandPalette({
         <div className="overflow-y-auto p-2">
           {results.length === 0 && (
             <p role="status" className="px-4 py-10 text-center text-sm text-ink-muted">
-              No guide entries matched &ldquo;{deferredQuery}&rdquo;. Try a monster like{' '}
-              <span className="font-mono">#048</span>, an Esper like{' '}
-              <span className="font-mono">Ifrit</span>, or a cutoff like{' '}
-              <span className="font-mono">Magitek Factory</span>.
+              No results for &ldquo;{deferredQuery}&rdquo;. Try a different name, place or Bestiary number.
             </p>
           )}
           <ul

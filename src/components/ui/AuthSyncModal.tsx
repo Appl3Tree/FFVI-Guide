@@ -36,12 +36,12 @@ interface AuthSyncModalProps {
 }
 
 const STATUS_LABELS: Record<SyncStatus, string> = {
-  'local-only': 'Local Browser Storage Only',
-  'signed-out': 'Signed Out (Local Storage Active)',
-  syncing: 'Syncing with Cloud...',
-  synced: 'Synced Across Devices',
-  conflict: 'Sync Conflict Needs Resolution',
-  error: 'Sync Error',
+  'local-only': 'Saved on This Device',
+  'signed-out': 'Signed Out · Saved on This Device',
+  syncing: 'Saving to Your Cloud Account…',
+  synced: 'Saved Across Devices',
+  conflict: 'Two Different Saves',
+  error: 'Could Not Sync',
 };
 
 export function AuthSyncModal({
@@ -159,7 +159,7 @@ export function AuthSyncModal({
     setBusy(true);
     try {
       await onSignOut();
-      setNotice('Signed out. Progress remains saved locally in this browser.');
+      setNotice('Signed out. Your progress is still saved on this device.');
     } catch (err) {
       setLocalError(err instanceof Error ? err.message : 'Unable to sign out.');
     } finally {
@@ -172,7 +172,7 @@ export function AuthSyncModal({
       className="ff6-modal-backdrop"
       role="dialog"
       aria-modal="true"
-      aria-label="Cloud Sync and Account"
+      aria-label="Cloud Account"
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
@@ -189,13 +189,13 @@ export function AuthSyncModal({
             ) : (
               <CloudOff className="h-5 w-5 text-amber-200" aria-hidden="true" />
             )}
-            <h2 className="font-display text-base font-bold text-white">Cloud Progress Sync</h2>
+            <h2 className="font-display text-base font-bold text-white">Cloud Account</h2>
           </div>
           <button
             type="button"
             onClick={onClose}
             className="ff6-rail-btn px-2 py-1"
-            aria-label="Close cloud sync modal"
+            aria-label="Close cloud account"
           >
             <X className="h-4 w-4" aria-hidden="true" />
           </button>
@@ -209,11 +209,10 @@ export function AuthSyncModal({
 
           {!firebaseEnabled ? (
             <div className="ff6-panel-muted space-y-2 p-4 text-sm text-ink-secondary">
-              <p className="font-semibold text-ink">Local Browser Save Active</p>
+              <p className="font-semibold text-ink">Saved on This Device</p>
               <p className="text-xs leading-relaxed">
                 Every checklist item, preference, and personal note is saved automatically on this
-                device. You can also move progress between devices anytime using the Backup &amp;
-                Export window.
+                device. To move progress to another device, choose Save Backup File in Backups &amp; Notes.
               </p>
             </div>
           ) : user ? (
@@ -224,11 +223,11 @@ export function AuthSyncModal({
                   <span className="font-semibold">Connected Account</span>
                 </div>
                 <p className="font-mono text-xs text-ink">
-                  {user.email ?? user.displayName ?? user.uid}
+                  {user.email ?? user.displayName ?? 'Signed in'}
                 </p>
                 <p className="text-xs text-ink-muted">
                   Checklist progress, theme, Spoiler-Safe mode, and notes sync automatically across
-                  devices. Focus mode and playstyle choice stay tailored per device.
+                  devices. Focus mode and your playstyle are saved separately on each device.
                 </p>
               </div>
 
@@ -263,7 +262,7 @@ export function AuthSyncModal({
               <div
                 className="grid grid-cols-3 gap-1.5"
                 role="tablist"
-                aria-label="Authentication mode"
+                aria-label="Account options"
               >
                 {AUTH_MODES.map((tab, idx) => {
                   const selected = mode === tab.id;
@@ -310,7 +309,7 @@ export function AuthSyncModal({
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
                       className="ff6-input"
-                      placeholder="returner@narshe.example"
+                      placeholder="Your email address"
                     />
                   </div>
 
@@ -362,7 +361,9 @@ export function AuthSyncModal({
               role="alert"
               className="rounded-md border border-rose-700/50 bg-rose-500/15 px-3 py-2 text-xs font-semibold text-rose-950 dark:border-rose-400/50 dark:text-rose-100"
             >
-              {localError ?? syncError}
+              {(localError ?? syncError) === 'Cloud sync is not configured in this build. Your progress is saved on this device.'
+                ? 'Cloud saves aren’t available right now. Your progress is saved on this device.'
+                : (localError ?? syncError)}
             </p>
           )}
 

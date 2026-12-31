@@ -290,7 +290,7 @@ export default function App() {
       : 'All 24 Walkthrough Stops Cleared';
     const nextCutoff = nextGate
       ? `${nextGate.title} (${nextGate.remaining} remaining)`
-      : 'All Cutoff Gates Cleared';
+      : 'All cutoff checks complete';
     publishTelemetry(currentLabel, nextCutoff);
   }, [currentStep, nextGate, publishTelemetry]);
 
@@ -311,7 +311,7 @@ export default function App() {
     return [
       { id: 'operahub', label: 'Magitek Opera Hub', badge: `${playstyleSummary.percent}%` },
       { id: 'walkthrough', label: 'Walkthrough', badge: `${stepsDone}/${orderedSteps.length}` },
-      { id: 'chests', label: 'Chests & Coliseum', badge: `${chestsDone}/${totalChests}` },
+      { id: 'chests', label: 'Chests & Side Quests', badge: `${chestsDone}/${totalChests}` },
       { id: 'party', label: '14 Heroes & Skills', badge: `${heroesDone}/${PARTY_CHARACTERS.length}` },
       { id: 'espers', label: '27 Espers & Shops', badge: `${espersDone}/${ESPERS.length}` },
       { id: 'bestiary', label: 'Bestiary', badge: `${bestiaryDone}/${BESTIARY_COUNT}` },
@@ -375,12 +375,12 @@ export default function App() {
   }
 
   const syncBadgeLabel = useMemo(() => {
-    if (!firebaseEnabled) return 'Local';
+    if (!firebaseEnabled) return 'Saved Here';
     if (syncStatus === 'conflict') return 'Conflict';
     if (syncStatus === 'syncing') return 'Syncing';
     if (syncStatus === 'synced' && user) return 'Synced';
-    if (syncStatus === 'error') return 'Error';
-    return 'Sync';
+    if (syncStatus === 'error') return 'Can’t Sync';
+    return 'Cloud Account';
   }, [firebaseEnabled, syncStatus, user]);
 
   const renderSidebar = (playstyleIdPrefix: string) => (
@@ -412,7 +412,7 @@ export default function App() {
       {/* Main Magitek Opera Command Menu */}
       <nav aria-label="Guide sections" className="ff6-window p-2.5">
         <p className="px-2 pb-2 font-display text-[11px] font-bold uppercase tracking-widest text-brass">
-          Magitek Opera Ledger
+          Guide Sections
         </p>
         <ul className="space-y-1">
           {navItems.map((item) => {
@@ -451,7 +451,7 @@ export default function App() {
       {nextGate ? (
         <div
           className={`space-y-2 rounded-lg p-3 text-xs ${
-            nextGate.isPermanentPonr ? 'ff6-gate-ponr' : 'ff6-gate-pending'
+            nextGate.isPermanentPonr ? 'ff6-gate-cutoff' : 'ff6-gate-pending'
           }`}
         >
           <p className="flex items-center gap-1.5 font-bold text-ink">
@@ -466,7 +466,7 @@ export default function App() {
                 aria-hidden="true"
               />
             )}
-            <span>{nextGate.isPermanentPonr ? 'Next One-Time Cutoff' : 'Next Cutoff Gate'}</span>
+            <span>{nextGate.isPermanentPonr ? 'Next One-Time Cutoff' : 'Next Checklist'}</span>
           </p>
           <p className="text-ink-secondary">
             Step #{String(nextGate.stepOrder).padStart(2, '0')}: {nextGate.title}
@@ -485,7 +485,7 @@ export default function App() {
             className="h-4 w-4 shrink-0 text-emerald-800 dark:text-emerald-300"
             aria-hidden="true"
           />
-          <span className="font-semibold text-ink">All Cutoff Gates Cleared</span>
+          <span className="font-semibold text-ink">All cutoff checks complete</span>
         </div>
       )}
     </div>
@@ -494,11 +494,11 @@ export default function App() {
   const viewTitleMap: Record<ActiveView, string> = {
     operahub: 'Magitek Opera Hub',
     walkthrough: 'Walkthrough',
-    chests: `${TOTAL_CHESTS} Chests, ${TOTAL_HIDDEN_ITEMS} Hidden, 8 Dragons & Coliseum`,
-    party: '14 Playable Heroes & Sub-Abilities',
+    chests: `${TOTAL_CHESTS} Chests, ${TOTAL_HIDDEN_ITEMS} Hidden Items & Side Quests`,
+    party: '14 Heroes & Skills',
     espers: '27 Espers, 54 Spells & Town Shops',
     bestiary: `${BESTIARY_COUNT} Bestiary Tracker`,
-    achievements: `${ACHIEVEMENTS.length} Trophies & GBA Edition Deltas`,
+    achievements: `${ACHIEVEMENTS.length} Achievements & Edition Differences`,
   };
 
   return (
@@ -534,10 +534,10 @@ export default function App() {
               href={ALL_GUIDES_URL}
               rel="noopener noreferrer"
               className="ff6-rail-btn text-xs"
-              title="Return to FF-Guides Portal Hub"
+              title="See all Final Fantasy guides"
             >
               <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>Portal Hub</span>
+              <span>All Guides</span>
             </a>
 
             <button
@@ -582,13 +582,13 @@ export default function App() {
               className={`ff6-rail-btn ${spoilerSafe ? 'ff6-rail-btn-active' : ''}`}
               aria-label={
                 spoilerSafe
-                  ? 'Spoiler-Safe Mode is ON. Activate to reveal late-game names.'
-                  : 'Spoiler-Safe Mode is OFF. Activate to redact late-game names.'
+                  ? 'Spoilers hidden. Show spoilers.'
+                  : 'Spoilers shown. Hide spoilers.'
               }
               title={
                 spoilerSafe
-                  ? 'Spoiler-Safe Mode is ON (click to reveal late-game names globally)'
-                  : 'Spoiler-Safe Mode is OFF (click to redact late-game plot names)'
+                  ? 'Show spoilers'
+                  : 'Hide spoilers'
               }
             >
               {spoilerSafe ? (
@@ -605,11 +605,11 @@ export default function App() {
               type="button"
               onClick={() => updatePreferences({ theme: theme === 'dark' ? 'light' : 'dark' })}
               className="ff6-rail-btn"
-              aria-label={`Switch to ${theme === 'dark' ? 'Narshe Snow & Parchment light' : 'Opera Velvet & Brass dark'} theme`}
+              aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} theme`}
               title={
                 theme === 'dark'
-                  ? 'Switch to Narshe Snow & Parchment (Light)'
-                  : 'Switch to Opera Velvet & Brass (Dark)'
+                  ? 'Switch to light theme'
+                  : 'Switch to dark theme'
               }
             >
               {theme === 'dark' ? (
@@ -643,10 +643,10 @@ export default function App() {
               }`}
               aria-label={
                 firebaseEnabled
-                  ? `Cloud progress sync: ${syncBadgeLabel}`
-                  : 'Local browser save status'
+                  ? `Cloud account: ${syncBadgeLabel}`
+                  : 'Progress saved on this device'
               }
-              title="Cloud progress sync"
+              title={firebaseEnabled ? 'Cloud account' : 'Saved on this device'}
             >
               {firebaseEnabled ? (
                 <Cloud className="h-3.5 w-3.5 text-rose-100" aria-hidden="true" />
@@ -678,7 +678,7 @@ export default function App() {
           >
             <div className="mb-3 flex items-center justify-between">
               <span className="font-display text-sm font-bold text-ink">
-                Magitek Opera Menu
+                Guide Menu
               </span>
               <button
                 type="button"
@@ -711,7 +711,7 @@ export default function App() {
             <Suspense
               fallback={
                 <div className="ff6-window p-6 text-center font-mono text-xs text-ink-muted">
-                  Loading Magitek Opera ledger section…
+                  Loading guide section…
                 </div>
               }
             >
@@ -828,7 +828,7 @@ export default function App() {
             rel="noopener noreferrer"
             className="font-semibold text-brass underline-offset-2 hover:underline"
           >
-            &larr; Portal Hub (All FF-Guides)
+            &larr; All Final Fantasy Guides
           </a>
         </div>
       </footer>

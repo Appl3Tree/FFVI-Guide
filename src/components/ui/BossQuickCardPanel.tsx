@@ -44,7 +44,7 @@ export function BossQuickCardPanel({
             type="button"
             onClick={() => onJumpToBestiary(boss.bestiaryNo)}
             className="ff6-btn px-2.5 py-1 text-xs"
-            title={`Inspect Bestiary entry #${boss.bestiaryNo}`}
+            title={`Open Bestiary entry #${boss.bestiaryNo}`}
           >
             <BookOpen className="h-3.5 w-3.5" aria-hidden="true" />
             <span>Entry #{boss.bestiaryNo}</span>
@@ -81,14 +81,14 @@ export function BossQuickCardPanel({
       <div className="space-y-2 text-xs">
         <p className="flex items-start gap-1.5 leading-relaxed text-ink-secondary">
           <Sparkles className="mt-0.5 h-3.5 w-3.5 shrink-0 text-brass" aria-hidden="true" />
-          <span><strong className="text-ink">Steals, drops &amp; phases:</strong> {boss.stealDropWarning}</span>
+          <span><strong className="text-ink">Items and warnings:</strong> {boss.stealDropWarning}</span>
         </p>
 
         <p className="leading-relaxed text-ink-secondary">
-          <strong className="text-ink">Recommended Party:</strong> {boss.recommendedParty}
+          <strong className="text-ink">Suggested Party:</strong> {boss.recommendedParty}
         </p>
         <p className="leading-relaxed text-ink-secondary">
-          <strong className="text-ink">Tactics:</strong> {boss.tactics}
+          <strong className="text-ink">How to Win:</strong> {boss.tactics}
         </p>
       </div>
     </article>

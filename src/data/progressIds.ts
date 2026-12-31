@@ -28,19 +28,19 @@ export const PLAYSTYLE_META: Record<
     label: 'Story / Casual · Zero Missables',
     shortLabel: 'Story',
     description:
-      'All 24 chronological stops plus EVERY permanent missable (88 missable chests, 16 missable hidden items, Floating Continent 0:05 "Wait" cutoff, Ifrit & Shiva manual pickup, Act I/II-only Water Harmony, Force Field Lore, all 4 non-Veldt kill-on-sight foes, and all 103 one-run missable Bestiary entries) — zero Lv 50/Slot/Rage grinding.',
+      'All 24 walkthrough stops plus every permanent missable (88 missable chests, 16 missable hidden items, the Floating Continent 0:05 "Wait" cutoff, picking up Ifrit and Shiva, Act I-only Water Harmony, Force Field Lore, all 4 non-Veldt enemies, and all 103 one-run missable Bestiary entries), without level, Slot, or Rage grinding.',
   },
   platinum: {
     label: 'Platinum / Achievements',
     shortLabel: 'Platinum',
     description:
-      'Every requirement for Master of VI: all 24 stops, route pickups, 214 chests, 50 hidden items, 8 Legendary Dragons, all 14 characters, 27 PR Espers (25/27 trophy threshold), 8 Tools, 346 Bestiary entries, and all 37 PS4/Steam (36 Xbox / 1,000G) trophies.',
+      'Every requirement for Master of VI: all 24 stops, route pickups, 214 chests, 50 hidden items, 8 Legendary Dragons, all 14 characters, 27 Pixel Remaster Espers (25 of 27 needed for the trophy), 8 Tools, 346 Bestiary entries, and all 37 PS4/Steam (36 Xbox / 1,000G) trophies.',
   },
   '100%': {
     label: 'True 100% Completion',
     shortLabel: 'True 100%',
     description:
-      'Everything in Platinum plus all 54 Pixel Remaster Magic Spells, all 24 Strago Lores (incl. missable Force Field), and all 8 Mog Dances (incl. Act I/II-only Water Harmony) — exact 1:1 canonical completion count.',
+      'Everything in Platinum plus all 54 Pixel Remaster magic spells, all 24 Strago Lores (including missable Force Field), and all 8 Mog Dances (including Act I-only Water Harmony) for complete 100% progress.',
   },
 };
 

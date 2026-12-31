@@ -71,7 +71,7 @@ const ERA_ORDER: readonly {
   },
   {
     tag: 'wor',
-    safeLabel: 'Act II Overworld (Reunion, Dragons & Coliseum)',
+    safeLabel: 'Act II (Reunion, Dragons & Side Quests)',
     spoilerLabel: 'World of Ruin (Reunion, 8 Dragons & Coliseum)',
     pillClass: 'era-wor',
     safeDetail:
@@ -260,7 +260,7 @@ export function OperaHubView({
       done: metrics.espersDone,
       total: ESPERS.length,
       detail:
-        'Manually pick up Ifrit & Shiva in Magitek Factory! PR v1.1.0+: both Odin & Raiden grant Speed +2, Alexander grants Strength +2. Ragnarok Sword or Esper both clear 25/27.',
+        'Pick up Ifrit and Shiva in the Magitek Factory. In Pixel Remaster, both Odin and Raiden give Speed +2 and Alexander gives Strength +2. Choosing either the Ragnarok sword or magicite still reaches 25 of 27.',
       view: 'espers',
       anchorId: 'missable-espers',
       progressClass: 'ff6-progress-esper',
@@ -287,8 +287,8 @@ export function OperaHubView({
       done: (metrics.waitForShadowDone ? 1 : 0) + (metrics.waterHarmonyDone ? 1 : 0),
       total: 2,
       detail: spoilerSafe
-        ? 'Save Mog in Narshe and learn Water Harmony in Serpent Trench / Lethe River BEFORE Floating Continent! At the Floating Continent timer, choose "Wait"—NOT "Jump"—until 0:05 left.'
-        : 'Save Mog in WOB Narshe and learn Water Harmony (WOB-only in PR; Leviathan removed!) before Floating Continent. Select "Wait" at the jump point until 0:05 left so Shadow survives!',
+        ? 'Save Mog in Narshe and learn Water Harmony in the Serpent Trench or Lethe River before the Floating Continent. During the escape timer, choose "Wait" until 0:05 remains.'
+        : 'Save Mog in Narshe and learn Water Harmony in Act I (the GBA sea-serpent battle was removed) before the Floating Continent. Choose "Wait" at the cliff edge until 0:05 remains so Shadow survives.',
       view: 'party',
       anchorId: 'dance-water-harmony',
       progressClass: 'ff6-progress-crimson',
@@ -317,25 +317,25 @@ export function OperaHubView({
       count: `${metrics.stepsDone} / ${orderedSteps.length} stops`,
       value: metrics.stepsDone,
       max: orderedSteps.length,
-      note: '24 verified stops across Act I, Floating Continent, Act II & Final Tower with one-time cutoff gates, Banquet 93-pt, Zozo 6:10:50, Cid Fish & 3-Party Split.',
+      note: '24 chronological stops across Act I, the Floating Continent, Act II and the Final Tower, with cutoff reminders, the 93-point banquet, Zozo’s 6:10:50 clock, Cid’s recovery and the 3-party split.',
     },
     {
       view: 'chests' as const,
-      title: `${TOTAL_CHESTS} Chests, 8 Dragons & Coliseum`,
+      title: `${TOTAL_CHESTS} Chests, 8 Dragons & Side Quests`,
       icon: Package,
       count: `${metrics.chestsDone}/${metrics.totalChests} chests · ${metrics.hiddenDone}/${metrics.totalHidden} hidden`,
       value: metrics.chestsDone + metrics.hiddenDone,
       max: metrics.totalChests + metrics.totalHidden,
-      note: `All ${TOTAL_CHESTS} PR chests (${TOTAL_MISSABLE_CHESTS} missable), ${TOTAL_HIDDEN_ITEMS} hidden (${TOTAL_MISSABLE_HIDDEN} missable), Upgrade Traps, 8 Dragons, Cursed Shield, 22+ Coliseum trades & Items catalog.`,
+      note: `All ${TOTAL_CHESTS} Pixel Remaster chests (${TOTAL_MISSABLE_CHESTS} missable), ${TOTAL_HIDDEN_ITEMS} hidden items (${TOTAL_MISSABLE_HIDDEN} missable), chests that upgrade later, 8 Legendary Dragons, Cursed Shield, Coliseum trades and the full item guide.`,
     },
     {
       view: 'party' as const,
-      title: '14 Heroes & 6 Sub-Ability Tables',
+      title: '14 Heroes & Skills',
       icon: Users,
       count: `${metrics.heroesDone} / ${PARTY_CHARACTERS.length} recruited`,
       value: metrics.heroesDone,
       max: PARTY_CHARACTERS.length,
-      note: 'All 14 playable characters with PR fixes plus 8 Blitzes, 8 Bushidos, 8 Tools, 24 Lores, 8 Dances, Setzer Slots (7-7-7) & all 252 PR Gau Rages.',
+      note: 'All 14 playable heroes with Pixel Remaster changes, plus 8 Blitzes, 8 Bushidos, 8 Tools, 24 Lores, 8 Dances, Setzer’s Slots (7-7-7) and all 252 Pixel Remaster Gau Rages.',
     },
     {
       view: 'espers' as const,
@@ -345,8 +345,8 @@ export function OperaHubView({
       value: metrics.espersDone + metrics.spellsDone,
       max: ESPERS.length + MAGIC_SPELLS.length,
       note: spoilerSafe
-        ? 'Interactive 27-Esper PR v1.1.0+ stat matrix, all 54 White/Black/Grey spells with Terra/Celes natural levels & complete Act I–III town shops (Edgar Slot-1 50% discount!).'
-        : 'Interactive 27-Esper PR v1.1.0+ stat matrix, all 54 White/Black/Grey spells with Terra/Celes natural levels & complete WOB/WOR shops (Edgar Slot-1 50% discount!).',
+        ? 'All 27 Pixel Remaster Espers with level-up bonuses, 54 White, Black and Grey spells with Terra and Celes’s natural levels, and every Act I and Act II town shop (Edgar gets 50% off when leading).'
+        : 'All 27 Pixel Remaster Espers with level-up bonuses, 54 White, Black and Grey spells with Terra and Celes’s natural levels, and every World of Balance and World of Ruin town shop (Edgar gets 50% off when leading).',
     },
     {
       view: 'bestiary' as const,
@@ -359,12 +359,12 @@ export function OperaHubView({
     },
     {
       view: 'achievements' as const,
-      title: `${ACHIEVEMENTS.length} Trophies & GBA Deltas`,
+      title: `${ACHIEVEMENTS.length} Trophies & Editions`,
       icon: Trophy,
       count: `${metrics.achievementsDone} / ${ACHIEVEMENTS.length} unlocked`,
       value: metrics.achievementsDone,
       max: ACHIEVEMENTS.length,
-      note: '37 PS4/Steam trophies (1,350 pts) vs. 36 Xbox (1,000G), Master Gambler 7-7-7 guide, 25/27 Magicite rule & PR vs. GBA Advance differences.',
+      note: '37 PlayStation/Steam trophies (1,350 points) and 36 Xbox achievements (1,000G), Master Gambler 7-7-7 tips, the 25-of-27 Esper rule and Pixel Remaster vs. GBA Advance differences.',
     },
   ];
 
@@ -384,9 +384,9 @@ export function OperaHubView({
                   Magitek Opera Hub
                 </h1>
                 <p className="max-w-2xl text-xs text-rose-100 sm:text-sm">
-                  Pixel Remaster primary ({TOTAL_CHESTS} chests, {TOTAL_HIDDEN_ITEMS} hidden,{' '}
+                  Focused on Pixel Remaster ({TOTAL_CHESTS} chests, {TOTAL_HIDDEN_ITEMS} hidden,{' '}
                   {BESTIARY_COUNT} Bestiary, 27 Espers, 54 spells, 14 heroes &amp;{' '}
-                  {ACHIEVEMENTS.length} trophies) with explicit GBA Advance exclusions.
+                  {ACHIEVEMENTS.length} trophies) with clear notes on GBA Advance differences.
                 </p>
               </div>
             </div>
@@ -437,7 +437,7 @@ export function OperaHubView({
             {nextGate ? (
               <div
                 className={`flex flex-col justify-between gap-2 rounded-lg p-3.5 text-xs ${
-                  nextGate.isPermanentPonr ? 'ff6-gate-ponr' : 'ff6-gate-pending'
+                  nextGate.isPermanentPonr ? 'ff6-gate-cutoff' : 'ff6-gate-pending'
                 }`}
               >
                 <div className="space-y-0.5">
@@ -454,7 +454,7 @@ export function OperaHubView({
                       />
                     )}
                     <span>
-                      {nextGate.isPermanentPonr ? 'Next Point of No Return' : 'Next Cutoff Gate'} ·{' '}
+                      {nextGate.isPermanentPonr ? 'Next Point of No Return' : 'Next Checklist'} ·{' '}
                       {nextGate.remaining} Remaining
                     </span>
                   </p>
@@ -467,7 +467,7 @@ export function OperaHubView({
                   onClick={() => onNavigate('walkthrough', nextGate.step.id)}
                   className="ff6-btn ff6-btn-primary self-start px-3 py-1 text-xs"
                 >
-                  <span>Inspect Cutoff Gate</span>
+                  <span>Open Checklist</span>
                   <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                 </button>
               </div>
@@ -478,7 +478,7 @@ export function OperaHubView({
                   aria-hidden="true"
                 />
                 <div>
-                  <p className="font-bold text-ink">All Cutoff Gates Cleared</p>
+                  <p className="font-bold text-ink">All Cutoff Checks Complete</p>
                   <p className="text-ink-secondary">
                     Zero open missable gates remain on your {PLAYSTYLE_META[playstyle].shortLabel}{' '}
                     track.
@@ -495,8 +495,8 @@ export function OperaHubView({
                 </p>
                 <p className="mt-0.5 text-ink-secondary">
                   {platform === 'pixel-remaster'
-                    ? 'Pixel Remaster (27 Espers, 346 Bestiary, PR v1.1.0+ Speed +2 Odin/Raiden, 0 bonus dungeons).'
-                    : 'GBA Advance callouts highlighted (Dragon Den / Soul Shrine / 4 Bonus Espers omitted from PR).'}
+                    ? 'Pixel Remaster (27 Espers, 346 Bestiary entries, Speed +2 on Odin and Raiden, no bonus dungeons).'
+                    : 'GBA Advance notes highlighted (Dragons’ Den, Soul Shrine and 4 extra Espers are not in Pixel Remaster).'}
                 </p>
               </div>
               <div className="flex flex-wrap gap-1.5" role="group" aria-label="Guide edition focus">
@@ -605,7 +605,7 @@ export function OperaHubView({
               onClick={() => onNavigate(card.view, card.anchorId)}
               className={`flex flex-col gap-2 rounded-lg p-3.5 text-left transition-colors ${
                 card.urgent
-                  ? 'ff6-gate-ponr hover:border-amber-400'
+                  ? 'ff6-gate-cutoff hover:border-amber-400'
                   : 'ff6-panel hover:border-rose-900 dark:hover:border-amber-300'
               }`}
             >

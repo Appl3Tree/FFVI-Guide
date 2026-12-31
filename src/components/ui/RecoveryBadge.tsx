@@ -11,27 +11,27 @@ const RECOVERY_CONFIG: Record<
   { label: string; shortLabel: string; hint: string; className: string }
 > = {
   'permanent-missable': {
-    label: 'Permanent Missable',
+    label: 'Missable',
     shortLabel: 'Missable',
-    hint: 'Locked out forever after its one-time dungeon, timer, boss phase, or major story cutoff closes.',
+    hint: 'You will only have one chance to get this.',
     className: 'recovery-missable',
   },
   'wob-cutoff': {
     label: 'Act I Cutoff',
     shortLabel: 'Act I Cutoff',
-    hint: 'Complete before the mid-game point of no return closes first-half overworld and dungeon access.',
+    hint: 'Get this before the end of Act I.',
     className: 'recovery-cutoff',
   },
   revisitable: {
     label: 'Revisitable',
     shortLabel: 'Revisitable',
-    hint: 'Accessible later in the run right up to the final tower ascent.',
+    hint: 'You can come back for this later.',
     className: 'recovery-revisitable',
   },
   'gba-advance-only': {
     label: 'GBA Advance Only',
     shortLabel: 'GBA Only',
-    hint: 'Exclusive to Final Fantasy VI Advance (GBA / discontinued 2014 Mobile-Steam) and omitted from Pixel Remaster.',
+    hint: 'Available in Final Fantasy VI Advance and the older mobile and Steam release, not Pixel Remaster.',
     className: 'recovery-gba',
   },
 };

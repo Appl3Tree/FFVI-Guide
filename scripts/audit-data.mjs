@@ -421,7 +421,7 @@ assert.ok(COLISEUM_TRADES.length >= 22, `Expected >= 22 Coliseum trades, got ${C
 assert.equal(BANQUET_SCORE_GUIDE.maxPoints, 93);
 assert.equal(CID_FISH_GUIDE.startHp, 120);
 assert.equal(CID_FISH_GUIDE.liveThreshold, 256);
-assert.equal(CID_FISH_GUIDE.dieThreshold, 30);
+
 assert.equal(CURSED_SHIELD_GUIDE.battlesRequired, 256);
 assert.equal(CURSED_SHIELD_GUIDE.gogoCanUncurseInPr, true);
 

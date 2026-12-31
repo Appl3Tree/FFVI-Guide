@@ -11,9 +11,9 @@ import type {
  * Top 25 Coliseum Trades, Imperial Banquet 93-pt Guide, Cid Fish Survival Guide & Cursed Shield Guide.
  *
  * EXACT TOTALS VERIFIED AGAINST VORXU PR & PSNPROFILES PR:
- * - Pre-Floating Continent (Act I–II): 118 Chests, 45 Hidden Items
+ * - Pre-Floating Continent (Act I): 118 Chests, 45 Hidden Items
  * - End of WOB (+4 Floating Continent): 122 Chests, 45 Hidden Items
- * - Pre-Final Tower (Act III): 198 Chests, 50 Hidden Items
+ * - Pre-Final Tower (Act II): 198 Chests, 50 Hidden Items
  * - Final Grand Total (+16 Final Tower): 214 Chests (88 Missable) + 50 Hidden Items (16 Missable)
  */
 
@@ -40,9 +40,9 @@ export const CHEST_LOCATIONS: readonly ChestLocation[] = [
     hiddenItemCount: 0,
     missableChestCount: 0,
     missableHiddenCount: 0,
-    notableLoot: ['LEAVE UNOPENED FOR ACT III -> Guard Bracelet & Elixir!'],
+    notableLoot: ['LEAVE UNOPENED FOR Act II -> Guard Bracelet & Elixir!'],
     walkthroughStepId: 'step-01-narshe-prologue',
-    notes: 'PR Rule: Leaving these 2 chests unopened until Act III upgrades Phoenix Down -> Guard Bracelet and Sleeping Bag -> Elixir WITHOUT hurting 214/214!',
+    notes: 'Pixel Remaster Rule: Leaving these 2 chests unopened until Act II upgrades Phoenix Down -> Guard Bracelet and Sleeping Bag becomes an Elixir. Both chests still count toward 214/214.',
     recovery: 'revisitable',
   },
   {
@@ -55,7 +55,7 @@ export const CHEST_LOCATIONS: readonly ChestLocation[] = [
     missableHiddenCount: 0,
     notableLoot: ['Phoenix Down', 'Gold Needle', 'Potion', 'Antidote'],
     walkthroughStepId: 'step-02-figaro-south-figaro',
-    notes: 'CORRECTION: Figaro Castle has NO upgrading chests (4/9 in Act I + 5 new Basement chests in Act III = 9/9). Open all 4 safely now!',
+    notes: 'Open all 4 chests on the first visit. They do not upgrade. You can open the remaining 5 in the basement in Act II.',
     recovery: 'revisitable',
   },
   {
@@ -66,9 +66,9 @@ export const CHEST_LOCATIONS: readonly ChestLocation[] = [
     hiddenItemCount: 0,
     missableChestCount: 0,
     missableHiddenCount: 0,
-    notableLoot: ['LEAVE FOR ACT III -> Hi-Ether, X-Potion, Hero’s Ring (or Thunder Rod for Locke)'],
+    notableLoot: ['LEAVE FOR Act II -> Hi-Ether, X-Potion, Hero’s Ring (or Thunder Rod for Locke)'],
     walkthroughStepId: 'step-02-figaro-south-figaro',
-    notes: 'All 3 chests upgrade twice (Locke’s Scenario -> Act III) and remain accessible in Act III — leaving them closed in Act I does NOT hurt 214/214!',
+    notes: 'All 3 chests upgrade twice (Locke’s Scenario -> Act II) and remain accessible in Act II — leaving them closed in Act I does NOT hurt 214/214!',
     recovery: 'revisitable',
   },
   {
@@ -79,9 +79,9 @@ export const CHEST_LOCATIONS: readonly ChestLocation[] = [
     hiddenItemCount: 8,
     missableChestCount: 0,
     missableHiddenCount: 0,
-    notableLoot: ['7 barrels upgrade in Act III -> Holy Water, Tent×2, Elixir, Remedy, X-Potion, Phoenix Down (take Teleport Stone now if preferred)'],
+    notableLoot: ['7 barrels upgrade in Act II -> Holy Water, Tent×2, Elixir, Remedy, X-Potion, Phoenix Down (take Teleport Stone now if preferred)'],
     walkthroughStepId: 'step-02-figaro-south-figaro',
-    notes: 'South Figaro has 10 hidden items total (8 outdoors + 2 in Locke’s mansion basement). Leaving the 7 upgrading barrels until Act III does NOT hurt 50/50!',
+    notes: 'South Figaro has 10 hidden items total (8 outdoors + 2 in Locke’s mansion basement). Leaving the 7 upgrading barrels until Act II does NOT hurt 50/50!',
     recovery: 'revisitable',
   },
   {
@@ -94,7 +94,7 @@ export const CHEST_LOCATIONS: readonly ChestLocation[] = [
     missableHiddenCount: 0,
     notableLoot: ['Potion (bucket)'],
     walkthroughStepId: 'step-02-figaro-south-figaro',
-    notes: 'Also revisit in Act III with Sabin to learn Phantom Rush early!',
+    notes: 'Also revisit in Act II with Sabin to learn Phantom Rush early!',
     recovery: 'revisitable',
   },
   {
@@ -107,7 +107,7 @@ export const CHEST_LOCATIONS: readonly ChestLocation[] = [
     missableHiddenCount: 0,
     notableLoot: ['Main Gauche', 'Gigas Glove', 'Tent', 'Tent (past Vargas)'],
     walkthroughStepId: 'step-02-figaro-south-figaro',
-    notes: 'Mt. Kolts closes permanently at the Floating Continent point of no return at the end of Act II.',
+    notes: 'Mt. Kolts closes permanently at the Floating Continent point of no return at the end of Act I.',
     recovery: 'wob-cutoff',
   },
   {
@@ -120,7 +120,7 @@ export const CHEST_LOCATIONS: readonly ChestLocation[] = [
     missableHiddenCount: 3,
     notableLoot: ['White Cape (secret passage)', 'True Knight / Knight’s Code', 'Air Knife', 'Antidote / Ether / Green Cherry (3 hidden)', 'Genji Glove (refuse Banon!)'],
     walkthroughStepId: 'step-03-returners-lethe',
-    notes: 'MISSABLE: Permanently inaccessible after Act II Floating Continent. Refuse Banon once and talk to the Returner in the 3-chest room for Genji Glove!',
+    notes: 'MISSABLE: Permanently inaccessible after Act I Floating Continent. Refuse Banon once and talk to the Returner in the 3-chest room for Genji Glove!',
     recovery: 'wob-cutoff',
   },
   {
@@ -131,9 +131,9 @@ export const CHEST_LOCATIONS: readonly ChestLocation[] = [
     hiddenItemCount: 0,
     missableChestCount: 0,
     missableHiddenCount: 0,
-    notableLoot: ['MUST LEAVE FOR ACT III: Rune Blade -> RIBBON!'],
+    notableLoot: ['MUST LEAVE FOR Act II: Rune Blade -> RIBBON!'],
     walkthroughStepId: 'step-04-terra-locke-scenarios',
-    notes: 'CRITICAL UPGRADE: Leave the Moogle Cave chest unopened in Terra’s Scenario so it upgrades from Rune Blade into an extra RIBBON in Act III!',
+    notes: 'CRITICAL UPGRADE: Leave the Moogle Cave chest unopened in Terra’s Scenario so it upgrades from Rune Blade into an extra RIBBON in Act II!',
     recovery: 'revisitable',
   },
   {
@@ -157,9 +157,9 @@ export const CHEST_LOCATIONS: readonly ChestLocation[] = [
     hiddenItemCount: 0,
     missableChestCount: 4,
     missableHiddenCount: 0,
-    notableLoot: ['Green Beret (Satellite MIB #039)', 'Star Pendant', 'Barrier Ring', 'Mythril Glove'],
+    notableLoot: ['Green Beret (Satellite Monster-in-a-Box #039)', 'Star Pendant', 'Barrier Ring', 'Mythril Glove'],
     walkthroughStepId: 'step-05-sabin-camp-train-trench',
-    notes: 'ONE-TIME DUNGEON! Open NW tent left chest for #039 Satellite AND kick NE tent chest for non-Bestiary Doberman Rage!',
+    notes: 'ONE-TIME DUNGEON! Open the left chest in the northwest tent for #039 Satellite, and kick the chest in the northeast tent to fight Doberman.',
     recovery: 'permanent-missable',
   },
   {
@@ -172,7 +172,7 @@ export const CHEST_LOCATIONS: readonly ChestLocation[] = [
     missableHiddenCount: 0,
     notableLoot: ['Remedy (vase)'],
     walkthroughStepId: 'step-05-sabin-camp-train-trench',
-    notes: 'Doma Castle’s 4 chests and 2nd hidden item (Elixir) become accessible after liberating Doma in Act II.',
+    notes: 'Doma Castle’s 4 chests and 2nd hidden item (Elixir) become accessible after liberating Doma in Act I.',
     recovery: 'revisitable',
   },
   {
@@ -183,9 +183,9 @@ export const CHEST_LOCATIONS: readonly ChestLocation[] = [
     hiddenItemCount: 2,
     missableChestCount: 5,
     missableHiddenCount: 2,
-    notableLoot: ['Hyper Wrist (#047 Apparition MIB)', 'Green Cherry (#048 Siegfried MIB)', 'Earring', 'Sniper Eye', 'Tent ×2 (hidden)'],
+    notableLoot: ['Hyper Wrist (#047 Apparition Monster-in-a-Box)', 'Green Cherry (#048 Siegfried Monster-in-a-Box)', 'Earring', 'Sniper Eye', 'Tent ×2 (hidden)'],
     walkthroughStepId: 'step-05-sabin-camp-train-trench',
-    notes: 'ONE-TIME DUNGEON! Must KILL #047 Apparition and #048 Siegfried on sight (neither appears on Veldt!).',
+    notes: 'ONE-TIME DUNGEON! Must KILL #047 Apparition and #048 Siegfried on sight (you cannot fight either one again after leaving).',
     recovery: 'permanent-missable',
   },
   {
@@ -196,9 +196,9 @@ export const CHEST_LOCATIONS: readonly ChestLocation[] = [
     hiddenItemCount: 1,
     missableChestCount: 0,
     missableHiddenCount: 0,
-    notableLoot: ['Elixir (hidden in Inn/house)', 'Tintinnabulum (Wounded Soldier mail sidequest — non-tracked bonus)'],
+    notableLoot: ['Elixir (hidden in Inn/house)', 'Tintinnabulum (help the wounded soldier with his letters)'],
     walkthroughStepId: 'step-05-sabin-camp-train-trench',
-    notes: 'Buy Dried Meat (150 Gil) for Gau here before Mobliz’s shops close at the end of Act II!',
+    notes: 'Buy Dried Meat (150 Gil) for Gau here before Mobliz’s shops close at the end of Act I!',
     recovery: 'revisitable',
   },
   {
@@ -224,7 +224,7 @@ export const CHEST_LOCATIONS: readonly ChestLocation[] = [
     missableHiddenCount: 0,
     notableLoot: ['Elixir (clock/crate near Inn)'],
     walkthroughStepId: 'step-05-sabin-camp-train-trench',
-    notes: 'Hidden Elixir remains accessible in Act III.',
+    notes: 'Hidden Elixir remains accessible in Act II.',
     recovery: 'revisitable',
   },
   {
@@ -250,7 +250,7 @@ export const CHEST_LOCATIONS: readonly ChestLocation[] = [
     missableHiddenCount: 0,
     notableLoot: ['Green Beret (chest)', 'Elixir (clock)'],
     walkthroughStepId: 'step-07-kohlingen-zozo-opera',
-    notes: 'Accessible in both Act I–II and Act III.',
+    notes: 'Accessible in both Act I and Act II.',
     recovery: 'revisitable',
   },
   {
@@ -263,7 +263,7 @@ export const CHEST_LOCATIONS: readonly ChestLocation[] = [
     missableHiddenCount: 1,
     notableLoot: ["Hero's Ring (pot)"],
     walkthroughStepId: 'step-07-kohlingen-zozo-opera',
-    notes: 'MISSABLE HIDDEN ITEM: Cabin is replaced by the Coliseum in Act III — grab Hero’s Ring before Floating Continent!',
+    notes: 'Missable hidden item: this cabin disappears after Act I, so grab the Hero’s Ring from the pot before the Floating Continent.',
     recovery: 'wob-cutoff',
   },
   {
@@ -356,12 +356,12 @@ export const CHEST_LOCATIONS: readonly ChestLocation[] = [
     missableHiddenCount: 0,
     notableLoot: ['Empty Warehouse Chest (still counts as #10/10 in Narshe!)'],
     walkthroughStepId: 'step-09-narshe-mog-auction',
-    notes: 'PR Tracker Note: Open the previously locked empty chest in Narshe’s Treasure House during the Lone Wolf chase — it counts toward 214/214!',
+    notes: 'Pixel Remaster Note: Open the previously locked empty chest in Narshe’s Treasure House during the Lone Wolf chase — it counts toward 214/214!',
     recovery: 'revisitable',
   },
   {
     id: 'loc-cave-to-sealed-gate',
-    name: 'Cave to the Sealed Gate (EARLY WOB CUTOFF!)',
+    name: 'Cave to the Sealed Gate (Early Act I Cutoff)',
     era: 'World of Balance',
     chestCount: 14,
     hiddenItemCount: 4,
@@ -382,7 +382,7 @@ export const CHEST_LOCATIONS: readonly ChestLocation[] = [
     missableHiddenCount: 0,
     notableLoot: ['Alarm Earring', 'X-Potion', 'Ether', 'Gale Hairpin', 'Holy Water'],
     walkthroughStepId: 'step-11-imperial-banquet',
-    notes: 'MISSABLE: Closes at end of Act II. Loot these 5 chests POST-BANQUET (no timer!). During the 4-min rush, talk to all 24 soldiers and fight the western exterior ramparts Magitek soldier for NON-VELDT #093 Mega Armor!',
+    notes: 'MISSABLE: Closes at end of Act I. Loot these 5 chests POST-BANQUET (no timer!). During the 4-min rush, talk to all 24 soldiers and fight the western exterior ramparts Magitek soldier for NON-VELDT #093 Mega Armor!',
     recovery: 'wob-cutoff',
   },
   {
@@ -395,7 +395,7 @@ export const CHEST_LOCATIONS: readonly ChestLocation[] = [
     missableHiddenCount: 1,
     notableLoot: ['Flametongue (hidden in stove)', '12 Armory chests (Tintinnabulum/Ward Bangle from Banquet score!)'],
     walkthroughStepId: 'step-11-imperial-banquet',
-    notes: 'MISSABLE: Requires >=67 Imperial Banquet points to unlock the armory vault! Closes permanently at end of Act II.',
+    notes: 'MISSABLE: Requires >=67 Imperial Banquet points to unlock the armory vault! Closes permanently at end of Act I.',
     recovery: 'wob-cutoff',
   },
   {
@@ -413,15 +413,15 @@ export const CHEST_LOCATIONS: readonly ChestLocation[] = [
   },
   {
     id: 'loc-thamasa-pots',
-    name: 'Thamasa (5 WOB Pots + Memento Ring)',
+    name: 'Thamasa (5 Act I Pots + Memento Ring)',
     era: 'World of Balance',
     chestCount: 0,
     hiddenItemCount: 6,
     missableChestCount: 0,
     missableHiddenCount: 5,
-    notableLoot: ['Echo Screen, Eye Drops, Gold Needle, Green Cherry, Phoenix Down (5 WOB-only outdoor pots!)', 'Memento Ring (Strago’s house — stays in Act III)'],
+    notableLoot: ['Echo Screen, Eye Drops, Gold Needle, Green Cherry, Phoenix Down (5 Act I-only outdoor pots)', 'Memento Ring (Strago’s house — stays in Act II)'],
     walkthroughStepId: 'step-12-thamasa-burning-esper-cave',
-    notes: '5 MISSABLE HIDDEN ITEMS: The 5 outdoor Thamasa barrels/pots empty after Act II! Also stock Flame/Ice/Thunder Rods here before restock.',
+    notes: '5 MISSABLE HIDDEN ITEMS: The 5 outdoor Thamasa barrels/pots empty after Act I! Also stock Flame/Ice/Thunder Rods here before restock.',
     recovery: 'wob-cutoff',
   },
   {
@@ -447,7 +447,7 @@ export const CHEST_LOCATIONS: readonly ChestLocation[] = [
     missableHiddenCount: 0,
     notableLoot: ['Healing Rod (#1 of 2 missable copies)', 'Tabby Suit', 'X-Potion', 'Chocobo Suit'],
     walkthroughStepId: 'step-12-thamasa-burning-esper-cave',
-    notes: 'MISSABLE: Closes permanently at end of Act II. Log #099–#103 (incl. #103 Venobennu for White Wind Lore!).',
+    notes: 'MISSABLE: Closes permanently at end of Act I. Log #099–#103 (incl. #103 Venobennu for White Wind Lore!).',
     recovery: 'wob-cutoff',
   },
   {
@@ -460,7 +460,7 @@ export const CHEST_LOCATIONS: readonly ChestLocation[] = [
     missableHiddenCount: 0,
     notableLoot: ['Beads / Prayer Beads', 'Phoenix Down', 'Ether', 'X-Potion', 'Elixir (hidden)'],
     walkthroughStepId: 'step-13-wob-final-sweep',
-    notes: 'Completes Pre-Floating Continent checkpoint: 118/214 Chests & 45/50 Hidden Items!',
+    notes: 'The route totals reach 118/214 chests and 45/50 hidden items here. If you saved all six upgrading chests and seven South Figaro containers, expect 112/214 and 38/50 in the game.',
     recovery: 'revisitable',
   },
   {
@@ -473,11 +473,11 @@ export const CHEST_LOCATIONS: readonly ChestLocation[] = [
     missableHiddenCount: 0,
     notableLoot: ['Murasame', 'Hardened / Sasuke', 'Beret', 'Elixir (escape sequence)'],
     walkthroughStepId: 'step-14-air-force-floating-continent',
-    notes: 'ONE-TIME DUNGEON! Brings Act II end total to 122/214 Chests. KILL NON-VELDT #113 Naude & select "Wait"—NOT "Jump"—until 0:05 remains!',
+    notes: 'One-time area: brings the Act I route total to 122/214 chests (116/214 in-game if 6 upgrade chests were saved for Act II). Defeat #113 Naude and choose "Wait" until 0:05 remains.',
     recovery: 'permanent-missable',
   },
 
-  // --- ACT III: WORLD OF RUIN ---
+  // --- Act II: WORLD OF RUIN ---
   {
     id: 'loc-crumbling-house',
     name: 'Crumbling House (Tzen — 8 Missable Chests!)',
@@ -488,12 +488,12 @@ export const CHEST_LOCATIONS: readonly ChestLocation[] = [
     missableHiddenCount: 0,
     notableLoot: ['Healing Rod (#2)', 'Holy Rod', 'Blood Sword', 'Hyper Wrist', 'Magicite Shard', 'Ether', 'Nightwalker Monster-in-a-Box ×2'],
     walkthroughStepId: 'step-16-albrook-tzen-crumbling-house',
-    notes: 'ONE-TIME ACT III DUNGEON! Loot ALL 8 chests AND defeat #123 Zokka, #124 Nightwalker, #125 Scorpion BEFORE rescuing the child!',
+    notes: 'ONE-TIME Act II DUNGEON! Loot ALL 8 chests AND defeat #123 Zokka, #124 Nightwalker, #125 Scorpion BEFORE rescuing the child!',
     recovery: 'permanent-missable',
   },
   {
     id: 'loc-figaro-castle-wor',
-    name: 'Figaro Castle (Act III Basement & Engine Room)',
+    name: 'Figaro Castle (Act II Basement & Engine Room)',
     era: 'World of Ruin',
     chestCount: 5,
     hiddenItemCount: 1,
@@ -512,14 +512,14 @@ export const CHEST_LOCATIONS: readonly ChestLocation[] = [
     hiddenItemCount: 0,
     missableChestCount: 0,
     missableHiddenCount: 0,
-    notableLoot: ['Growth Egg (false east wall in SE corner of Regal Gown room!)', 'Genji Helm', 'Crystal Mail', 'Regal Gown (→ Coliseum Minerva Bustier)', 'Man-Eater', 'Dragon Claws (Angler Whelk MIB)'],
+    notableLoot: ['Growth Egg (false east wall in SE corner of Regal Gown room!)', 'Genji Helm', 'Crystal Mail', 'Regal Gown (→ Coliseum Minerva Bustier)', 'Man-Eater', 'Dragon Claws (Angler Whelk Monster-in-a-Box)'],
     walkthroughStepId: 'step-17-figaro-darills-tomb',
     notes: 'The four-tombstone inscription (THEW / ORLD / ISSQ / UARE) hints at the Growth Egg chest. You can enter its false wall off the Regal Gown room without solving the inscription.',
     recovery: 'revisitable',
   },
   {
     id: 'loc-mobliz-wor',
-    name: 'Mobliz (Act III)',
+    name: 'Mobliz (Act II)',
     spoilerName: 'Mobliz (World of Ruin — Ruined Town)',
     era: 'World of Ruin',
     chestCount: 0,
@@ -539,7 +539,7 @@ export const CHEST_LOCATIONS: readonly ChestLocation[] = [
     hiddenItemCount: 1,
     missableChestCount: 0,
     missableHiddenCount: 0,
-    notableLoot: ["Molulu's Charm (wall right behind Mog — 0 random encounters!)", 'Open the 3 upgraded WOB chests now for Guard Bracelet, Elixir & RIBBON!'],
+    notableLoot: ["Molulu's Charm (wall right behind Mog — 0 random encounters!)", 'Open the 3 upgraded Act I chests now for Guard Bracelet, Elixir & RIBBON!'],
     walkthroughStepId: 'step-18-mobliz-narshe-yeti',
     notes: 'Remember to collect the 3 upgraded Narshe Mines chests you saved from Act I!',
     recovery: 'revisitable',
@@ -591,9 +591,9 @@ export const CHEST_LOCATIONS: readonly ChestLocation[] = [
     hiddenItemCount: 0,
     missableChestCount: 0,
     missableHiddenCount: 0,
-    notableLoot: ['Ichigeki (DO NOT SELL — bet at Coliseum for Shadow!)', 'Berserker Ring', '#155 Death Warden MIB (Tigerfang)'],
+    notableLoot: ['Ichigeki (DO NOT SELL — bet at Coliseum for Shadow!)', 'Berserker Ring', '#155 Death Warden Monster-in-a-Box (Tigerfang)'],
     walkthroughStepId: 'step-19-mt-zozo-owzer-veldt-cave',
-    notes: 'Defeat #155 Death Warden MIB and both #304/#305 Behemoth King forms (drops Behemoth Suit -> Snow Scarf!).',
+    notes: 'Defeat #155 Death Warden Monster-in-a-Box and both #304/#305 Behemoth King forms (drops Behemoth Suit -> Snow Scarf!).',
     recovery: 'revisitable',
   },
   {
@@ -643,7 +643,7 @@ export const CHEST_LOCATIONS: readonly ChestLocation[] = [
     hiddenItemCount: 1,
     missableChestCount: 0,
     missableHiddenCount: 0,
-    notableLoot: ['X-Ether (50th/50 Hidden Item!)', 'Gold Hairpin', 'Blizzard Orb', 'Punisher', 'Master’s Scroll (#316 Samurai Soul MIB — do not flee)', 'Odin -> Raiden (+2 Speed!)', '#322 Blue Dragon (Zantetsuken)'],
+    notableLoot: ['X-Ether (50th/50 Hidden Item!)', 'Gold Hairpin', 'Blizzard Orb', 'Punisher', 'Master’s Scroll (#316 Samurai Soul Monster-in-a-Box — do not flee)', 'Odin -> Raiden (+2 Speed!)', '#322 Blue Dragon (Zantetsuken)'],
     walkthroughStepId: 'step-22-ancient-castle-zone-eater',
     notes: 'Collecting the hidden X-Ether completes ALL 50/50 Hidden Items (Item Detector trophy!).',
     recovery: 'revisitable',
@@ -698,7 +698,7 @@ export const CHEST_LOCATION_BY_ID: Readonly<Record<string, ChestLocation>> = Obj
 
 // =====================================================================
 // WOB -> WOR CHEST & HIDDEN ITEM UPGRADE TRAPS
-// Explicit PR Rule: Leaving unopened does NOT hurt 214/214 or 50/50!
+// Explicit Pixel Remaster Rule: Leaving unopened does NOT hurt 214/214 or 50/50!
 // Explicit Correction: Figaro Castle has NO upgrading chests!
 // =====================================================================
 
@@ -708,21 +708,21 @@ export const CHEST_UPGRADE_TRAPS: readonly ChestUpgradeTrap[] = [
     containerType: 'Chest',
     wobInitial: 'Phoenix Down',
     worUpgraded: 'Guard Bracelet',
-    recommendation: 'LEAVE FOR ACT III — upgrades cleanly without hurting 214/214 (PR tracks container ID, not era!).',
+    recommendation: 'LEAVE FOR Act II — upgrades cleanly without hurting 214/214 (the chest still counts when you open it later).',
   },
   {
     location: 'Narshe Mines (West 1F — Chest #2)',
     containerType: 'Chest',
     wobInitial: 'Sleeping Bag',
     worUpgraded: 'Elixir',
-    recommendation: 'LEAVE FOR ACT III — free Elixir (bettable at Coliseum for Rename Card -> Miracle Shoes!).',
+    recommendation: 'LEAVE FOR Act II — free Elixir (bettable at Coliseum for Rename Card -> Miracle Shoes!).',
   },
   {
     location: 'Narshe Mines (Moogle Cave — Chest #3)',
     containerType: 'Chest',
     wobInitial: 'Rune Blade',
     worUpgraded: 'Ribbon',
-    recommendation: 'MUST LEAVE FOR ACT III! Turns a buyable Rune Blade into an extra Ribbon — zero 214/214 penalty!',
+    recommendation: 'MUST LEAVE FOR Act II! Turns a buyable Rune Blade into an extra Ribbon — zero 214/214 penalty!',
   },
   {
     location: 'South Figaro Cave (1F — Chest #1)',
@@ -730,7 +730,7 @@ export const CHEST_UPGRADE_TRAPS: readonly ChestUpgradeTrap[] = [
     wobInitial: 'Ether',
     wobLocke: 'Ether',
     worUpgraded: 'Hi-Ether',
-    recommendation: 'Leave for Act III — does NOT hurt 214/214.',
+    recommendation: 'Leave for Act II — does NOT hurt 214/214.',
   },
   {
     location: 'South Figaro Cave (1F — Chest #2)',
@@ -738,7 +738,7 @@ export const CHEST_UPGRADE_TRAPS: readonly ChestUpgradeTrap[] = [
     wobInitial: 'Phoenix Down',
     wobLocke: 'X-Potion',
     worUpgraded: 'X-Potion',
-    recommendation: 'Leave until Locke’s Scenario or Act III.',
+    recommendation: 'Leave until Locke’s Scenario or Act II.',
   },
   {
     location: 'South Figaro Cave (2F — Chest #3)',
@@ -746,14 +746,14 @@ export const CHEST_UPGRADE_TRAPS: readonly ChestUpgradeTrap[] = [
     wobInitial: 'Ether',
     wobLocke: 'Thunder Rod',
     worUpgraded: "Hero's Ring",
-    recommendation: 'LEAVE FOR ACT III (extra Hero’s Ring +25% phys/mag damage) — or take Thunder Rod for Locke to one-shot Tunnel Armor.',
+    recommendation: 'LEAVE FOR Act II (extra Hero’s Ring +25% phys/mag damage) — or take Thunder Rod for Locke to one-shot Tunnel Armor.',
   },
   {
     location: 'South Figaro Town (7 Outdoor Barrels/Crates)',
     containerType: 'Hidden Barrel/Crate',
     wobInitial: 'Potion, Green Cherry, Gold Needle, Eye Drops, Antidote, Potion, Teleport Stone',
     worUpgraded: 'Holy Water, Tent, Elixir, Remedy, Tent, X-Potion, Phoenix Down',
-    recommendation: 'Leave 6 barrels for Act III (free Elixir & X-Potion — zero 50/50 penalty!); optionally take Teleport Stone in Act I. NOTE: Figaro Castle has NO upgrading chests (4 WOB + 5 Act III Basement = 9/9)!',
+    recommendation: 'Leave 6 barrels for Act II (free Elixir & X-Potion — zero 50/50 penalty!); optionally take Teleport Stone in Act I. NOTE: Figaro Castle has NO upgrading chests (4 Act I + 5 Act II Basement = 9/9)!',
   },
 ];
 
@@ -785,7 +785,7 @@ export const LEGENDARY_DRAGONS: readonly LegendaryDragonEntry[] = [
     hp: '42,000',
     location: 'Mt. Zozo (Save Point room — press switch to release from chest)',
     reward: 'Force Armor',
-    tactics: 'Highest HP dragon (42,000). Protect against Aero/Leaf Swirl with Shell or Thunder Shields; spam Thundaga and DEF-ignoring skills.',
+    tactics: 'Highest HP dragon (42,000). Protect against Aero/Leaf Swirl with Shell or Thunder Shields; spam Thundaga and Defense-ignoring skills.',
     checkId: 'dragon-storm',
   },
   {
@@ -882,8 +882,8 @@ export const COLISEUM_TRADES: readonly ColiseumTradeEntry[] = [
     spoilerOpponent: 'Shadow (1st time)',
     prize: 'Recruit Ally (+ keep Ichigeki)',
     spoilerPrize: 'Recruit Shadow (+ keep Ichigeki)',
-    chainNote: 'Mandatory Act III ally recruitment (requires selecting "Wait" until 0:05 on Floating Continent!).',
-    spoilerChainNote: 'Mandatory Act III Shadow recruitment (requires 0:05 Floating Continent wait!).',
+    chainNote: 'Mandatory Act II ally recruitment (requires selecting "Wait" until 0:05 on Floating Continent!).',
+    spoilerChainNote: 'Mandatory Act II Shadow recruitment (requires 0:05 Floating Continent wait!).',
     priority: 'S',
   },
   {
@@ -892,7 +892,7 @@ export const COLISEUM_TRADES: readonly ColiseumTradeEntry[] = [
     opponent: 'Daedalus',
     prize: 'Coliseum Ultimate Sword',
     spoilerPrize: 'Lightbringer',
-    chainNote: 'Best sword in PR (255 ATK, +7 all stats, +50% EVA/M.EVA, random Holy).',
+    chainNote: 'The strongest sword in Pixel Remaster: 255 Attack, +7 to all stats, +50% Evasion and Magic Evasion, and a chance to cast Holy.',
     priority: 'S',
   },
   { id: 'col-03-siegfried', wager: 'Megalixir', opponent: 'Siegfried (#238)', prize: 'Tintinnabulum (+ Bestiary #238!)', chainNote: 'REQUIRED FOR 346/346 BESTIARY: You must DEFEAT #238 Siegfried (Coliseum) here!', priority: 'S' },
@@ -902,7 +902,7 @@ export const COLISEUM_TRADES: readonly ColiseumTradeEntry[] = [
   { id: 'col-07-snow-scarf', wager: 'Behemoth Suit', opponent: 'Outsider', prize: 'Snow Scarf', chainNote: '128 DEF / 90 M.DEF armor for Mog & Gau (255 DEF build!).', priority: 'S' },
   { id: 'col-08-minerva', wager: 'Regal Gown', opponent: 'Death Machine', prize: 'Minerva Bustier', chainNote: 'Best armor for Terra & Celes (Nulls 4 elements, Halves 4, +25% MP).', priority: 'S' },
   { id: 'col-09-impartisan', wager: 'Impartisan', opponent: 'Weredragon', prize: 'Cat-Ear Hood', chainNote: 'Free Miracle Shoes Chain Step 1: Impartisan -> Cat-Ear Hood (2× Gil for Relm!).', priority: 'A' },
-  { id: 'col-10-merit-award', wager: 'Cat-Ear Hood', opponent: 'Slagworm', prize: 'Merit Award', chainNote: 'Free Miracle Shoes Chain Step 2 (note: Gau & Secret Mimic excluded in PR).', priority: 'A' },
+  { id: 'col-10-merit-award', wager: 'Cat-Ear Hood', opponent: 'Slagworm', prize: 'Merit Award', chainNote: 'Free Miracle Shoes Chain Step 2 (note: Gau & Secret Mimic excluded in Pixel Remaster).', priority: 'A' },
   { id: 'col-11-merit-rename', wager: 'Merit Award', opponent: 'Covert', prize: 'Rename Card', chainNote: 'Free Miracle Shoes Chain Step 3 -> bet Rename Card for Miracle Shoes!', priority: 'A' },
   { id: 'col-12-suit-1', wager: 'Tabby Suit', opponent: 'Vector Lythos', prize: 'Chocobo Suit', chainNote: 'Genji Armor Suit Chain Step 1.', priority: 'A' },
   { id: 'col-13-suit-2', wager: 'Chocobo Suit', opponent: 'Ahriman', prize: 'Moogle Suit', chainNote: 'Genji Armor Suit Chain Step 2 (or steal Moogle Suit from #156 Misty).', priority: 'A' },
@@ -910,12 +910,12 @@ export const COLISEUM_TRADES: readonly ColiseumTradeEntry[] = [
   { id: 'col-15-genji-armor', wager: 'Nutkin Suit', opponent: 'Aspidochelon', prize: 'Genji Armor', chainNote: 'Farmable Genji Armor (90 DEF, 80 M.DEF, STR +5, AGI +3, MAG +3).', priority: 'A' },
   { id: 'col-16-helm-chain', wager: 'Red Cap -> Hypno Crown -> Royal Crown', opponent: 'Cactuar / Outsider / Covert', prize: 'Genji Helm', chainNote: 'Top universal helmet upgrade chain.', priority: 'A' },
   { id: 'col-17-genji-shield', wager: 'Thunder Shield', opponent: 'Outsider', prize: 'Genji Shield', chainNote: 'Upgrades Thunder Shield to Genji Shield (54 DEF / 50 M.DEF; also Genji Glove -> Thunder Shield).', priority: 'A' },
-  { id: 'col-18-ice-shield', wager: 'Crystal Mail (17k, Act III Maranda)', opponent: 'Covert', prize: 'Ice Shield', chainNote: 'Infinite buyable Ice Shields -> bet vs InnoSent for Flame Shields!', priority: 'A' },
-  { id: 'col-19-flame-shield', wager: 'Falchion (17k, Act III Maranda)', opponent: 'Outsider', prize: 'Flame Shield', chainNote: 'Direct buyable Flame Shield (absorbs Meltdown!).', priority: 'A' },
+  { id: 'col-18-ice-shield', wager: 'Crystal Mail (17k, Act II Maranda)', opponent: 'Covert', prize: 'Ice Shield', chainNote: 'Infinite buyable Ice Shields -> bet vs InnoSent for Flame Shields!', priority: 'A' },
+  { id: 'col-19-flame-shield', wager: 'Falchion (17k, Act II Maranda)', opponent: 'Outsider', prize: 'Flame Shield', chainNote: 'Direct buyable Flame Shield (absorbs Meltdown!).', priority: 'A' },
   { id: 'col-20-celestriad-loop', wager: 'Murakumo <-> Holy Lance', opponent: 'Galypdes (#167) / Death Machine', prize: 'Holy Lance / Murakumo', chainNote: 'INFINITE CELESTRIAD STEAL LOOP: Bet Murakumo to Mug/Steal Celestriad (12.5%) from Galypdes, then bet Holy Lance back!', priority: 'S' },
   { id: 'col-21-dragon-horn', wager: 'Ward Bangle (or Gold Hairpin)', opponent: 'Test Rider / Covert', prize: 'Dragon Horn', chainNote: 'Multi-Jump relic shortcut (Muscle Belt -> Crystal Orb -> Gold Hairpin -> Dragon Horn).', priority: 'B' },
   { id: 'col-22-red-jacket', wager: 'Bone Club (or Mirage Vest)', opponent: 'Test Rider / Vector Chimera', prize: 'Red Jacket', chainNote: 'Top Sabin/Edgar body armor (Null Fire, +30% HP, STR +5).', priority: 'B' },
-  { id: 'col-23-pinwheel', wager: 'Fuma Shuriken (500 Gil, Act III Thamasa)', opponent: 'Chaos Dragon', prize: 'Pinwheel', chainNote: 'Cheap infinite farm for Shadow’s strongest Throw weapon (ATK 190).', priority: 'B' },
+  { id: 'col-23-pinwheel', wager: 'Fuma Shuriken (500 Gil, Act II Thamasa)', opponent: 'Chaos Dragon', prize: 'Pinwheel', chainNote: 'Cheap infinite farm for Shadow’s strongest Throw weapon (ATK 190).', priority: 'B' },
   { id: 'col-24-magus-rod', wager: 'Healing Rod', opponent: 'Tonberry', prize: 'Magus Rod', chainNote: 'Best magic rod (+7 MAG, +30 M.EVA) for Relm & Strago.', priority: 'B' },
   { id: 'col-25-air-anchor', wager: 'Cursed Ring', opponent: 'Muud Suud', prize: 'Air Anchor', chainNote: 'Backup way to obtain Edgar’s Air Anchor Tool without wagering Genji Armor.', priority: 'B' },
 ];
@@ -950,7 +950,7 @@ export const BANQUET_SCORE_GUIDE: BanquetScoreGuide = {
     { minScore: 50, reward: 'Doma Castle Liberated', note: 'Unlocks Doma’s 4 chests & hidden Elixir.' },
     { minScore: 67, reward: 'Imperial Observation Post Armory Unlocked', note: 'REQUIRED FOR 214/214 CHESTS & 50/50 HIDDEN ITEMS! Unlocks 12 missable chests + hidden Flametongue.' },
     { minScore: 77, reward: 'Tintinnabulum Relic', note: 'Restores HP while walking; Coliseum stepping stone to Growth Egg.' },
-    { minScore: 90, reward: 'Ward Bangle Relic', note: 'Reduces random encounter rate (SNES: Charm Bangle); PR top banquet reward (Peace Ring is NOT a banquet reward).' },
+    { minScore: 90, reward: 'Ward Bangle Relic', note: 'Reduces random encounter rate (SNES: Charm Bangle); Pixel Remaster top banquet reward (Peace Ring is NOT a banquet reward).' },
   ],
   tips: [
     'Equip Sprint Shoes before the 4-minute rush: talk to all 24 soldiers (upper halls, barracks, outer ramparts) and fight the western exterior palace ramparts Magitek-armored soldier — that is the ONLY non-Veldt spawn of #093 Mega Armor! (Save the 5 Palace chests — Alarm Earring, X-Potion, Ether, Gale Hairpin, Holy Water — until AFTER the banquet!)',
@@ -962,27 +962,25 @@ export const BANQUET_SCORE_GUIDE: BanquetScoreGuide = {
 export interface CidFishGuide {
   startHp: number;
   liveThreshold: number;
-  dieThreshold: number;
   decayPerSec: number;
   summary: string;
-  fishTypes: readonly { label: string; hpDelta: string; description: string }[];
+  fishTypes: readonly { label: string; hpDelta?: string; description: string }[];
   prNote: string;
 }
 
 export const CID_FISH_GUIDE: CidFishGuide = {
   startHp: 120,
   liveThreshold: 256,
-  dieThreshold: 30,
   decayPerSec: 1,
   summary:
-    'At the opening of Act III on Solitary Island, Cid starts at 120 HP and loses 1 HP per second while walking outside menus. Reach >=256 HP so Cid recovers, or drop to <=30 HP to trigger the alternate tragic scene.',
+    'At the start of Act II on Solitary Island, Cid starts at 120 HP and loses 1 HP per second while walking outside menus. Feed him the fastest fish until he reaches 256 HP and recovers. If his health falls too low, you get a different scene. Neither outcome affects trophies or collectibles.',
   fishTypes: [
-    { label: 'Fast Fish ("A delicious fish")', hpDelta: '+32 HP', description: 'Rapid darting shadow — ONLY catch these to save Cid quickly!' },
-    { label: 'Medium Fish ("An ordinary fish")', hpDelta: '+16 HP', description: 'Moderate speed — acceptable backup if no fast fish spawn.' },
-    { label: 'Foul Fish ("A foul-tasting fish")', hpDelta: '-4 HP', description: 'Avoid! Walking off/onto the beach does NOT respawn fish — go inside and speak to Cid without catching a fish to refresh shore spawns (talking ticks decay, so feed fast fish immediately!).' },
-    { label: 'Slow Fish ("A fish")', hpDelta: '-16 HP', description: 'Slow sluggish shadow — hurts Cid’s health rapidly.' },
+    { label: 'Fast Fish ("A delicious fish")', hpDelta: '+32 HP', description: 'Look for the fastest darting shadow. Bring the fish straight to Cid.' },
+    { label: 'Medium Fish ("An ordinary fish")', description: 'Helps, but it is easy to mistake a foul fish for an ordinary one. Stick to the fastest fish.' },
+    { label: 'Foul Fish ("A foul-tasting fish")', description: 'Makes Cid’s condition worse. Do not feed it to him.' },
+    { label: 'Slow Fish ("A fish")', description: 'The slowest fish also makes Cid’s condition worse.' },
   ],
-  prNote: 'PR QoL: Leftover Fish key items are automatically cleared from your Key Items list once the sequence resolves.',
+  prNote: 'If no fast fish appear, go inside and talk to Cid without feeding him. Walking off the beach does not bring in new fish. Any leftover fish disappear from Key Items after the scene.',
 };
 
 export interface CursedShieldGuide {
@@ -1001,7 +999,7 @@ export interface CursedShieldGuide {
 export const CURSED_SHIELD_GUIDE: CursedShieldGuide = {
   battlesRequired: 256,
   gogoCanUncurseInPr: true,
-  location: 'Narshe North Locked House (Act III — bring Locke to unlock the door!).',
+  location: 'Narshe North Locked House (Act II — bring Locke to unlock the door!).',
   rewardName: 'Uncursed Ultimate Shield',
   spoilerRewardName: "Paladin's Shield",
   rewardStats: '59 DEF / 59 M.DEF · +40% EVA/M.EVA · Absorbs Fire/Ice/Lightning/Holy · Nulls Poison/Wind/Earth/Water · Blocks Poison · Teaches Ultima ×1!',
@@ -1009,8 +1007,8 @@ export const CURSED_SHIELD_GUIDE: CursedShieldGuide = {
   bestFarmSpot: 'Solitary Island wasteland (#116 Peeper & #119 Land Ray die quickly to innate Sap or 1 Auto-Battle attack).',
   recommendedSetup: 'Equip Ribbon + Safety Bit (or Lich Ring) on the bearer to neutralize Confuse, Berserk, Silence, Sap, and Doom!',
   prFixes: [
-    'Secret Mimic Ally CAN now uncurse the Cursed Shield in Pixel Remaster (Magic AP is no longer required!).',
-    'The shield bearer does NOT need to remain alive at the end of a battle for the win to count.',
+    'Secret Mimic Ally CAN now uncurse the Cursed Shield in Pixel Remaster (You no longer need to earn Magic Points for a win to count.).',
+    'Keep the shield wearer alive through the victory screen to make sure the battle counts.',
     'Teaches Ultima ×1 cleanly, letting you safely choose the Ragnarok Sword in Narshe without losing Ultima access!',
   ],
 };

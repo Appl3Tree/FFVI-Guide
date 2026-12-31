@@ -42,7 +42,7 @@ const CATEGORY_LABELS: Record<AchievementEntry['category'], string> = {
 const VIEW_LABELS: Record<ActiveView, string> = {
   operahub: 'Magitek Opera Hub',
   walkthrough: 'Walkthrough',
-  chests: 'Chests & Coliseum',
+  chests: 'Chests & Side Quests',
   party: '14 Heroes & Skills',
   espers: '27 Espers & Shops',
   bestiary: 'Bestiary',
@@ -139,10 +139,10 @@ export function AchievementsView({
         <div className="ff6-window-header flex flex-wrap items-center justify-between gap-3 px-3.5 py-4 sm:px-5">
           <div className="space-y-1">
             <h1 className="font-display text-xl font-bold text-white sm:text-2xl">
-              Achievements, Trophies &amp; Edition Deltas
+              Achievements, Trophies &amp; Edition Differences
             </h1>
             <p className="text-xs text-rose-100 sm:text-sm">
-              All 37 PS4 / Steam trophies (1P / 4G / 14S / 18B = 1,350 pts) vs. 36 Xbox achievements
+              All 37 PS4 / Steam trophies (1 Platinum, 4 Gold, 14 Silver and 18 Bronze for 1,350 points) vs. 36 Xbox achievements
               (1,000G) plus Pixel Remaster vs. GBA Advance differences.
             </p>
           </div>
@@ -208,7 +208,7 @@ export function AchievementsView({
               )}
               <span>· Missable / Route-Sensitive: {summary.missableTotal}</span>
               <span>
-                · Official Boosts (4× EXP/AP/Gil, Encounters Off) do NOT disable trophies.
+                · You can earn trophies with encounters off or with 4× EXP, Magic Points or Gil.
               </span>
             </div>
           </div>
@@ -223,19 +223,17 @@ export function AchievementsView({
               <div className="space-y-1">
                 <p className="font-bold text-ink">Master Gambler (7-7-7 Joker&apos;s Death)</p>
                 <p className="leading-relaxed text-ink-secondary">
-                  Only <strong className="text-ink">enemy-kill 7-7-7</strong> counts (party-wiping{' '}
-                  <span className="font-mono">7-7-BAR</span> does NOT!). Use the{' '}
-                  <strong className="text-ink">Pause-Buffer</strong> method (pause on{' '}
-                  <span className="font-mono">Chocobo</span> for Reels 1–2, ¾ through{' '}
-                  <span className="font-mono">Bahamut</span> on Reel 3) or Auto-Battle (~1/512 vs.
-                  ~1/16 wipe).
+                  Only <strong className="text-ink">7-7-7</strong> counts. Rolling{' '}
+                  <span className="font-mono">7-7-BAR</span> knocks out your party instead. Pause to
+                  time the reels on Chocobo (reels 1 and 2) and three quarters through Bahamut (reel 3).
+                  With Auto-Battle, that’s about 0.195% (1 in 512) for 7-7-7 and 6.06% (about 1 in 16) for 7-7-BAR.
                 </p>
                 <button
                   type="button"
                   onClick={() => onNavigate('party', 'sub-ability-slots-rages')}
                   className="ff6-btn px-2.5 py-1 text-xs"
                 >
-                  <span>Full Slots Payout Table</span>
+                  <span>See All Slot Results</span>
                   <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                 </button>
               </div>
@@ -248,21 +246,19 @@ export function AchievementsView({
               />
               <div className="space-y-1">
                 <p className="font-bold text-ink">
-                  Magicite Completionist (25 of 27 Required · Max Held = 26)
+                  Magicite Completionist (Collect 25 of 27)
                 </p>
                 <p className="leading-relaxed text-ink-secondary">
-                  Converting <strong className="text-ink">Odin &rarr; Raiden</strong> consumes Odin
-                  (max held = 26). Taking the <strong className="text-ink">Ragnarok Sword</strong>{' '}
-                  leaves you at <strong className="text-ink">25/27</strong> — BOTH choices unlock
-                  the trophy as long as you physically picked up{' '}
-                  <strong className="text-ink">Ifrit &amp; Shiva</strong> in Magitek Factory!
+                  Raiden replaces Odin, so you can hold at most 26 Espers. You can still reach 25 if you choose
+                  the <strong className="text-ink">Ragnarok sword</strong> instead of the magicite.
+                  Remember to pick up <strong className="text-ink">Ifrit and Shiva</strong> in the Magitek Factory.
                 </p>
                 <button
                   type="button"
                   onClick={() => onNavigate('espers', 'missable-espers')}
                   className="ff6-btn px-2.5 py-1 text-xs"
                 >
-                  <span>Open 27-Esper Matrix</span>
+                  <span>See Esper Guide</span>
                   <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                 </button>
               </div>
@@ -415,7 +411,7 @@ export function AchievementsView({
           <div className="flex items-center gap-2">
             <Layers className="h-4 w-4 text-amber-200" aria-hidden="true" />
             <h2 className="font-display text-base font-bold text-white">
-              Edition Deltas: Pixel Remaster vs. GBA Advance (Bonus Dungeons &amp; 4 Espers)
+              Pixel Remaster and Final Fantasy VI Advance
             </h2>
           </div>
 

@@ -36,13 +36,13 @@ function eraOrbClass(tag: EraTag): string {
 function eraShortLabel(tag: EraTag, spoilerSafe: boolean): string {
   switch (tag) {
     case 'wob-late':
-      return spoilerSafe ? 'Act I Late' : 'WOB Late';
+      return 'Act I Late';
     case 'wor':
       return spoilerSafe ? 'Act II' : 'World of Ruin';
     case 'kefka-tower':
       return spoilerSafe ? 'Final Tower' : "Kefka's Tower";
     default:
-      return spoilerSafe ? 'Act I Early' : 'WOB Early';
+      return 'Act I Early';
   }
 }
 
@@ -61,7 +61,7 @@ const EXPLICIT_SHORT_LABELS: Readonly<
   'step-10-cave-to-sealed-gate': { safe: 'Sealed Gate Cave', spoiler: 'Sealed Gate Cave' },
   'step-11-imperial-banquet': { safe: 'Imperial Banquet', spoiler: 'Imperial Banquet' },
   'step-12-thamasa-burning-esper-cave': { safe: 'Thamasa & Caves', spoiler: 'Thamasa & Caves' },
-  'step-13-wob-final-sweep': { safe: 'Act I Final Sweep', spoiler: 'WOB Final Sweep' },
+  'step-13-wob-final-sweep': { safe: 'Act I Final Sweep', spoiler: 'Act I Final Sweep' },
   'step-14-air-force-floating-continent': {
     safe: 'Floating Continent',
     spoiler: 'Floating Continent',
@@ -221,7 +221,7 @@ export function BalanceToRuinRouteSchematic({
             : isDone
               ? 'svg-node-box svg-node-done'
               : hasCutoff
-                ? 'svg-node-box svg-node-ponr'
+                ? 'svg-node-box svg-node-cutoff'
                 : 'svg-node-box';
 
           const orderTag = `#${String(step.order).padStart(2, '0')}`;
@@ -276,14 +276,14 @@ export function BalanceToRuinRouteSchematic({
                     width="56"
                     height="18"
                     rx="4"
-                    className="svg-ponr-badge"
+                    className="svg-cutoff-badge"
                   />
                   <text
                     x={x + NODE_W - 36}
                     y={y + 20}
                     fontSize="12"
                     textAnchor="middle"
-                    className="svg-ponr-text"
+                    className="svg-cutoff-text"
                   >
                     Cutoff
                   </text>
@@ -340,17 +340,17 @@ export function BalanceToRuinRouteSchematic({
           />
           <circle cx="38" cy="614" r="5" className="svg-era-wob-early" />
           <text x="49" y="618" fontSize="12" className="svg-subtitle">
-            {spoilerSafe ? 'Act I Early' : 'WOB Early'}
+            Act I Early
           </text>
 
           <circle cx="144" cy="614" r="5" className="svg-era-wob-late" />
           <text x="155" y="618" fontSize="12" className="svg-subtitle">
-            {spoilerSafe ? 'Act I Late' : 'WOB Late'}
+            Act I Late
           </text>
 
           <circle cx="246" cy="614" r="5" className="svg-era-wor" />
           <text x="257" y="618" fontSize="12" className="svg-subtitle">
-            {spoilerSafe ? 'Act II Overworld' : 'World of Ruin'}
+            {spoilerSafe ? 'Act II' : 'World of Ruin'}
           </text>
 
           <circle cx="380" cy="614" r="5" className="svg-era-tower" />
@@ -358,8 +358,8 @@ export function BalanceToRuinRouteSchematic({
             {spoilerSafe ? 'Final Tower' : "Kefka's Tower"}
           </text>
 
-          <rect x="494" y="605" width="56" height="18" rx="4" className="svg-ponr-badge" />
-          <text x="522" y="618" fontSize="12" textAnchor="middle" className="svg-ponr-text">
+          <rect x="494" y="605" width="56" height="18" rx="4" className="svg-cutoff-badge" />
+          <text x="522" y="618" fontSize="12" textAnchor="middle" className="svg-cutoff-text">
             Cutoff
           </text>
           <text x="558" y="618" fontSize="12" className="svg-subtitle">

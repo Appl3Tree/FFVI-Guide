@@ -9,20 +9,15 @@ interface ViewBoundaryProps {
 
 interface ViewBoundaryState {
   hasError: boolean;
-  message: string;
 }
 
 export class ViewBoundary extends Component<ViewBoundaryProps, ViewBoundaryState> {
   override state: ViewBoundaryState = {
     hasError: false,
-    message: '',
   };
 
-  static getDerivedStateFromError(error: Error): ViewBoundaryState {
-    return {
-      hasError: true,
-      message: error.message || 'An unexpected error interrupted this panel.',
-    };
+  static getDerivedStateFromError(): ViewBoundaryState {
+    return { hasError: true };
   }
 
   override componentDidCatch(error: Error, info: ErrorInfo): void {
@@ -31,7 +26,7 @@ export class ViewBoundary extends Component<ViewBoundaryProps, ViewBoundaryState
 
   override componentDidUpdate(prevProps: ViewBoundaryProps): void {
     if (prevProps.viewName !== this.props.viewName && this.state.hasError) {
-      this.setState({ hasError: false, message: '' });
+      this.setState({ hasError: false });
     }
   }
 
@@ -51,14 +46,14 @@ export class ViewBoundary extends Component<ViewBoundaryProps, ViewBoundaryState
             <h2 className="font-display text-lg font-bold text-ink">
               Unable to display {this.props.viewName}
             </h2>
-            <p className="text-sm text-ink-secondary">{this.state.message}</p>
+            <p className="text-sm text-ink-secondary">This section didn’t load. Try opening it again.</p>
             <button
               type="button"
-              onClick={() => this.setState({ hasError: false, message: '' })}
+              onClick={() => this.setState({ hasError: false })}
               className="ff6-btn ff6-btn-primary"
             >
               <RotateCcw className="h-4 w-4" aria-hidden="true" />
-              <span>Retry Panel</span>
+              <span>Try Again</span>
             </button>
           </div>
         </div>

@@ -34,7 +34,7 @@ export function InlineShopPanel({ shops, onJumpToTown }: InlineShopPanelProps) {
         <span className="flex items-center gap-2">
           <ShoppingBag className="h-4 w-4 text-brass" aria-hidden="true" />
           <span>
-            Town &amp; Merchant Recommendations ({shops.map((s) => s.town).join(' · ')})
+            What to Buy ({shops.map((s) => s.town).join(' · ')})
           </span>
         </span>
         <ChevronDown className="ff6-details-chevron h-4 w-4 shrink-0" aria-hidden="true" />

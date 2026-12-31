@@ -28,7 +28,7 @@ export function PreCutoffGateCard({
   const shellClass = safeToAdvance
     ? 'ff6-gate-safe'
     : gate.isPermanentPonr
-      ? 'ff6-gate-ponr'
+      ? 'ff6-gate-cutoff'
       : 'ff6-gate-pending';
 
   const accessibleGateTitle = resolveSpoilerText(

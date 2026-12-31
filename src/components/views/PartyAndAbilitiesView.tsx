@@ -109,13 +109,13 @@ const CharacterCard = memo(function CharacterCard({
       <div className="space-y-1.5 px-1 text-xs">
         <p className="text-ink-secondary">
           <strong className="text-ink">
-            {spoilerSafe ? 'Act I Recruitment:' : 'WOB Recruitment:'}
+            {spoilerSafe ? 'Act I Recruitment:' : 'World of Balance Recruitment:'}
           </strong>{' '}
           {hero.wobRecruit}
         </p>
         <p className="text-ink-secondary">
           <strong className="text-ink">
-            {spoilerSafe ? 'Act II Recruitment:' : 'WOR Recruitment:'}
+            {spoilerSafe ? 'Act II Recruitment:' : 'World of Ruin Recruitment:'}
           </strong>{' '}
           <SpoilerText
             safeText={hero.worRecruit}
@@ -127,7 +127,7 @@ const CharacterCard = memo(function CharacterCard({
           <strong className="text-ink">Command Mechanics:</strong> {hero.commandMechanics}
         </p>
         <p className="ff6-panel-muted px-2.5 py-1.5 text-ink-secondary">
-          <strong className="text-ink-muted">PR Fix / Buff:</strong> {hero.prFixNote}
+          <strong className="text-ink-muted">Pixel Remaster Changes:</strong> {hero.prFixNote}
         </p>
       </div>
     </article>
@@ -421,11 +421,11 @@ export function PartyAndAbilitiesView({
           <div className="flex flex-wrap items-start justify-between gap-3">
             <div className="space-y-1">
               <h1 className="font-display text-xl font-bold text-white sm:text-2xl">
-                14 Playable Heroes &amp; Complete Sub-Ability Reference
+                14 Playable Heroes &amp; Skills
               </h1>
               <p className="text-xs text-rose-100 sm:text-sm">
-                Full recruitment guide, base stats &amp; PR balance fixes across all 14 party
-                members, plus 8 Blitzes, 8 Bushidos, 8 Tools, 24 Lores, 8 Dances, Setzer Slots &amp;
+                Recruitment guide, base stats and Pixel Remaster changes for all 14 party
+                members, plus 8 Blitzes, 8 Bushidos, 8 Tools, 24 Lores, 8 Dances, Setzer’s Slots and
                 all 252 Pixel Remaster Gau Rages.
               </p>
             </div>
@@ -448,13 +448,13 @@ export function PartyAndAbilitiesView({
             aria-label="Playable heroes recruited"
           />
 
-          <div className="ff6-gate-ponr flex items-start gap-2.5 rounded-lg p-3 text-xs">
+          <div className="ff6-gate-cutoff flex items-start gap-2.5 rounded-lg p-3 text-xs">
             <AlertTriangle
               className="mt-0.5 h-4 w-4 shrink-0 text-rose-700 dark:text-rose-300"
               aria-hidden="true"
             />
             <p className="leading-relaxed text-ink-secondary">
-              <strong className="text-ink">3 Critical Character / Skill Missables in PR:</strong> (1){' '}
+              <strong className="text-ink">3 Important Hero &amp; Skill Missables in Pixel Remaster:</strong> (1){' '}
               <strong className="text-ink">
                 {spoilerSafe
                   ? 'Wait until 0:05 at the Floating Continent timer'
@@ -463,7 +463,7 @@ export function PartyAndAbilitiesView({
               or lose a playable hero permanently; (2) Save{' '}
               <strong className="text-ink">Mog</strong> in Narshe and teach{' '}
               <strong className="text-ink">Water Harmony</strong> in Act I (Serpent Trench / Lethe
-              River — GBA&apos;s Leviathan rematch does not exist in PR); (3) Put{' '}
+              River — the GBA sea-serpent battle does not exist in Pixel Remaster); (3) Put{' '}
               <strong className="text-ink">Strago</strong> in the Final Tower party taking the west
               door (normally Party 1) to learn{' '}
               <strong className="text-ink">Force Field</strong> from Fiend (#334).
@@ -532,12 +532,12 @@ export function PartyAndAbilitiesView({
       >
         <div className="ff6-window-header px-3.5 py-4 sm:px-5">
           <h2 className="font-display text-lg font-bold text-white">
-            6-Discipline Sub-Ability Compendium
+            Hero Skills &amp; Abilities
           </h2>
           <p className="mt-0.5 text-xs text-rose-100">
             Interactive trackers for all 8 Edgar Tools ({toolsDone}/{TOOLS.length}), 24 Strago Lores (
             {loresDone}/{LORES.length}) &amp; 8 Mog Dances ({dancesDone}/{DANCES.length}), plus
-            Blitz inputs, Bushido charge times, Setzer Slots &amp; all 252 PR Gau Rages.
+            Blitz inputs, Bushido charge times, Setzer’s Slots and all 252 Pixel Remaster Gau Rages.
           </p>
 
           <div
@@ -600,7 +600,7 @@ export function PartyAndAbilitiesView({
               className="space-y-3"
             >
               <p className="ff6-panel-muted rounded-md p-3 text-xs leading-relaxed">
-                <strong className="text-ink">PR Blitz QoL:</strong> Incorrect inputs reset cleanly
+                <strong className="text-ink">Pixel Remaster Blitz Tips:</strong> Incorrect inputs reset cleanly
                 before confirming (never wastes Sabin&apos;s turn!), cardinal directions substitute
                 for diagonals (<span className="font-mono">↓ ↙ ←</span> ={' '}
                 <span className="font-mono">↓ ↓ ←</span>), and weapon Attack does NOT affect Blitz
@@ -672,8 +672,8 @@ export function PartyAndAbilitiesView({
               className="space-y-3"
             >
               <p className="ff6-panel-muted rounded-md p-3 text-xs leading-relaxed">
-                <strong className="text-ink">PR Bushido Rework:</strong> Pick any Bushido directly
-                from the menu — party ATB continues flowing while Cyan charges! Clearing{' '}
+                <strong className="text-ink">Pixel Remaster Bushido Changes:</strong> Pick any Bushido directly
+                from the menu — the rest of the party keeps taking turns while Cyan charges. Clearing{' '}
                 <strong className="text-ink">Cyan&apos;s Dreamscape</strong> in Doma Castle unlocks
                 all 8 Bushidos immediately regardless of level.
               </p>
@@ -689,7 +689,7 @@ export function PartyAndAbilitiesView({
                       <th className="py-2 pr-3">Tier</th>
                       <th className="py-2 pr-3">Bushido</th>
                       <th className="py-2 pr-3">Learn Lv</th>
-                      <th className="py-2 pr-3">PR Charge</th>
+                      <th className="py-2 pr-3">Charge Time</th>
                       <th className="py-2">Effect</th>
                     </tr>
                   </thead>
@@ -856,7 +856,7 @@ export function PartyAndAbilitiesView({
                 aria-label="Strago Lores learned"
               />
 
-              <div className="ff6-gate-ponr flex items-start gap-2.5 rounded-md p-3 text-xs">
+              <div className="ff6-gate-cutoff flex items-start gap-2.5 rounded-md p-3 text-xs">
                 <AlertTriangle
                   className="mt-0.5 h-4 w-4 shrink-0 text-rose-700 dark:text-rose-300"
                   aria-hidden="true"
@@ -912,7 +912,7 @@ export function PartyAndAbilitiesView({
                       <th className="py-2 pr-3">Lore</th>
                       <th className="py-2 pr-3">MP</th>
                       <th className="py-2 pr-3">Status</th>
-                      <th className="py-2 pr-3">Primary / Fallback Source</th>
+                      <th className="py-2 pr-3">Where to Learn (Primary / Backup)</th>
                       <th className="py-2">Effect</th>
                     </tr>
                   </thead>
@@ -975,7 +975,7 @@ export function PartyAndAbilitiesView({
                             <span className="block">{lore.source}</span>
                             {lore.fallbackSource && (
                               <span className="block text-ink-muted">
-                                Fallback: {lore.fallbackSource}
+                                Backup: {lore.fallbackSource}
                               </span>
                             )}
                           </td>
@@ -1012,18 +1012,18 @@ export function PartyAndAbilitiesView({
                 aria-label="Mog Dances learned"
               />
 
-              <div className="ff6-gate-ponr flex items-start gap-2.5 rounded-md p-3 text-xs">
+              <div className="ff6-gate-cutoff flex items-start gap-2.5 rounded-md p-3 text-xs">
                 <AlertTriangle
                   className="mt-0.5 h-4 w-4 shrink-0 text-rose-700 dark:text-rose-300"
                   aria-hidden="true"
                 />
                 <p className="leading-relaxed text-ink-secondary">
-                  <strong className="text-ink">Water Harmony (Act I/II-ONLY in Pixel Remaster!):</strong>{' '}
+                  <strong className="text-ink">Water Harmony (Act I Only in Pixel Remaster):</strong>{' '}
                   Because GBA&apos;s <span className="font-mono">Leviathan</span> underwater battle
-                  was omitted from PR, you MUST save Mog in Act I/II Narshe and win a battle in{' '}
+                  was removed from Pixel Remaster, you must save Mog in Act I Narshe and win a battle in{' '}
                   <strong className="text-ink">Serpent Trench</strong> or{' '}
                   <strong className="text-ink">Lethe River</strong> before boarding the Floating
-                  Continent! Matching terrain odds: <span className="font-mono">6/16 · 6/16 · 3/16 · 1/16</span>.
+                  Continent! Matching terrain odds: <span className="font-mono">37.5% (6/16) · 37.5% (6/16) · 18.75% (3/16) · 6.25% (1/16)</span>.
                 </p>
               </div>
               <div
@@ -1123,13 +1123,13 @@ export function PartyAndAbilitiesView({
                   Setzer&apos;s Slots — All 8 Reel Payouts &amp; Master Gambler (7-7-7) Guide
                 </h3>
                 <p className="ff6-panel-muted rounded-md p-3 text-xs leading-relaxed">
-                  <strong className="text-ink">Master Gambler PR Strategy:</strong> Manual{' '}
+                  <strong className="text-ink">Master Gambler Strategy:</strong> Manual{' '}
                   <strong className="text-ink">Pause-Buffer</strong>: Pause when{' '}
                   <span className="font-mono">Chocobo</span> hits the payline on Reels 1 &amp; 2
                   then unpause + confirm; on Reel 3 pause ~¾ through{' '}
                   <span className="font-mono">Bahamut</span> (Airship &rarr; Bahamut &rarr; 7). Or
-                  use <strong className="text-ink">Auto-Battle</strong> (~1/512 for enemy{' '}
-                  <span className="font-mono">7-7-7</span>, ~1/16 for party-wipe{' '}
+                  use <strong className="text-ink">Auto-Battle</strong> (~0.195% (about 1/512) for enemy{' '}
+                  <span className="font-mono">7-7-7</span>, ~6.06% (about 1/16) for party-wipe{' '}
                   <span className="font-mono">7-7-BAR</span> — quicksave between attempts!).
                 </p>
 
@@ -1180,13 +1180,13 @@ export function PartyAndAbilitiesView({
                     Complete {TOTAL_PR_RAGES} Pixel Remaster Gau Rages &amp; 55-Pack Veldt Catalog
                   </h3>
                   <span className="font-mono text-xs text-ink-muted">
-                    PR Buff: 75% Special / 25% Attack · 252 Total (50 for Master of the Wild)
+                    75% Special / 25% Attack in Pixel Remaster · 252 Total (50 for Master of the Wild)
                   </span>
                 </div>
 
                 <div className="grid gap-2.5 lg:grid-cols-2">
                   <p className="ff6-panel-muted rounded-md p-3 text-xs leading-relaxed text-ink-secondary">
-                    <strong className="text-ink">PR 75% Special Proc &amp; Veldt Cycling:</strong>{' '}
+                    <strong className="text-ink">75% Special Move Rate &amp; Veldt Cycling:</strong>{' '}
                     Gau casts the monster&apos;s special 75% of the time for 0 MP (up from 50/50 in
                     SNES/GBA) and inherits its elemental/status/race traits. The Veldt cycles
                     sequentially across <strong className="text-ink">55 formation tables</strong>{' '}
@@ -1195,7 +1195,7 @@ export function PartyAndAbilitiesView({
                     Leap and Return formations. (4 unobtainable blank slots: Siegfried, Typhon,
                     Death Warden &amp; Tonberries.)
                   </p>
-                  <div className="ff6-gate-ponr flex items-start gap-2 rounded-md p-3 text-xs">
+                  <div className="ff6-gate-cutoff flex items-start gap-2 rounded-md p-3 text-xs">
                     <AlertTriangle
                       className="mt-0.5 h-4 w-4 shrink-0 text-rose-700 dark:text-rose-300"
                       aria-hidden="true"
@@ -1206,7 +1206,7 @@ export function PartyAndAbilitiesView({
                       <em>Kick</em> on the chest, one-time!) and{' '}
                       <strong className="text-ink">Darkside, Specter &amp; Eukaryote</strong>{' '}
                       (Narshe Mines — step <em>off</em> the glowing light path in Terra&apos;s
-                      Scenario before Act II ends).
+                      Scenario before Act I ends).
                     </p>
                   </div>
                 </div>
@@ -1234,7 +1234,7 @@ export function PartyAndAbilitiesView({
                   <div className="flex flex-wrap gap-1.5" role="group" aria-label="Filter Gau Rages">
                     {(
                       [
-                        { id: 'meta', label: `Top 20 Meta (${rageCounts.meta})` },
+                        { id: 'meta', label: `Top 20 Picks (${rageCounts.meta})` },
                         { id: 'all', label: `All (${rageCounts.all})` },
                         { id: 'missable', label: `Missable (${rageCounts.missable})` },
                         { id: 'non-bestiary', label: `Non-Bestiary (${rageCounts.nonBestiary})` },
@@ -1293,7 +1293,7 @@ export function PartyAndAbilitiesView({
                             <th className="py-2 pr-3">Monster Rage</th>
                             <th className="py-2 pr-3">0-MP Special (75%)</th>
                             <th className="py-2 pr-3">Primary Area &amp; Veldt Tables</th>
-                            <th className="py-2 pr-3">Cutoff / Meta Notes</th>
+                            <th className="py-2 pr-3">Cutoff &amp; Notes</th>
                             <th className="py-2">Bestiary</th>
                           </tr>
                         </thead>

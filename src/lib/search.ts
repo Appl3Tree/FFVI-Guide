@@ -37,7 +37,7 @@ import { WALKTHROUGH_STEPS } from '../data/walkthrough';
  */
 
 const PROTECTED_SPOILER_PATTERNS: readonly [RegExp, string][] = [
-  [/\bWorld of Ruin\b/gi, 'Act III Overworld'],
+  [/\bWorld of Ruin\b/gi, 'Act II Overworld'],
   [/\bKefka['’]?s?\s+Tower\b/gi, 'Final Tower'],
   [/\bWarring Triad\b/gi, 'Three Ancient Statues'],
   [/\bGogo\b/gi, 'Secret Mimic Ally'],
@@ -80,10 +80,10 @@ const ICONIC_ITEM_SUMMARIES: readonly IconicItemSummary[] = [
   { id: 'item-wep-valiant-knife', name: 'Valiant Knife', subtitle: 'Dagger · 145 ATK · Ignores Defense · Adds missing HP to damage · Locke Phoenix Cave', keywords: 'weapon dagger valiant knife locke phoenix cave ignores defense', badge: 'Weapon' },
   { id: 'item-wep-fixed-dice', name: 'Fixed Dice', subtitle: 'Dice · Ignores Defense & Master’s Scroll 50% penalty · Setzer Final Tower chest', keywords: 'weapon dice fixed dice setzer masters scroll back row ignores defense final tower', spoilerKeywords: "Kefka's Tower", badge: 'Ultimate' },
   { id: 'item-wep-ichigeki', name: 'Ichigeki', subtitle: 'Dagger · 190 ATK · Cave on the Veldt — DO NOT SELL! Bet at Coliseum to recruit Shadow', keywords: 'weapon dagger ichigeki striker shadow veldt cave coliseum recruit', badge: 'Key Trade' },
-  { id: 'item-wep-kazekiri', name: 'Kazekiri', subtitle: 'Katana · 101 ATK · 50% AoE Wind Slash proc · Steal #280 Number 128 + Sealed Gate', keywords: 'weapon katana kazekiri tempest wind slash number 128 sealed gate cyan', badge: 'Weapon' },
-  { id: 'item-wep-flame-rod', name: 'Flame Rod / Ice Rod / Thunder Rod', subtitle: 'Breakable Rods · Buy in WOB Thamasa (3,000 Gil) before restock — break for M.Def-ignoring AoE!', keywords: 'weapon rod flame ice thunder poison gravity holy rod breakable battle-usable thamasa fira blizzara thundara', badge: 'Battle-Usable' },
+  { id: 'item-wep-kazekiri', name: 'Kazekiri', subtitle: 'Katana · 101 ATK · 50% chance to cast Wind Slash · Steal #280 Number 128 + Sealed Gate', keywords: 'weapon katana kazekiri tempest wind slash number 128 sealed gate cyan', badge: 'Weapon' },
+  { id: 'item-wep-flame-rod', name: 'Flame Rod / Ice Rod / Thunder Rod', subtitle: 'Breakable Rods · Buy in Act I Thamasa (3,000 Gil) before restock — break in battle for Magic-Defense-ignoring AoE', keywords: 'weapon rod flame ice thunder poison gravity holy rod breakable battle-usable thamasa fira blizzara thundara', badge: 'Battle-Usable' },
   { id: 'item-arm-paladins-shield', name: 'Uncursed Ultimate Shield', spoilerName: "Paladin's Shield", subtitle: 'Shield · 59 DEF/M.DEF · +40% EVA · Absorbs 4 / Nulls 4 Elements · Teaches Ultima ×1 (256 wins!)', keywords: 'armor shield uncursed ultimate 256 battles ultima absorb null elements cursed shield', spoilerKeywords: "Paladin's Shield World of Ruin Gogo", badge: 'Ultimate' },
-  { id: 'item-arm-cursed-shield', name: 'Cursed Shield', subtitle: 'Shield · Narshe North Locked House (Locke) · Win 256 battles -> Uncursed Ultimate Shield (PR: Secret Mimic can uncurse!)', keywords: 'armor shield cursed shield 256 battles narshe ribbon safety bit lich ring solitary island ultima', spoilerKeywords: "Paladin's Shield Gogo World of Ruin", badge: '256 Wins' },
+  { id: 'item-arm-cursed-shield', name: 'Cursed Shield', subtitle: 'Shield · Narshe North Locked House (Locke) · Win 256 battles -> Uncursed Ultimate Shield (Secret Mimic can uncurse in Pixel Remaster)', keywords: 'armor shield cursed shield 256 battles narshe ribbon safety bit lich ring solitary island ultima', spoilerKeywords: "Paladin's Shield Gogo World of Ruin", badge: '256 Wins' },
   { id: 'item-arm-snow-scarf', name: 'Snow Scarf', subtitle: 'Body · 128 DEF / 90 M.DEF · Absorbs Ice · Bet Behemoth Suit at Coliseum (255 DEF Mog/Gau!)', keywords: 'armor body snow scarf snow muffler 128 def mog gau behemoth suit coliseum', spoilerKeywords: 'Umaro', badge: 'Armor' },
   { id: 'item-arm-minerva-bustier', name: 'Minerva Bustier', subtitle: 'Body · 88 DEF / 70 M.DEF · Nulls 4 Elements, Halves 4 · Terra/Celes · Bet Regal Gown', keywords: 'armor body minerva bustier terra celes regal gown tonberries final tower', spoilerKeywords: "Kefka's Tower", badge: 'Armor' },
   { id: 'item-arm-force-armor', name: 'Force Armor & Force Shield', subtitle: 'M.EVA +30/+50 · Halves Elements · Storm Dragon (#325) & Ice Dragon (#324) drops', keywords: 'armor force armor force shield storm dragon ice dragon magic evasion shell', badge: 'Armor' },
@@ -94,7 +94,7 @@ const ICONIC_ITEM_SUMMARIES: readonly IconicItemSummary[] = [
   { id: 'item-rel-genji-glove', name: 'Genji Glove', subtitle: 'Relic · Dual-Wield two weapons · Refuse Banon at Returners’ Hideout / Sealed Gate / Dreamscape', keywords: 'relic genji glove dual wield banon returners hideout sealed gate dreamscape', badge: 'Relic' },
   { id: 'item-rel-ribbon', name: 'Ribbon', subtitle: 'Relic · Blocks 10 Ailments · South Figaro / Narshe Mines Upgrade Trap! / Phoenix Cave / Final Tower', keywords: 'relic ribbon status immunity narshe mines upgrade trap south figaro phoenix cave', spoilerKeywords: "Kefka's Tower", badge: 'Relic' },
   { id: 'item-rel-growth-egg', name: 'Growth Egg', subtitle: 'Relic · 2× EXP · Darill’s Tomb secret tombstone puzzle / Coliseum bet Tintinnabulum', keywords: 'relic growth egg exp egg 2x exp darills tomb tintinnabulum level 50', badge: 'Relic' },
-  { id: 'item-rel-molulus-charm', name: "Molulu's Charm", subtitle: 'Relic · Mog Exclusive · ZERO Random Encounters! · Hidden wall behind Mog in Act III Narshe Mines', keywords: "relic molulu's mololu's molulus mololus mololu charm moogle charm mog zero encounters narshe mines cultists tower phoenix cave", spoilerKeywords: 'World of Ruin', badge: 'Relic' },
+  { id: 'item-rel-molulus-charm', name: "Molulu's Charm", subtitle: 'Relic · Mog Exclusive · Zero Random Encounters · Hidden wall behind Mog in Act II Narshe Mines', keywords: "relic molulu's mololu's molulus mololus mololu charm moogle charm mog zero encounters narshe mines cultists tower phoenix cave", spoilerKeywords: 'World of Ruin', badge: 'Relic' },
   { id: 'item-rel-heijis-jitte', name: "Heiji's Jitte", subtitle: 'Relic · UNIQUE MISSABLE · Changes Slot -> Gil Toss · Cave to the Sealed Gate chest', keywords: 'relic heijis jitte coin toss gil toss setzer sealed gate unique missable', badge: 'Missable' },
   { id: 'item-rel-tintinnabulum', name: 'Tintinnabulum & Ward Bangle', subtitle: 'Relics · Imperial Banquet rewards (77+ pts & 90+ pts) · Stepping stones to Growth Egg & Dragon Horn', keywords: 'relic tintinnabulum ward bangle charm bangle imperial banquet 77 90 points growth egg', badge: 'Banquet' },
 ];
@@ -213,7 +213,7 @@ function buildDocuments(): readonly SearchDocument[] {
       ...(extraSpoiler ? { spoilerKeywords: extraSpoiler } : {}),
       view: 'walkthrough',
       anchorId: step.id,
-      badge: step.isOneTimeDungeon ? 'One-Time Cutoff' : `Act ${step.act}`,
+      badge: step.isOneTimeDungeon ? 'One-Time Cutoff' : step.act <= 2 ? 'Act I' : 'Act II',
     });
   }
 
@@ -354,7 +354,7 @@ function buildDocuments(): readonly SearchDocument[] {
       kind: 'shop',
       title: `${sanitizeSafeText(shop.town)} Shop`,
       ...(shop.spoilerTown ? { spoilerTitle: `${shop.spoilerTown} Shop` } : {}),
-      subtitle: `${shop.edgarDiscount ? '50% Edgar Discount · ' : ''}${shop.closesAfterWob ? 'WOB-Only (Closes!) · ' : ''}${shop.weapons.length}W / ${shop.armor.length}A / ${shop.relics.length}R / ${shop.items.length}I`,
+      subtitle: `${shop.edgarDiscount ? '50% Edgar Discount · ' : ''}${shop.closesAfterWob ? 'Act I Only (Closes Later) · ' : ''}${shop.weapons.length} Weapons · ${shop.armor.length} Armor · ${shop.relics.length} Relics · ${shop.items.length} Items`,
       keywords: sanitizeSafeText(
         `shop store buy gil ${shop.town} ${shop.edgarDiscount ? 'edgar 50% discount' : ''} ${shop.closesAfterWob ? 'closes missable wob' : ''} ${shop.availabilityNote ?? ''} ${stockNames}`,
       ),
@@ -388,8 +388,8 @@ function buildDocuments(): readonly SearchDocument[] {
   docs.push({
     id: 'search-chest-upgrades-guide',
     kind: 'chest',
-    title: 'WOB -> Act III Chest & Barrel Upgrade Traps (Zero 214/50 Penalty!)',
-    spoilerTitle: 'WOB -> World of Ruin Chest & Barrel Upgrade Traps (Zero 214/50 Penalty!)',
+    title: 'Act I -> Act II Chest & Barrel Upgrade Traps (Safe for 214/50)',
+    spoilerTitle: 'World of Balance -> World of Ruin Chest & Barrel Upgrade Traps (Safe for 214/50)',
     subtitle: `${CHEST_UPGRADE_TRAPS.length} upgrading groups: Narshe Mines Ribbon, South Figaro Cave Hero’s Ring, South Figaro barrels (Figaro Castle has NO upgrades!)`,
     keywords: sanitizeSafeText(
       `chest upgrade traps narshe mines ribbon guard bracelet south figaro cave hero ring barrels figaro castle no upgrades 214 50 ${CHEST_UPGRADE_TRAPS.map((t) => `${t.location} ${t.wobInitial} ${t.worUpgraded}`).join(' ')}`,
@@ -404,7 +404,7 @@ function buildDocuments(): readonly SearchDocument[] {
     id: 'search-chest-missables-summary',
     kind: 'chest',
     title: '88 Missable Chests & 16 Missable Hidden Items',
-    subtitle: 'Checkpoints: 118/214 & 45/50 pre-Floating Continent · 122 end Act II · 198 pre-Final Tower · 214/50 Final',
+    subtitle: 'Before the Floating Continent: 118 chests and 45 hidden items on the route, or 112 and 38 in-game if you save all the upgrades.',
     keywords: 'missable chests 88 214 hidden items 16 50 legendary treasure hunter item detector single save file',
     spoilerKeywords: "Kefka's Tower World of Ruin",
     view: 'chests',
@@ -461,9 +461,9 @@ function buildDocuments(): readonly SearchDocument[] {
     id: 'search-chest-cid-fish-guide',
     kind: 'chest',
     title: 'Solitary Island — Cid Fish Survival & Respawn Guide',
-    subtitle: `Start ${CID_FISH_GUIDE.startHp} HP · >=${CID_FISH_GUIDE.liveThreshold} Recovery · Speak to Cid inside cabin to refresh spawns`,
+    subtitle: `Starts at ${CID_FISH_GUIDE.startHp} HP · Recovers at ${CID_FISH_GUIDE.liveThreshold} HP · Talk to Cid inside for new fish`,
     keywords: sanitizeSafeText(
-      `cid fish solitary island delicious fast fish 120 256 30 respawn cabin talk to cid ${CID_FISH_GUIDE.summary}`,
+      `cid fish solitary island delicious fast fish 120 256 respawn cabin talk to cid ${CID_FISH_GUIDE.summary}`,
     ),
     spoilerKeywords: "World of Ruin Cid dies Celes cliff Celes's cliff",
     view: 'chests',
@@ -476,7 +476,7 @@ function buildDocuments(): readonly SearchDocument[] {
     kind: 'chest',
     title: `Cursed Shield -> ${CURSED_SHIELD_GUIDE.rewardName} (256 Battles Guide)`,
     spoilerTitle: `Cursed Shield -> ${CURSED_SHIELD_GUIDE.spoilerRewardName} (256 Battles Guide)`,
-    subtitle: `256 wins · PR: Secret Mimic CAN uncurse! · ${CURSED_SHIELD_GUIDE.bestFarmSpot}`,
+    subtitle: `256 wins · Secret Mimic can uncurse in Pixel Remaster · ${CURSED_SHIELD_GUIDE.bestFarmSpot}`,
     keywords: sanitizeSafeText(
       `cursed shield 256 battles uncurse ultima ribbon safety bit lich ring solitary island ${CURSED_SHIELD_GUIDE.rewardStats}`,
     ),
@@ -559,7 +559,7 @@ function buildDocuments(): readonly SearchDocument[] {
       id: `search-ability-${lore.id}`,
       kind: 'ability',
       title: `${lore.name} (Strago Lore · ${lore.mp} MP)`,
-      subtitle: `${sanitizeSafeText(lore.source)}${lore.fallbackSource ? ` · Fallback: ${sanitizeSafeText(lore.fallbackSource)}` : ''}`,
+      subtitle: `${sanitizeSafeText(lore.source)}${lore.fallbackSource ? ` · Backup: ${sanitizeSafeText(lore.fallbackSource)}` : ''}`,
       keywords: sanitizeSafeText(
         `strago lore blue magic master blue mage ${lore.name} ${lore.source} ${lore.fallbackSource ?? ''} ${lore.effect}`,
       ),
@@ -581,7 +581,7 @@ function buildDocuments(): readonly SearchDocument[] {
       ),
       view: 'party',
       anchorId: dance.id,
-      badge: dance.recovery === 'permanent-missable' ? 'WOB Only' : 'Dance',
+      badge: dance.recovery === 'permanent-missable' ? 'Act I Only' : 'Dance',
     });
   }
 
@@ -589,7 +589,7 @@ function buildDocuments(): readonly SearchDocument[] {
     id: 'search-ability-slots-jokers-death',
     kind: 'ability',
     title: "Setzer Slots & Master Gambler (7-7-7 Joker's Death)",
-    subtitle: '7-7-7 (~1/512 Auto) counts for Master Gambler · 7-7-BAR (~1/16 Auto) wipes party!',
+    subtitle: '7-7-7 (~0.195% / 1 in 512 Auto) counts for Master Gambler · 7-7-BAR (~6.06% / 1 in 16 Auto) wipes party',
     keywords: sanitizeSafeText(
       `setzer slot slots master gambler jokers death 7-7-7 777 7-7-bar pause buffer chocobo bahamut ${SLOT_OUTCOMES.map((s) => `${s.reels} ${s.name}`).join(' ')}`,
     ),
@@ -601,8 +601,8 @@ function buildDocuments(): readonly SearchDocument[] {
   docs.push({
     id: 'search-ability-top-rages',
     kind: 'ability',
-    title: 'Complete 252 Gau Rages Catalog (Top 20 Meta, 114 Missable & 4 Non-Bestiary)',
-    subtitle: '75% special proc in PR! Includes Doberman, Darkside, Specter, Eukaryote + 55-Pack Veldt Tables',
+    title: 'Complete 252 Gau Rages List (Top 20 Picks, 114 Missable & 4 Non-Bestiary)',
+    subtitle: '75% special move rate in Pixel Remaster · Includes Doberman, Darkside, Specter, Eukaryote & 55 Veldt Tables',
     keywords: sanitizeSafeText(
       `gau rage leap veldt 55 packs master of the wild 252 rages 114 missable non-bestiary doberman darkside specter eukaryote starting rages nightshade slam dancer ${TOP_RAGES.map((r) => `${r.monster} ${r.ability}`).join(' ')}`,
     ),
@@ -615,7 +615,7 @@ function buildDocuments(): readonly SearchDocument[] {
   docs.push({
     id: 'search-coliseum-overview',
     kind: 'coliseum',
-    title: "Dragon's Neck Coliseum — All 25 Essential PR Trades & Chains",
+    title: "Dragon's Neck Coliseum — All 25 Essential Pixel Remaster Trades & Chains",
     subtitle: 'Bet Megalixir to defeat #238 Siegfried! Miracle Shoes, Snow Scarf, Minerva Bustier & Celestriad loop',
     keywords: 'coliseum dragon neck trades betting chains siegfried #238 megalixir typhon elixir',
     spoilerKeywords: 'World of Ruin Lightbringer Shadow',
@@ -676,7 +676,7 @@ function buildDocuments(): readonly SearchDocument[] {
     docs.push({
       id: `search-delta-${delta.id}`,
       kind: 'achievement',
-      title: `PR vs. GBA Advance: ${sanitizeSafeText(delta.topic)}`,
+      title: `Pixel Remaster vs. GBA Advance: ${sanitizeSafeText(delta.topic)}`,
       subtitle: sanitizeSafeText(delta.pixelRemaster),
       keywords: sanitizeSafeText(
         `edition delta pixel remaster gba advance dragons den soul shrine ${delta.topic} ${delta.pixelRemaster} ${delta.gbaAdvance}`,

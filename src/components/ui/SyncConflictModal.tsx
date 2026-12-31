@@ -11,7 +11,7 @@ interface SyncConflictModalProps {
 }
 
 function formatStamp(ts: number): string {
-  if (!ts) return 'No timestamp';
+  if (!ts) return 'No save time';
   try {
     return new Date(ts).toLocaleString();
   } catch {
@@ -51,7 +51,7 @@ export function SyncConflictModal({
       className="ff6-modal-backdrop ff6-modal-backdrop-conflict z-[60]"
       role="dialog"
       aria-modal="true"
-      aria-label="Resolve Cloud Sync Conflict"
+      aria-label="Choose Which Progress to Keep"
     >
       <div
         ref={dialogRef}
@@ -60,13 +60,12 @@ export function SyncConflictModal({
       >
         <div className="ff6-window-header flex items-center gap-2 px-4 py-3">
           <ShieldAlert className="h-5 w-5 text-amber-200" aria-hidden="true" />
-          <h2 className="font-display text-base font-bold text-white">Sync Conflict Detected</h2>
+          <h2 className="font-display text-base font-bold text-white">Choose Which Progress to Keep</h2>
         </div>
 
         <div className="space-y-4 overflow-y-auto p-5 text-sm">
           <p className="text-ink-secondary">
-            Your browser and cloud save both have different checklist items marked. Choose how you
-            want to reconcile them.
+            This device and your cloud account have different items checked. Keep one checklist or combine the checked items from both.
           </p>
 
           <div className="grid gap-3 sm:grid-cols-2">
@@ -102,7 +101,7 @@ export function SyncConflictModal({
               {conflict.onlyCloudIds.length > 0 && (
                 <div className="pt-1">
                   <p className="text-[11px] font-semibold text-ink-secondary">
-                    Only in cloud ({conflict.onlyCloudIds.length}):
+                    Only in your cloud save ({conflict.onlyCloudIds.length}):
                   </p>
                   <ul className="mt-1 max-h-28 list-disc space-y-0.5 overflow-y-auto pl-4 text-xs text-ink-muted">
                     {conflict.onlyCloudIds.slice(0, 12).map((id) => (
@@ -125,7 +124,7 @@ export function SyncConflictModal({
               className="ff6-btn ff6-btn-primary flex-1"
             >
               <GitMerge className="h-4 w-4" aria-hidden="true" />
-              <span>Merge Both</span>
+              <span>Combine Checklists</span>
             </button>
             <button
               type="button"
@@ -134,7 +133,7 @@ export function SyncConflictModal({
               className="ff6-btn flex-1"
             >
               <HardDrive className="h-4 w-4" aria-hidden="true" />
-              <span>Keep Device</span>
+              <span>Use This Device’s Save</span>
             </button>
             <button
               type="button"
@@ -143,7 +142,7 @@ export function SyncConflictModal({
               className="ff6-btn flex-1"
             >
               <CloudDownload className="h-4 w-4" aria-hidden="true" />
-              <span>Use Cloud</span>
+              <span>Use Cloud Save</span>
             </button>
           </div>
         </div>
