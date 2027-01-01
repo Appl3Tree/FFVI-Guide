@@ -20,15 +20,17 @@ async function loadTsModule(relPath) {
   return import(dataUrl);
 }
 
-const [searchMod, walkthroughMod] = await Promise.all([
+const [searchMod, walkthroughMod, achMod] = await Promise.all([
   loadTsModule('src/lib/search.ts'),
   loadTsModule('src/data/walkthrough.ts'),
+  loadTsModule('src/data/achievementsAndEditions.ts'),
 ]);
 
 const { SEARCH_DOCUMENTS, searchGuide } = searchMod;
 const { WALKTHROUGH_STEPS } = walkthroughMod;
+const { ACHIEVEMENTS } = achMod;
 
-// 1. ALL 11 SearchDocument kinds populated & zero duplicate document IDs
+// 1. ALL 12 SearchDocument kinds populated & zero duplicate document IDs
 const kinds = new Set(SEARCH_DOCUMENTS.map((d) => d.kind));
 assert.deepEqual(
   [...kinds].sort(),
@@ -40,12 +42,13 @@ assert.deepEqual(
     'chest',
     'coliseum',
     'esper',
+    'gba-bonus',
     'item',
     'shop',
     'spell',
     'walkthrough',
   ],
-  'SEARCH_DOCUMENTS must span ALL 11 SearchDocument kinds',
+  'SEARCH_DOCUMENTS must span ALL 12 SearchDocument kinds',
 );
 
 const seenIds = new Set();
@@ -114,6 +117,18 @@ for (const step of WALKTHROUGH_STEPS) {
     assert.ok(
       !re.test(safeProse),
       `SPOILER LEAK in walkthrough safe prose '${step.id}': found '${term}'`,
+    );
+  }
+}
+
+// Verify raw ACHIEVEMENTS safe prose never leaks protected spoiler terms
+for (const ach of ACHIEVEMENTS) {
+  const safeAchProse = `${ach.name} ${ach.description} ${ach.howToUnlock}`;
+  for (const term of PROTECTED_SPOILER_TERMS) {
+    const re = new RegExp(`\\b${term.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b`, 'i');
+    assert.ok(
+      !re.test(safeAchProse),
+      `SPOILER LEAK in ACHIEVEMENTS safe text '${ach.id}': found '${term}'`,
     );
   }
 }
@@ -252,6 +267,26 @@ for (const [query, expectedAnchor] of REQUIRED_FULL_RECALL) {
   );
 }
 
+// Verify GBA Advance bonus high-recall & spoiler toggles
+for (const [q, expectedAnchor] of [
+  ['Leviathan', 'esper-leviathan'],
+  ['Gilgamesh', 'esper-gilgamesh'],
+  ['Diabolos', 'esper-diabolos'],
+  ['Apocalypse', 'gear-apocalypse'],
+  ['Dueling Mask', 'gear-dueling-mask'],
+  ['Soul Shrine', 'soul-shrine-overview'],
+  ['Glutturn', 'glutturn-green'],
+  ['Master’s Crown', 'soul-shrine-overview'],
+]) {
+  const hit = searchGuide(q, true).find((d) => d.anchorId === expectedAnchor);
+  assert.ok(hit, `Missing GBA bonus safe search hit for '${q}' -> '${expectedAnchor}'`);
+}
+
+const fullKaiser = searchGuide('Kaiser Dragon', false).find((d) => d.anchorId === 'boss-sanctum-dragon');
+assert.ok(fullKaiser && fullKaiser.title.includes('Kaiser Dragon'), 'Missing Kaiser Dragon in spoilerSafe=false');
+const fullOmega = searchGuide('Omega Weapon', false).find((d) => d.anchorId === 'boss-sanctum-rematch');
+assert.ok(fullOmega && fullOmega.title.includes('Omega Weapon'), 'Missing Omega Weapon in spoilerSafe=false');
+
 console.log(
-  `[audit-search] PASS — ${SEARCH_DOCUMENTS.length} indexed documents across all 11 kinds, zero spoiler leaks in spoilerSafe=true, ${REQUIRED_SAFE_RECALL.length} safe queries + ${REQUIRED_FULL_RECALL.length} full-spoiler queries & 14 spoiler toggles verified.`,
+  `[audit-search] PASS — ${SEARCH_DOCUMENTS.length} indexed documents across all 12 kinds, zero spoiler leaks in spoilerSafe=true, ${REQUIRED_SAFE_RECALL.length + 8} safe queries + ${REQUIRED_FULL_RECALL.length + 2} full-spoiler queries & 16 spoiler toggles verified.`,
 );

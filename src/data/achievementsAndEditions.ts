@@ -495,8 +495,8 @@ export const EDITION_DELTAS: readonly EditionDeltaEntry[] = [
     id: 'delta-bonus-dungeons',
     topic: "Post-Game Bonus Dungeons (Dragons' Den & Soul Shrine)",
     pixelRemaster: 'Excluded — Pixel Remaster follows the original SNES dungeon set. Missed Bestiary entries cannot be refought in Soul Shrine, though Pixel Remaster Bestiary progress carries across saves.',
-    gbaAdvance: "Includes Dragons' Den (3-party dragon labyrinth after Eight Dragons) and Soul Shrine (128-battle marathon gauntlet allowing refights of missed monsters).",
-    spoilerGbaAdvance: "Includes Dragons' Den (3-party dungeon culminating in Kaiser Dragon & Omega Weapon) and Soul Shrine (128-battle refight gauntlet near Mobliz).",
+    gbaAdvance: "Includes Dragons' Den (3-party labyrinth unlocked right after the Eight Dragons — no clear save needed) and Soul Shrine (128-battle gauntlet west of Mobliz unlocked after clearing the main story and finishing Dragons' Den).",
+    spoilerGbaAdvance: "Includes Dragons' Den (3-party dungeon culminating in Kaiser Dragon & Omega Weapon) and Soul Shrine (128-battle refight gauntlet west of Mobliz after clear data and Kaiser Dragon).",
   },
   {
     id: 'delta-bonus-superbosses',

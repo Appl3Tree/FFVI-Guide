@@ -52,3 +52,22 @@ Every finding from the independent design/accessibility, integration/performance
 | COMP-4 | **P2** | Step 4 mislabeled `#025`/`#026` as Darkside/Specter, Step 5 held Terra's `#030`/`#031`, and `bestiary.ts` tagged Narshe Defense `#024`/`#053–#055` as `"Esper Cave"`. | Documented non-Bestiary Narshe light-maze Rages (`Darkside`/`Specter`/`Eukaryote`), moved `'030', '031'` to Step 4, attributed `#025`/`#026` to Locke's South Figaro secret passage, and renamed `"Esper Cave"` on `#024`, `#053–#055` to `"Narshe Cliffs (Battle for Narshe)"`. | **RESOLVED** |
 | COMP-5 | **P2** | Remaining `spoilerSafe = true` leaks ("Wait for Shadow", "loses Shadow", "WOB/WOR", "reshapes the world", "Ruined Town", "General Leo", `col-01-shadow`). | Added spoiler-safe defaults + `spoiler*` overrides across `progressIds.ts`, `walkthrough.ts`, `chestsDragonsColiseum.ts`, `achievementsAndEditions.ts`, `partyAndAbilities.ts`, `OperaHubView.tsx`, `PreCutoffGateCard.tsx`, `WalkthroughView.tsx`, `ChestsDragonsColiseumView.tsx`, `AchievementsView.tsx`, `App.tsx`, and locked with expanded terms in `scripts/audit-search.mjs`. | **RESOLVED** |
 | COMP-6 | **P2** | 6 weapon `"FireBonusesMAG +2"` and 4 relic `"...command.AGI +5"` glued strings in `itemsEncyclopedia.ts`. | Split all 10 strings cleanly in `src/data/itemsEncyclopedia.ts` and added an automated glued-string regression guard to `scripts/audit-data.mjs`. | **RESOLVED** |
+
+---
+
+## T3-06 — Independent Review & Security Audit (GBA Advance Bonus & PR Refinements)
+
+Independent `reviewer` (`FF6DeepReview`) and `security-reviewer` (`FF6SecReview`) passes executed on all new and modified files:
+
+- **Security Audit (`FF6SecReview`):** **0 findings** (0 Critical, 0 High, 0 Medium, 0 Low). Verified zero XSS/DOM sinks, strict 16 KB UTF-8 byte cap before `JSON.parse` in `src/lib/gbaBonusStorage.ts`, prototype-pollution rejection + strict 10-ID allowlist, per-UID storage isolation, zero Firestore `/users/{uid}/guides/ff6` schema impact, and strict `style-src 'self'` CSP compliance (`0` inline `style=` attributes).
+- **Specialist Code, UX & Factual Review (`FF6DeepReview`) — all 6 findings + 1 visual polish remediated:**
+
+| ID | Priority | Finding | Resolution | Status |
+| --- | --- | --- | --- | --- |
+| T306-1 | **P1** | `#325 Storm Dragon` listed `Absorbs Ice` (fan-site mis-copy from `#324 Ice Dragon`) instead of `Absorbs Wind`. | Restored `Absorbs Wind` in `src/data/bestiary.ts` and `Wind (Absorbs Wind)` in `src/data/chestsDragonsColiseum.ts`. | **RESOLVED** |
+| T306-2 | **P1** | `#327 Skull Dragon` listed as `Undead` with no Poison absorption (contradicting PR/GBA/SNES datamines). | Restored `Absorbs Poison` and explicit non-Undead warning in `src/data/bestiary.ts` and `src/data/chestsDragonsColiseum.ts`. | **RESOLVED** |
+| T306-3 | **P2** | Coliseum rules banner described SNES pre-match heal instead of Pixel Remaster's post-match heal. | Updated `src/components/views/ChestsDragonsColiseumView.tsx` to instruct healing before entering and note post-match HP/MP & non-Imp status recovery. | **RESOLVED** |
+| T306-4 | **P2** | Soul Shrine Glutturn cards rendered duplicated `"Green Glutturn Glutturn"` headings. | Removed redundant `" Glutturn"` suffix in `src/components/views/GbaBonusView.tsx` and added SSR regression guard in `tests/gbaBonusView.test.tsx`. | **RESOLVED** |
+| T306-5 | **P3** | Diabolos guardian boss summary stated `All non-weak elements per Barrier state` absorbed instead of 1 absorbed + 6 nullified. | Split `bossAbsorbs` (`1 absorbed element per Barrier state`) and `bossImmunities` (`Nullifies the other 6 non-weak elements per Barrier state`) in `src/data/gbaBonus.ts`. | **RESOLVED** |
+| T306-6 | **P3** | Safety callout said `"14 ultimate items"` while header/table said `"15 exclusive items"`. | Aligned callout in `src/components/views/GbaBonusView.tsx` to `"15 exclusive items (14 ultimates + Excalipoor)"`. | **RESOLVED** |
+| T306-7 | **Visual** | Sidebar badge `"GBA Only"` wrapped onto two lines in the desktop nav rail. | Shortened nav badge in `src/App.tsx` to crisp single-line `"GBA"`. | **RESOLVED** |

@@ -32,6 +32,9 @@ const [
   chestsMod,
   achMod,
   progressMod,
+  gbaBonusMod,
+  gbaBonusMetaMod,
+  gbaBonusStorageMod,
 ] = await Promise.all([
   loadTsModule('src/data/walkthrough.ts'),
   loadTsModule('src/data/bestiary.ts'),
@@ -43,6 +46,9 @@ const [
   loadTsModule('src/data/chestsDragonsColiseum.ts'),
   loadTsModule('src/data/achievementsAndEditions.ts'),
   loadTsModule('src/data/progressIds.ts'),
+  loadTsModule('src/data/gbaBonus.ts'),
+  loadTsModule('src/data/gbaBonusMeta.ts'),
+  loadTsModule('src/lib/gbaBonusStorage.ts'),
 ]);
 
 const {
@@ -113,6 +119,24 @@ for (const relFile of ['src/data/progressIds.ts', 'src/lib/search.ts']) {
   assert.ok(
     !/from\s+['"][^'"]*ragesEncyclopedia(?:\.ts)?['"]/.test(src),
     `Cold-load violation: ${relFile} must NOT statically import ragesEncyclopedia.ts!`,
+  );
+}
+for (const relFile of [
+  'src/data/progressIds.ts',
+  'src/lib/search.ts',
+  'src/data/gbaBonusMeta.ts',
+  'src/components/ui/CommandPalette.tsx',
+  'src/App.tsx',
+  'src/components/views/OperaHubView.tsx',
+]) {
+  const src = fs.readFileSync(path.join(root, relFile), 'utf8');
+  assert.ok(
+    !/(?:from|import\s*\()\s*['"][^'"]*gbaBonus(?:\.ts)?['"]/.test(src),
+    `Cold-load violation: ${relFile} must NOT statically import gbaBonus.ts (use gbaBonusMeta.ts)!`,
+  );
+  assert.ok(
+    !/from\s+['"][^'"]*GbaBonusView(?:\.tsx)?['"]/.test(src),
+    `Cold-load violation: ${relFile} must NOT statically import GbaBonusView.tsx!`,
   );
 }
 
@@ -530,6 +554,60 @@ for (const mode of ['story', 'platinum', '100%']) {
   assert.equal(new Set(ids).size, ids.length, `Duplicate IDs in playstyle '${mode}'`);
 }
 
+// 9. Isolated GBA Advance Bonus Postgame Checks (610 PR IDs untouched)
+const {
+  ALL_GBA_BONUS_CHECK_IDS,
+  GBA_BONUS_ESPERS,
+  DRAGONS_DEN_SUB_AREAS,
+  GBA_EXCLUSIVE_GEAR,
+  UPGRADED_DRAGONS,
+  SANCTUM_SUPERBOSSES,
+  SOUL_SHRINE_GLUTTURNS,
+  SOUL_SHRINE_WAVES,
+} = gbaBonusMod;
+const { ALLOWED_GBA_BONUS_IDS } = gbaBonusStorageMod;
+
+assert.equal(TOTAL_TRACKABLES, 610, `Expected 610 untouched PR progress IDs, got ${TOTAL_TRACKABLES}`);
+assert.equal(ALL_GBA_BONUS_CHECK_IDS.length, 10, 'Expected 10 isolated GBA bonus milestone IDs');
+assert.deepEqual(
+  [...ALLOWED_GBA_BONUS_IDS].sort(),
+  [...ALL_GBA_BONUS_CHECK_IDS].sort(),
+  'ALLOWED_GBA_BONUS_IDS must match ALL_GBA_BONUS_CHECK_IDS 1:1',
+);
+for (const bonusId of ALL_GBA_BONUS_CHECK_IDS) {
+  assert.ok(!PROGRESS_ID_SET.has(bonusId), `GBA bonus ID '${bonusId}' collides with PR progressIds!`);
+}
+assert.equal(GBA_BONUS_ESPERS.length, 4, 'Expected 4 GBA bonus Espers');
+assert.equal(DRAGONS_DEN_SUB_AREAS.length, 15, 'Expected 15 Dragons Den sub-areas');
+assert.equal(GBA_EXCLUSIVE_GEAR.length, 15, 'Expected 15 Advance-exclusive items');
+assert.equal(UPGRADED_DRAGONS.length, 8, 'Expected 8 Upgraded Dragons');
+assert.equal(SANCTUM_SUPERBOSSES.length, 2, 'Expected 2 Sanctum Superbosses');
+assert.equal(SOUL_SHRINE_GLUTTURNS.length, 4, 'Expected 4 Soul Shrine Glutturns');
+assert.equal(SOUL_SHRINE_WAVES.length, 10, 'Expected 10 Soul Shrine waves');
+assert.equal(
+  SOUL_SHRINE_WAVES.reduce((sum, w) => sum + w.battleCount, 0),
+  128,
+  'Expected 128 total Soul Shrine battles',
+);
+
+// Verify 1:1 anchor parity in lightweight gbaBonusMeta.ts
+const gbaMetaAnchors = new Set(gbaBonusMetaMod.GBA_BONUS_SEARCH_SUMMARIES.map((m) => m.anchorId));
+for (const expectedAnchor of [
+  'bonus-espers-overview',
+  'dragons-den-unlock',
+  'den-bosses-overview',
+  'soul-shrine-overview',
+  'soul-shrine-waves',
+  ...GBA_BONUS_ESPERS.map((e) => e.id),
+  ...UPGRADED_DRAGONS.map((d) => d.id),
+  ...SANCTUM_SUPERBOSSES.map((b) => b.id),
+]) {
+  assert.ok(
+    gbaMetaAnchors.has(expectedAnchor),
+    `gbaBonusMeta.ts missing search summary for anchor '${expectedAnchor}'`,
+  );
+}
+
 console.log(
-  `[audit-data] PASS — 346 Bestiary (262+84, 103 missable, 4 non-Veldt), ${ITEMS_ENCYCLOPEDIA.length} Items (100% bidirectional), 252 Gau Rages (114 missable, 4 non-Bestiary, 9 starting, 20 meta), 27 Espers, 54 Spells, ${TOWN_SHOPS.length} Shops, 14 Heroes (8/8/8/24/8/8/252), 214/88 Chests, 50/16 Hidden, 8 Dragons, ${COLISEUM_TRADES.length} Coliseum Trades, 37 Trophies / 36 Xbox (1,000G), ${TOTAL_TRACKABLES} Firestore-safe progress IDs.`,
+  `[audit-data] PASS — 346 Bestiary (262+84, 103 missable, 4 non-Veldt), ${ITEMS_ENCYCLOPEDIA.length} Items (100% bidirectional), 252 Gau Rages (114 missable, 4 non-Bestiary, 9 starting, 20 meta), 27 Espers, 54 Spells, ${TOWN_SHOPS.length} Shops, 14 Heroes (8/8/8/24/8/8/252), 214/88 Chests, 50/16 Hidden, 8 Dragons, ${COLISEUM_TRADES.length} Coliseum Trades, 37 Trophies / 36 Xbox (1,000G), ${TOTAL_TRACKABLES} Firestore-safe progress IDs, plus isolated GBA Advance Bonus (4 Espers, 15 Dragons' Den rooms, 15 exclusive items, 8 Upgraded Dragons, 2 Sanctum Superbosses, 4 Glutturns, 10-wave / 128-battle Soul Shrine).`,
 );

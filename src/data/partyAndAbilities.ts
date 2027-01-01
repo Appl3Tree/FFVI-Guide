@@ -21,7 +21,7 @@ import type {
  */
 
 export const VELDT_MECHANICS_NOTE =
-  'Pixel Remaster has 252 Rages, including 114 missable ones. Master of the Wild takes 50. Gau uses the monster’s special move 75% of the time and Attack 25% of the time (50% each in older versions). The Veldt cycles through 55 groups of encounters and only brings back groups you have met before. With up to three party members, use Leap and win a later Veldt fight that isn’t an ambush so Gau can return. He learns from the fight he left and the fight he came back in.';
+  'Pixel Remaster has 252 Rages, including 114 missable ones. Master of the Wild takes 50. Gau uses the monster’s special move 75% of the time and Attack 25% of the time (50% each in older versions). The Veldt cycles through 55 active encounter groups (not the old 64-slot layout with empty groups) and only brings back formations you have met before. With three or fewer active party members (and Gau not the last standing ally), use Leap and win a later normal Veldt fight (never a back, side, or surrounded encounter) without hitting Gau as he returns — he learns from both the Leap battle and the return battle.';
 
 export const PARTY_CHARACTERS: readonly PartyCharacterEntry[] = [
   {
@@ -316,9 +316,9 @@ export const SLOT_OUTCOMES: readonly SlotOutcomeEntry[] = [
 
 export const TOP_RAGES: readonly TopRageEntry[] = [
   { monster: 'Stray Cat', bestiaryNo: '032', ability: 'Cat Scratch (4× Physical Attack)', whyMeta: 'Immediate Act I 4× Attack nuke (Veldt Tables 7–8); shreds early bosses for 0 MP.' },
-  { monster: 'Rafflesia', bestiaryNo: '157', ability: 'Entice (Permanent Uncurable Charm)', whyMeta: 'Bypasses Confuse immunity on almost every boss in Pixel Remaster (including the Final Tower). Missable in Owzer’s Mansion paintings.' },
+  { monster: 'Rafflesia', bestiaryNo: '157', ability: 'Entice (Immunity-Bypassing Charm)', whyMeta: 'Forces one enemy to attack allies and heal your party; ignores status immunity (subject to hit rate/evasion), one target per caster, ends on KO. Missable in Owzer’s Mansion paintings.' },
   { monster: 'Magic Urn', bestiaryNo: '221', ability: 'Curaga + Absorbs All 8 Elements', whyMeta: 'Invincible elemental tank immune to nearly every status and Instant Death + free 0-MP Curaga (Table 45).' },
-  { monster: 'Io', bestiaryNo: '215', ability: 'Flare Star (Target Lv × 80 Fire AoE)', whyMeta: 'Massive level-scaling Fire AoE that melts high-level late-game bosses (missable in Cyan’s Dreamscape; Table 18).' },
+  { monster: 'Io', bestiaryNo: '215', ability: 'Flare Star (Lowest Target Lv × 80 Fire AoE)', whyMeta: 'Unblockable Fire AoE equal to lowest target level × 80 split across targets; melts high-level bosses (missable in Cyan’s Dreamscape; Table 18).' },
   { monster: 'Behemoth', bestiaryNo: '111', ability: 'Meteor (0 MP, Ignores Magic Defense)', whyMeta: 'Free endgame Meteor obtainable before Act II on the Floating Continent (Tables 23–24).' },
   { monster: 'Tyrannosaur', bestiaryNo: '172', ability: 'Meteor (0 MP, No Weaknesses)', whyMeta: 'Casts player-strength Meteor with no elemental weaknesses (Dinosaur Forest; Table 41).' },
   { monster: 'Aspiran', bestiaryNo: '051', ability: 'Gigavolt + Absorbs Water, Float', whyMeta: 'Thundaga-tier Lightning nuke available as early as Sabin’s Serpent Trench (Tables 9, 11).' },

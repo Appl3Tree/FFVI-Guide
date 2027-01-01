@@ -46,3 +46,19 @@
 - **Bounded DOM & Mobile Scroll Offsets:**
   - `BestiaryView` (`60/page`), `Items & Relics` (`60/page`), and `252 Gau Rages` (`60/page`) all bound initial DOM render size and auto-expand on search deep-links.
   - All view anchor cards and sub-ability rows use `scroll-mt-36 sm:scroll-mt-24` so wrapped mobile sticky headers never clip jumped headings (`320px`, `390px`, `768px`, `1440px` clean, `0px` horizontal overflow).
+
+---
+
+## 4. T3-06 GBA Advance Bonus & Final Verification (2027-01-01)
+
+- **Automated Gates (all green after final edit):**
+  - `npm run typecheck` (`tsc -b`) — PASS
+  - `npm run lint` (`eslint .`) — PASS
+  - `npm test` (`vitest run`) — **5 test files, 55 tests PASSED** (including `tests/gbaBonus.test.ts` and SSR `tests/gbaBonusView.test.tsx`)
+  - `npm run audit:data` — PASS (`610` untouched PR IDs + 10 isolated `gb6-check-*` IDs, cold-load import guard across 6 files, 1:1 `gbaBonusMeta.ts` anchor parity, 128 Soul Shrine battles)
+  - `npm run audit:search` — PASS (`737` indexed documents across all 12 kinds, 0 spoiler leaks in `spoilerSafe=true`, 57 safe + 11 full-spoiler queries & 16 spoiler toggles)
+  - `npm run build` — PASS (`GbaBonusView` `38.84 kB` / `8.02 kB` gzip and `gba-bonus-data` `51.85 kB` / `15.85 kB` gzip lazy-split out of cold load)
+  - `node ff-guides-orchestration/scripts/audit-player-voice.mjs FFVI-Guide --check` — **`0 copy candidates`**
+- **Real Managed-Chromium 4-Viewport QA (`vite preview`):**
+  - Verified `1440×900`, `1024×768`, `768×1024`, and `390×844` across Opera Hub, Chests/Dragons/Coliseum, Trophies & Editions, and all 4 GBA Advance Bonus sub-tabs in Dark & Light themes: **`0` console errors, `0` page errors, `0` failed local requests, `0px` horizontal overflow (24/24 viewport × view checks)**.
+  - Verified cold-load chunk isolation (`GbaBonusView` & `gba-bonus-data` absent on Opera Hub load, fetched lazily on GBA tab navigation), local-only milestone persistence across reload (`ff6-gba-bonus-progress-v1`), two-click reset, gear/wave filters, and Command Palette `Ctrl+K` Spoiler-Safe ON/OFF toggling (`Kaiser Dragon` / `Omega Weapon` 0 hits in safe mode, full recall when Spoiler-Safe OFF).

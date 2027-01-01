@@ -41,7 +41,8 @@ export default defineConfig(({ command, mode }) => {
       assetsInlineLimit: 0,
       rollupOptions: {
         output: {
-          manualChunks(id) {
+          manualChunks(rawId) {
+            const id = rawId.replace(/\\/g, '/');
             if (
               id.includes('node_modules/react/') ||
               id.includes('node_modules/react-dom/') ||
@@ -60,6 +61,9 @@ export default defineConfig(({ command, mode }) => {
             }
             if (id.includes('/src/data/ragesEncyclopedia.ts')) {
               return 'encyclopedia-rages';
+            }
+            if (id.includes('/src/data/gbaBonus.ts')) {
+              return 'gba-bonus-data';
             }
           },
         },

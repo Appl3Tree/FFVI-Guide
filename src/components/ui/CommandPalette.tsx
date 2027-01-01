@@ -25,6 +25,7 @@ const KIND_LABELS: Record<SearchDocument['kind'], string> = {
   ability: 'Ability',
   coliseum: 'Coliseum',
   achievement: 'Trophy',
+  'gba-bonus': 'GBA Bonus',
 };
 
 export function CommandPalette({
@@ -194,7 +195,9 @@ export function CommandPalette({
                         </span>
                       )}
                     </div>
-                    <p className="mt-0.5 truncate text-xs text-ink-muted">{item.subtitle}</p>
+                    <p className="mt-0.5 truncate text-xs text-ink-muted">
+                      {resolveSpoilerText(item.subtitle, item.spoilerSubtitle, spoilerSafe, false)}
+                    </p>
                   </div>
                   <ArrowRight className="h-4 w-4 shrink-0 text-ink-muted" aria-hidden="true" />
                 </li>

@@ -1,6 +1,7 @@
 import type { SearchDocument } from '../types/guide';
 import { ACHIEVEMENTS, EDITION_DELTAS } from '../data/achievementsAndEditions';
 import { BESTIARY_SPOILER_NAMES, BESTIARY_SUMMARY_ROWS } from '../data/bestiaryMeta';
+import { GBA_BONUS_SEARCH_SUMMARIES } from '../data/gbaBonusMeta';
 import {
   BANQUET_SCORE_GUIDE,
   CHEST_LOCATIONS,
@@ -611,26 +612,28 @@ function buildDocuments(): readonly SearchDocument[] {
     badge: '252 Rages',
   });
 
-  // 10. Coliseum Trades (ALL 25 PR Trades — exact trade.id anchors!)
+  // 10. Coliseum Trades (ALL PR Trades — exact trade.id anchors!)
   docs.push({
     id: 'search-coliseum-overview',
     kind: 'coliseum',
-    title: "Dragon's Neck Coliseum — All 25 Essential Pixel Remaster Trades & Chains",
+    title: `Dragon's Neck Coliseum — All ${COLISEUM_TRADES.length} Essential Pixel Remaster Trades & Chains`,
     subtitle: 'Bet Megalixir to defeat #238 Siegfried! Miracle Shoes, Snow Scarf, Minerva Bustier & Celestriad loop',
     keywords: 'coliseum dragon neck trades betting chains siegfried #238 megalixir typhon elixir',
     spoilerKeywords: 'World of Ruin Lightbringer Shadow',
     view: 'chests',
     anchorId: 'coliseum-trades',
-    badge: '25 Trades',
+    badge: `${COLISEUM_TRADES.length} Trades`,
   });
 
   for (const trade of COLISEUM_TRADES) {
-    const spoilerTitle = trade.spoilerPrize
-      ? `Coliseum: ${trade.wager} -> ${trade.spoilerPrize}`
-      : undefined;
+    const spoilerTitle =
+      trade.spoilerWager || trade.spoilerPrize
+        ? `Coliseum: ${trade.spoilerWager ?? trade.wager} -> ${trade.spoilerPrize ?? trade.prize}`
+        : undefined;
     const extraSpoiler = [
       'World of Ruin',
       trade.id === 'col-02-ultimate-sword' ? 'Lightbringer Illumina' : '',
+      trade.spoilerWager ?? '',
       trade.spoilerOpponent ?? '',
       trade.spoilerPrize ?? '',
       trade.spoilerChainNote ?? '',
@@ -688,6 +691,23 @@ function buildDocuments(): readonly SearchDocument[] {
     });
   }
 
+  // 12. Isolated GBA Advance Bonus Postgame Guide (via lightweight gbaBonusMeta.ts)
+  for (const entry of GBA_BONUS_SEARCH_SUMMARIES) {
+    docs.push({
+      id: `search-${entry.id}`,
+      kind: 'gba-bonus',
+      title: sanitizeSafeText(entry.title),
+      ...(entry.spoilerTitle ? { spoilerTitle: entry.spoilerTitle } : {}),
+      subtitle: sanitizeSafeText(entry.subtitle),
+      ...(entry.spoilerSubtitle ? { spoilerSubtitle: entry.spoilerSubtitle } : {}),
+      keywords: sanitizeSafeText(entry.keywords),
+      ...(entry.spoilerKeywords ? { spoilerKeywords: entry.spoilerKeywords } : {}),
+      view: 'gba-bonus',
+      anchorId: entry.anchorId,
+      badge: entry.badge,
+    });
+  }
+
   return docs;
 }
 
@@ -697,11 +717,18 @@ const DOC_BY_ID: Readonly<Record<string, SearchDocument>> = Object.fromEntries(
   SEARCH_DOCUMENTS.map((doc) => [doc.id, doc]),
 );
 
+function normalizeQuotes(text: string): string {
+  return text.replace(/[\u2018\u2019]/g, "'");
+}
+
 function materializeDoc(doc: SearchDocument, spoilerSafe: boolean): SearchDocument {
-  if (!spoilerSafe && doc.spoilerTitle) {
-    return { ...doc, title: doc.spoilerTitle };
+  const resolvedTitle = !spoilerSafe && doc.spoilerTitle ? doc.spoilerTitle : doc.title;
+  const resolvedSubtitle =
+    !spoilerSafe && doc.spoilerSubtitle ? doc.spoilerSubtitle : doc.subtitle;
+  if (resolvedTitle === doc.title && resolvedSubtitle === doc.subtitle) {
+    return doc;
   }
-  return doc;
+  return { ...doc, title: resolvedTitle, subtitle: resolvedSubtitle };
 }
 
 export function searchGuide(
@@ -709,7 +736,7 @@ export function searchGuide(
   spoilerSafe: boolean,
   limit = 30,
 ): SearchDocument[] {
-  const trimmed = query.trim().toLowerCase();
+  const trimmed = normalizeQuotes(query.trim()).toLowerCase();
   if (!trimmed) {
     const curated: SearchDocument[] = [];
     for (const id of QUICK_JUMP_IDS) {
@@ -724,10 +751,15 @@ export function searchGuide(
   const scored: { doc: SearchDocument; score: number }[] = [];
 
   for (const doc of SEARCH_DOCUMENTS) {
-    const title = (!spoilerSafe && doc.spoilerTitle ? doc.spoilerTitle : doc.title).toLowerCase();
-    const subtitle = doc.subtitle.toLowerCase();
-    const keywords = doc.keywords.toLowerCase();
-    const spoilerKw = !spoilerSafe && doc.spoilerKeywords ? doc.spoilerKeywords.toLowerCase() : '';
+    const title = normalizeQuotes(
+      !spoilerSafe && doc.spoilerTitle ? doc.spoilerTitle : doc.title,
+    ).toLowerCase();
+    const subtitle = normalizeQuotes(
+      !spoilerSafe && doc.spoilerSubtitle ? doc.spoilerSubtitle : doc.subtitle,
+    ).toLowerCase();
+    const keywords = normalizeQuotes(doc.keywords).toLowerCase();
+    const spoilerKw =
+      !spoilerSafe && doc.spoilerKeywords ? normalizeQuotes(doc.spoilerKeywords).toLowerCase() : '';
     const haystack = `${title} ${subtitle} ${keywords} ${spoilerKw}`;
 
     let matchedAll = true;

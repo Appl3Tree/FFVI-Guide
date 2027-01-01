@@ -5,7 +5,8 @@ export type ActiveView =
   | 'party'
   | 'espers'
   | 'bestiary'
-  | 'achievements';
+  | 'achievements'
+  | 'gba-bonus';
 
 export type PlaystyleMode = 'story' | 'platinum' | '100%';
 export type GuideTheme = 'dark' | 'light';
@@ -284,6 +285,7 @@ export interface LegendaryDragonEntry {
 export interface ColiseumTradeEntry {
   id: string;
   wager: string;
+  spoilerWager?: string;
   opponent: string;
   spoilerOpponent?: string;
   prize: string;
@@ -424,10 +426,12 @@ export interface SearchDocument {
     | 'character'
     | 'ability'
     | 'coliseum'
-    | 'achievement';
+    | 'achievement'
+    | 'gba-bonus';
   title: string;
   spoilerTitle?: string;
   subtitle: string;
+  spoilerSubtitle?: string;
   keywords: string;
   spoilerKeywords?: string;
   view: ActiveView;

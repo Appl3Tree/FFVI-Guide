@@ -617,6 +617,12 @@
     border-color: rgba(216, 180, 254, 0.28);
   }
 
+  .ff6-window-header .recovery-gba {
+    color: #e9d5ff;
+    background-color: rgba(18, 10, 20, 0.82);
+    border-color: rgba(216, 180, 254, 0.55);
+  }
+
   /* Gate & Warning Shells — Flat tinted surfaces with 3px left accent bar */
   .ff6-gate-pending {
     border: 1px solid var(--border-subtle);

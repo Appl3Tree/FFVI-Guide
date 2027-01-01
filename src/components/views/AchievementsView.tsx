@@ -47,6 +47,7 @@ const VIEW_LABELS: Record<ActiveView, string> = {
   espers: '27 Espers & Shops',
   bestiary: 'Bestiary',
   achievements: 'Trophies',
+  'gba-bonus': 'GBA Advance Bonus',
 };
 
 export function AchievementsView({
@@ -486,6 +487,27 @@ export function AchievementsView({
               </dl>
             </article>
           ))}
+        </div>
+
+        <div className="border-t ff6-divider px-4 py-3.5 sm:px-5">
+          <div className="ff6-panel flex flex-wrap items-center justify-between gap-3 p-3.5">
+            <div className="space-y-0.5">
+              <p className="font-display text-sm font-bold text-ink">
+                Playing GBA Advance or the discontinued 2014/2015 Mobile &amp; Old Steam port?
+              </p>
+              <p className="text-xs text-ink-secondary">
+                Open the separate GBA Advance Bonus Guide for the 4 bonus Espers (Leviathan, Gilgamesh, Cactuar, Diabolos), the 3-party Dragons’ Den, all 8 upgraded Dragons &amp; 2 bonus superbosses, 15 exclusive items, and the 128-battle Soul Shrine — with zero impact on your 610 Pixel Remaster checklist.
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={() => onNavigate('gba-bonus')}
+              className="ff6-btn ff6-btn-velvet text-xs"
+            >
+              <span>Open GBA Bonus Guide</span>
+              <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+            </button>
+          </div>
         </div>
       </section>
     </div>

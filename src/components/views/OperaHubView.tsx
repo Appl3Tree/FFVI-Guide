@@ -693,6 +693,32 @@ export function OperaHubView({
           );
         })}
       </section>
+
+      {/* Optional GBA Advance Bonus Bridge (Zero impact on 610 Pixel Remaster IDs) */}
+      <section
+        className="ff6-window flex flex-wrap items-center justify-between gap-3 p-4 sm:px-5"
+        aria-label="Optional GBA Advance bonus postgame guide"
+      >
+        <div className="space-y-1">
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="ff6-pill recovery-gba">GBA Advance Only</span>
+            <h2 className="font-display text-sm font-bold text-ink">
+              Optional GBA Advance Bonus Postgame Guide
+            </h2>
+          </div>
+          <p className="text-xs leading-relaxed text-ink-secondary">
+            Playing GBA Advance or the discontinued 2014/2015 port? Open the separate bonus guide for the 4 extra Espers, 3-party Dragons’ Den, 8 upgraded Dragons &amp; 2 superbosses, and the 128-battle Soul Shrine. Playing Pixel Remaster? You can skip this section completely.
+          </p>
+        </div>
+        <button
+          type="button"
+          onClick={() => onNavigate('gba-bonus')}
+          className="ff6-btn ff6-btn-velvet text-xs"
+        >
+          <span>Open GBA Bonus Guide</span>
+          <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+        </button>
+      </section>
     </div>
   );
 }

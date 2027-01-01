@@ -664,6 +664,12 @@ export function ChestsDragonsColiseumView({
     return COLISEUM_TRADES.filter((trade) => {
       if (coliseumPriority !== 'all' && trade.priority !== coliseumPriority) return false;
       if (!q) return true;
+      const displayWager = resolveSpoilerText(
+        trade.wager,
+        trade.spoilerWager,
+        spoilerSafe,
+        false,
+      );
       const displayOpponent = resolveSpoilerText(
         trade.opponent,
         trade.spoilerOpponent,
@@ -682,7 +688,7 @@ export function ChestsDragonsColiseumView({
         spoilerSafe,
         false,
       );
-      return `${trade.wager} ${displayOpponent} ${displayPrize} ${displayChain}`
+      return `${displayWager} ${displayOpponent} ${displayPrize} ${displayChain}`
         .toLowerCase()
         .includes(q);
     });
@@ -1428,9 +1434,13 @@ export function ChestsDragonsColiseumView({
             </p>
             <p className="leading-relaxed text-ink-secondary">
               Any unlisted wager summons <strong className="text-ink">Typhon</strong> for an{' '}
-              <span className="font-mono">Elixir</span> (Typhon&apos;s <em>Snort</em> returns your
-              wager). To register <strong className="text-ink">#238 Siegfried (Coliseum)</strong> in
-              the Bestiary, wager a <strong className="text-ink">Megalixir</strong> and{' '}
+              <span className="font-mono">Elixir</span> (losing forfeits your bet, while{' '}
+              <em>Teleport</em> or Typhon&apos;s <em>Snort</em> returns your wager). In Pixel
+              Remaster, heal before entering: your fighter starts with their current HP/MP and
+              statuses, and HP/MP plus non-Imp statuses are restored after the match finishes. To
+              register{' '}
+              <strong className="text-ink">#238 Siegfried (Coliseum)</strong> in the Bestiary,
+              wager a <strong className="text-ink">Megalixir</strong> and{' '}
               <strong className="text-ink">defeat him</strong>! Remember: Coliseum battles do{' '}
               <em>not</em> count toward uncursing the Cursed Shield.
             </p>
@@ -1455,7 +1465,13 @@ export function ChestsDragonsColiseumView({
                 >
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <div className="flex flex-wrap items-center gap-1.5 font-display text-sm font-bold text-ink">
-                      <span>{trade.wager}</span>
+                      <span>
+                        <SpoilerText
+                          safeText={trade.wager}
+                          spoilerText={trade.spoilerWager}
+                          spoilerSafe={spoilerSafe}
+                        />
+                      </span>
                       <span className="text-brass" aria-hidden="true">
                         &rarr;
                       </span>
